@@ -26,10 +26,10 @@ comments: true
         
         2.相同类型的实验要做一堆，这也说明学院教学的规划严重不符合当今需求
 
-        - [ ] 生物医学图像处理
+        - [x] [生物医学图像处理](Biomedical_Image_Processing/index.md)
         - [ ] 仪器系统设计
         - [ ] 硬件描述语言
         - [ ] 电子系统设计与实践
-        - [ ] 生物医学传感与检测
+        - [x] [生物医学传感与检测](Biomedical_Sensing_and_Detection/index.md)
         - [ ] 磁共振成像原理
 
