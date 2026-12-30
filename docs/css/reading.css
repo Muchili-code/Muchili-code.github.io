@@ -9,6 +9,10 @@ body[data-md-color-scheme] {
 [data-md-color-scheme="slate"] { --reading-accent: #8ccfee; }
 
 .md-sidebar__scrollwrap { scrollbar-width: thin; }
+@media (max-width: 76.234375em) {
+  /* The gradient is translucent. The drawer and its nested menus need solid paper. */
+  [data-md-color-scheme="default"] .md-sidebar--primary { --md-default-bg-color: #fff; }
+}
 @media (min-width: 60em) {
   [data-md-color-primary="white"] #__search:not(:checked) ~ .md-header .md-search__form {
     background-color: #002b4954;

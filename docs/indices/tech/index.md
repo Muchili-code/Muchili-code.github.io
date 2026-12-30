@@ -1,10 +1,10 @@
 ---
-title: 技术手记
+title: 折腾手记
 hide:
   - statistics
   - toc
 ---
 
-# 技术手记
+# 🛠️ 折腾手记 {#折腾手记}
 
 <!-- section-index -->

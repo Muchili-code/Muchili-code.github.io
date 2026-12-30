@@ -182,11 +182,11 @@ validation:
     omitted_files: ignore  # 告诉 MkDocs：没写进 nav 的文件不要报警告
 
 nav:
-  - 首页: index.md
+  - 🏠 首页: index.md
 
-  - 课程笔记:
+  - 📚 课程笔记:
     - indices/index.md
-    - 大二:
+    - 📕 大二:
       - indices/College2/index.md
       - 数据结构与算法分析:
         - indices/College2/DS/index.md
@@ -203,7 +203,7 @@ nav:
         - 总复习: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/总复习.md
         - 次优查找树: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/new.md
 
-    - 大三:
+    - 📘 大三:
       - indices/College3/index.md
 
       - 生物医学成像技术:
@@ -302,15 +302,15 @@ nav:
           - 23-24: notes/College 3/2.生物医学传感与检测/期末复习/【历年卷】/23-24.md
           - 24-25: notes/College 3/2.生物医学传感与检测/期末复习/【历年卷】/24-25.md
 
-  - 标签索引: Tag/tag.md
+  - 🔖 标签索引: Tag/tag.md
 
-  - 技术手记:
+  - 🛠️ 折腾手记:
     - indices/tech/index.md
-    - AI 客户端:
+    - 🤖 人工智能:
       - Artificial Intelligent/index.md
       - 客户端介绍: Artificial Intelligent/AI Desktop Use/quick-start.md
       - 使用方法: Artificial Intelligent/AI Desktop Use/installation.md
-    - Git 与建站:
+    - 🌐 Git 与建站:
       - indices/Site_Instruction/index.md
       - Git 命令行: Artificial Intelligent/GitHub Pages Instruction/Git命令行.md
       - Git 追踪原理: Artificial Intelligent/GitHub Pages Instruction/Git追踪原理.md
@@ -319,20 +319,20 @@ nav:
       - 建站参考: Site Instruction/referrence.md
       - 仓库链接: Site Instruction/仓库链接.md
       - 样式参考: Miscellaneous/style.md
-    - 实用工具: indices/Tools/index.md
+    - 🧰 实用工具: indices/Tools/index.md
 
-  - 网址导航:
+  - 🛫 网址导航:
     - Navigation/navigation.md
-    - 科研检索: research/index.md
-    - 查老师: Miscellaneous/chalaoshi/chalaoshi.md
+    - 🔍 科研检索: research/index.md
+    - 🏫 查老师: Miscellaneous/chalaoshi/chalaoshi.md
 
-  - 随笔与友链:
+  - ✍️ 随笔:
     - indices/miscellaneous/index.md
-    - 生涯规划:
+    - 🎓 生涯规划:
       - indices/miscellaneous/career_planning/index.md
       - 选调生: Miscellaneous/Selected_Student.md
-    - 六级备考: Miscellaneous/English_Grade/README.md
-    - 友情链接: link/index.md
-    - 更新记录: changelog.md
+    - 📝 六级备考: Miscellaneous/English_Grade/README.md
 
-  - 生活博客 ↗: https://blog-of-eden.vercel.app/
+  - 🔗 友链: link/index.md
+  - 🗓️ 更新记录: changelog.md
+  - 🔦 生活博客 ↗: https://blog-of-eden.vercel.app/

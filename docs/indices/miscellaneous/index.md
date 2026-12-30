@@ -2,7 +2,7 @@
 comments: true
 ---
 
-# 随笔与友链
+# 随笔
 
 <!-- section-index -->
 
