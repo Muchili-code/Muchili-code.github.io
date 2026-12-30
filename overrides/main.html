@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{# Translation is a button action. Fragment links aren't language sites with sitemaps. #}
+{% block site_meta %}
+  {% for line in super().splitlines() %}
+    {% if not ('rel="alternate"' in line and 'href="#' in line) %}{{ line }}{% endif %}
+  {% endfor %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if page and 'class="arithmatex"' in page.content %}

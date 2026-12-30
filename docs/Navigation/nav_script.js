@@ -20,6 +20,46 @@ function setCollapsed(collapse) {
     }
 }
 
+// Keep the current category visible in both the desktop rail and the phone tab strip.
+const menu = sidebar.querySelector('.sidebar-menu');
+const categories = [...document.querySelectorAll('.nav-main .category-box')];
+const links = [...menu.querySelectorAll('.sidebar-item')];
+let selected;
+let scheduled = false;
+function trackCategory() {
+    scheduled = false;
+    const threshold = window.innerWidth <= 768 ? 136 : 102;
+    let current = 0;
+    for (const [i, section] of categories.entries()) {
+        if (section.getBoundingClientRect().top > threshold) break;
+        current = i;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        current = categories.length - 1;
+    }
+    const next = links[current];
+    if (!next || selected === next) return;
+    selected?.removeAttribute('aria-current');
+    selected = next;
+    selected.setAttribute('aria-current', 'location');
+    const item = selected.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    if (item.right > box.right || item.left < box.left) {
+        menu.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
+    }
+    if (item.bottom > box.bottom || item.top < box.top) {
+        menu.scrollTop += item.top - box.top + (item.height - box.height) / 2;
+    }
+}
+function scheduleTracking() {
+    if (!scheduled) requestAnimationFrame(trackCategory);
+    scheduled = true;
+}
+window.addEventListener('scroll', scheduleTracking, {passive: true});
+window.addEventListener('resize', scheduleTracking);
+window.addEventListener('load', trackCategory);
+trackCategory();
+
 // --- 拖拽与重置逻辑 ---
 const root = document.documentElement;
 const resetBtn = document.getElementById('resetBtn');
@@ -86,6 +126,7 @@ setInterval(() => {
 // --- 默认图标兜底 ---
 document.querySelectorAll('.nav-card .icon-img').forEach(img => {
     const useDefaultIcon = () => {
+        img.removeAttribute('srcset');
         img.src = './images/default.svg';
     };
     if (img.complete && img.naturalHeight === 0) {

@@ -12,7 +12,8 @@ comments: false
 !!! tip "Table of Contents"
 
     - [AI 客户端工具使用](./AI Desktop Use/quick-start.md)
-    - [GitHub pages的网站的搭建](./AI Desktop Use/installation.md)
+    - [AI 客户端的使用](./AI Desktop Use/installation.md)
+    - [GitHub Pages 建站笔记](../indices/Site_Instruction/index.md)
 
 !!! success "To do list"
 

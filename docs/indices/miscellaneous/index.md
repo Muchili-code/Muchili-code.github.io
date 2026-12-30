@@ -2,7 +2,9 @@
 comments: true
 ---
 
-# 杂项
+# 随笔与友链
+
+<!-- section-index -->
 
 ???+ recommend "摘要"
     是一些奇奇怪怪的东西。

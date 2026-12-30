@@ -36,8 +36,11 @@ class Page(HTMLParser):
         keys = ["href", "src", "poster"]
         if tag == "object":
             keys.append("data")
-        for key in keys:
-            href = (attr.get(key) or "").strip()
+        urls = [(attr.get(key) or "").strip() for key in keys]
+        # A valid full-size src can mask a broken WebP preview in an ordinary link scan.
+        if tag in ("img", "source") and attr.get("srcset") and "data:" not in attr["srcset"]:
+            urls.extend(item.split()[0] for item in attr["srcset"].split(",") if item.strip())
+        for href in urls:
             if not href or ("hreflang" in attr and href in ("#en", "#zh")):
                 continue
             url = urlsplit(urljoin(ORIGIN + self.source, href))

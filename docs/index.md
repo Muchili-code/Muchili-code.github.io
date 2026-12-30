@@ -174,7 +174,7 @@ hide:
         </svg>
       </figure>
       <div class="book-audio">
-        <audio controls preload="metadata" aria-label="潮汐手记，原创钢琴曲" src="assets/audio/tide-journal.mp3"></audio>
+        <audio controls preload="none" aria-label="潮汐手记，原创钢琴曲" src="assets/audio/tide-journal.mp3"></audio>
         <div class="music-controls" hidden>
           <button class="music-toggle" type="button" aria-label="播放潮汐手记">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M7 4v16l13-8Z"/><path class="pause-shape" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>

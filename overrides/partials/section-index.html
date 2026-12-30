@@ -1,0 +1,10 @@
+<div class="section-index">
+  {% for item in sections %}
+  <div>
+    <a href="{{ link(item.dest) }}">{{ item.title }} <span aria-hidden="true">→</span></a>
+    {% for child in item.pages %}
+    <a href="{{ link(child.file.dest_uri) }}">{{ child.title }}</a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>

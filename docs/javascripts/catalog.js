@@ -1,52 +1,85 @@
 (() => {
-  const root = document.querySelector("[data-catalog]");
+  const root = document.querySelector(".full-index");
   const form = root.querySelector("form");
-  const status = root.querySelector('[role="status"]');
+  const { q, course, kind } = form.elements;
+  const summary = form.querySelector(".index-results");
+  const topics = [...form.querySelectorAll("[data-topic]")];
+  const courses = [...root.querySelectorAll("[data-filter]")];
   const groups = [...root.querySelectorAll("[data-course]")];
   const params = new URLSearchParams(location.search);
+  // Material uses "q" to open its site-wide search. Translate older index links first.
+  if (params.has("q")) {
+    if (!params.has("keyword")) params.set("keyword", params.get("q"));
+    params.delete("q");
+  }
+  let topic = topics.find(b => b.dataset.topic === params.get("topic"))?.dataset.topic || "";
 
   function filter() {
-    const values = new FormData(form);
-    const terms = values.get("q").trim().toLowerCase().split(/\s+/);
-    const course = values.get("course");
-    const topic = values.get("topic");
-    const kind = values.get("kind");
+    const search = q.value.trim();
+    const terms = search.toLowerCase().split(/\s+/);
+    const state = { keyword: search, course: course.value, topic, kind: kind.value };
     let count = 0;
 
+    for (const button of topics) {
+      button.setAttribute("aria-pressed", button.dataset.topic === topic);
+    }
+    for (const link of courses) {
+      link.setAttribute("aria-current", link.dataset.filter === course.value);
+    }
     for (const group of groups) {
       let found = 0;
       for (const row of group.querySelectorAll("li")) {
-        const topics = row.dataset.topics;
-        const haystack = [group.dataset.course, topics, row.textContent].join(" ").toLowerCase();
+        const tags = row.dataset.topics;
+        const text = [group.dataset.course, tags, row.dataset.kind, row.textContent].join(" ").toLowerCase();
         row.hidden = Boolean(
-          (course && group.dataset.course !== course) ||
-          (topic && !topics.split(" ").includes(topic)) ||
-          (kind && row.dataset.kind !== kind) ||
-          !terms.every(word => haystack.includes(word))
+          (course.value && group.dataset.course !== course.value) ||
+          (topic && !tags.split(" ").includes(topic)) ||
+          (kind.value && !row.dataset.kind.split(" ").includes(kind.value)) ||
+          !terms.every(word => text.includes(word))
         );
         if (!row.hidden) found++;
       }
       group.hidden = found === 0;
       count += found;
     }
-    status.textContent = count ? `找到 ${count} 份资料` : "没找到符合条件的资料，试试其他关键词或重置筛选。";
-    for (const [key, value] of values) {
+    summary.hidden = !Object.values(state).some(Boolean);
+    summary.querySelector("[role=status]").textContent = count
+      ? [course.value, count + " 份资料"].filter(Boolean).join(" · ")
+      : "没有匹配的笔记";
+    for (const [key, value] of Object.entries(state)) {
       if (value) params.set(key, value);
       else params.delete(key);
     }
     const query = params.toString();
-    history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+    const hash = location.hash.startsWith("#course-") && !summary.hidden ? "" : location.hash;
+    history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + hash);
   }
 
-  form.hidden = false;
-  for (const field of form.elements) {
-    if (!field.name || !params.has(field.name)) continue;
-    field.value = params.get(field.name);
+  for (const field of [q, course, kind]) {
+    field.value = params.get(field === q ? "keyword" : field.name) || "";
     if (field.selectedIndex === -1) field.selectedIndex = 0;
   }
+  for (const button of topics) {
+    button.addEventListener("click", () => {
+      topic = topic === button.dataset.topic ? "" : button.dataset.topic;
+      filter();
+    });
+  }
+  for (const link of courses) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      course.value = link.dataset.filter;
+      filter();
+      if (form.getBoundingClientRect().top < 60) form.scrollIntoView({block: "start"});
+    });
+  }
+  form.hidden = false;
   form.addEventListener("input", filter);
-  // The reset event fires before the browser restores the default values.
-  form.addEventListener("reset", () => requestAnimationFrame(filter));
+  form.addEventListener("reset", () => {
+    topic = "";
+    requestAnimationFrame(filter);
+  });
   form.addEventListener("submit", event => event.preventDefault());
   filter();
 })();

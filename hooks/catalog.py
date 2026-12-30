@@ -60,7 +60,16 @@ def _entry(title, src, course, files):
         kind = "笔记"
     topics = [name for name, pattern in TOPICS.items()
               if re.search(pattern, course + " " + title, re.I)]
-    return dict(title=title, dest=file.dest_uri, kind=kind, topics=topics,
+    number = re.match(r"^(\d+(?:-\d+)?)\.\s*", title)
+    kinds = [kind]
+    if kind in ("PDF", "DOCX"):
+        if "历年卷" in src:
+            kinds.append("历年卷")
+        elif "复习" in title:
+            kinds.append("复习提纲")
+    return dict(title=title, dest=file.dest_uri, kind=kind, kinds=kinds, topics=topics,
+                chapter=number[1] if number else "",
+                label=title[number.end():] if number else title,
                 download=kind in ("PDF", "DOCX"))
 
 
@@ -68,45 +77,72 @@ def _chapter_order(path):
     return re.sub(r"\d+", lambda match: match.group().zfill(8), path.casefold())
 
 
+def _years(sections):
+    # Recognise the year landing page, independent of the tab name and nesting.
+    for section in sections:
+        if not isinstance(section, dict):
+            continue
+        for label, items in section.items():
+            if not isinstance(items, list) or not items:
+                continue
+            if isinstance(items[0], str) and re.fullmatch(r"indices/College\d+/index\.md", items[0]):
+                yield label, items
+            else:
+                yield from _years(items)
+
+
 def on_nav(nav, *, config, files):
     courses.clear()
     by_note.clear()
-    for section in config.nav:
-        for grade, children in section.items():
-            if not isinstance(children, list) or "College" not in grade:
+    for grade, children in _years(config.nav):
+        year_index = files.get_file_from_path(children[0])
+        for child in children[1:]:
+            if not isinstance(child, dict):
                 continue
-            for child in children:
-                if not isinstance(child, dict):
+            title, items = next(iter(child.items()))
+            index, *links = list(_targets(items))
+            index_file = files.get_file_from_path(index[1])
+            if not links or not index_file:
+                continue
+            prefix = "/".join(links[0][1].split("/")[:3]) + "/"
+            course = dict(name=title, year=grade, year_dest=year_index.dest_uri,
+                          index=index[1], dest=index_file.dest_uri, entries=[])
+            listed = dict((src, label) for label, src in links)
+            # Keep curated navigation order. Append new chapters and downloadable
+            # files under this course even before they receive a custom label.
+            extras = {}
+            for f in files:
+                if not f.src_uri.startswith(prefix) or f.src_uri in listed:
                     continue
-                title, items = next(iter(child.items()))
-                index, *links = list(_targets(items))
-                index_file = files.get_file_from_path(index[1])
-                if not links or not index_file:
+                p = PurePosixPath(f.src_uri)
+                if p.suffix.lower() not in (".md", ".pdf", ".docx", ".html"):
                     continue
-                prefix = "/".join(links[0][1].split("/")[:3]) + "/"
-                course = dict(name=title, year="大二" if "College 2" in grade else "大三",
-                              index=index[1], dest=index_file.dest_uri, entries=[])
-                listed = dict((src, label) for label, src in links)
-                # Keep curated navigation order. Append new chapters and downloadable
-                # files under this course even before they receive a custom label.
-                extras = {}
-                for f in files:
-                    if not f.src_uri.startswith(prefix) or f.src_uri in listed:
-                        continue
-                    p = PurePosixPath(f.src_uri)
-                    if p.suffix.lower() not in (".md", ".pdf", ".docx", ".html"):
-                        continue
-                    if p.suffix.lower() == ".md" and not f.content_string.strip():
-                        continue
-                    extras[f.src_uri] = p.stem
-                # File names such as 10.排序 belong after 9.查找.
-                for src in sorted(extras, key=_chapter_order):
-                    listed[src] = extras[src]
-                for src, label in listed.items():
-                    entry = _entry(label, src, title, files)
-                    course["entries"].append(entry)
-                    by_note[src] = course
-                courses.append(course)
+                if p.suffix.lower() == ".md" and not f.content_string.strip():
+                    continue
+                extras[f.src_uri] = p.stem
+            # File names such as 10.排序 belong after 9.查找.
+            for src in sorted(extras, key=_chapter_order):
+                listed[src] = extras[src]
+            for src, label in listed.items():
+                entry = _entry(label, src, title, files)
+                course["entries"].append(entry)
+                by_note[src] = course
+            courses.append(course)
+    if not courses:
+        raise PluginError("No courses found in the site navigation")
+
+
+def _section_links(page):
+    # Navigation and landing pages always use the same titles and destinations.
+    for item in page.parent.children:
+        if item is page:
+            continue
+        pages = item.children if item.is_section else [item]
+        pages = [child for child in pages if child.is_page]
+        if not pages:
+            continue
+        first, *rest = pages
+        yield dict(title=item.title, dest=first.file.dest_uri, pages=rest)
 
 
 # Remove the leading marker before the statistics plugin inserts reading time.
@@ -126,11 +162,16 @@ def on_page_content(html, *, page, **kwargs):
     def render(name, **data):
         return TEMPLATES.get_template(name).render(link=link, repository=REPOSITORY, **data)
 
+    if "<!-- section-index -->" in html:
+        return html.replace("<!-- section-index -->",
+                            render("section-index.html", sections=_section_links(page)))
+    if src == "indices/index.md":
+        return html.replace("<!-- course-overview -->", render("courses.html", courses=courses))
     if src == "Tag/tag.md":
         entries = [e for c in courses for e in c["entries"]]
         return html + render(
             "catalog.html", courses=courses, topics=list(TOPICS), total=len(entries),
-            kinds=list(dict.fromkeys(e["kind"] for e in entries)), filters=True,
+            kinds=list(dict.fromkeys(k for e in entries for k in e["kinds"])), filters=True,
         )
     if src == "index.md":
         return html.replace("<!-- course-shelf -->", render("shelf.html", courses=courses))

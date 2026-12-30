@@ -2,6 +2,20 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script>
+    // Preload only the cover Material will use, including a saved theme override.
+    (() => {
+      const saved = __md_get("__palette")?.color?.scheme;
+      const dark = saved ? saved === "slate" : matchMedia("(prefers-color-scheme: dark)").matches;
+      const crop = matchMedia("(max-aspect-ratio: 21/25)").matches ? "-portrait" : "";
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.fetchPriority = "high";
+      link.href = "{{ 'images/' | url }}cover-" + (dark ? "dark" : "light") + crop + ".webp";
+      document.head.append(link);
+    })();
+  </script>
   <link rel="stylesheet" href="{{ 'css/home.css' | url }}">
   <link rel="stylesheet" href="{{ 'css/home-cards.css' | url }}">
   <script defer src="{{ 'javascripts/home.js' | url }}"></script>

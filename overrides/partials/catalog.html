@@ -1,47 +1,65 @@
-<div class="catalog" data-catalog>
+<div class="catalog{% if filters %} full-index{% endif %}" data-catalog>
   {% if filters %}
-  <div class="catalog-heading">
-    <p><strong>{{ courses|length }}</strong> 门课 · <strong>{{ total }}</strong> 份笔记与资料</p>
-    <a href="{{ repository }}">College-Notes 源仓库 ↗</a>
+  <div class="index-mast">
+    <span>{{ courses|length }} 门课 · {{ total }} 份笔记与资料</span>
+    <a href="{{ repository }}">College-Notes ↗</a>
   </div>
-  <form class="catalog-controls" hidden role="search" aria-label="筛选笔记">
-    <label>搜索笔记<input name="q" type="search" placeholder="标题、课程或主题" autocomplete="off"></label>
-    <label>课程<select name="course"><option value="">全部课程</option>
-      {% for course in courses %}
-      <option value="{{ course.name }}">{{ course.year }} · {{ course.name }}</option>
+  <form id="note-filters" class="index-filters" role="search" aria-label="筛选笔记" hidden>
+    <label class="find-note">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" aria-label="搜索笔记" placeholder="搜标题、课程或主题" autocomplete="off">
+    </label>
+    <div class="topic-strip" role="group" aria-label="主题">
+      {% for topic in [''] + topics %}
+      <button type="button" data-topic="{{ topic }}" aria-pressed="{{ 'false' if topic else 'true' }}">{{ topic or '全部' }}</button>
       {% endfor %}
-    </select></label>
-    {% for key, title, choices in [('topic', '主题', topics), ('kind', '资料类型', kinds)] %}
-    <label>{{ title }}<select name="{{ key }}"><option value="">全部{{ title }}</option>
-      {% for choice in choices %}
-      <option>{{ choice }}</option>
-      {% endfor %}
-    </select></label>
-    {% endfor %}
-    <button type="reset">重置</button>
+    </div>
+    <select name="course" aria-label="选择课程">
+      <option value="">全部课程</option>
+      {% for c in courses %}<option value="{{ c.name }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <select name="kind" aria-label="资料类型">
+      <option value="">全部类型</option>
+      {% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}
+    </select>
+    <div class="index-results" hidden>
+      <span role="status" aria-live="polite"></span>
+      <button type="reset">清除筛选 ×</button>
+    </div>
   </form>
-  <p class="catalog-count" role="status" aria-live="polite"></p>
+  <div class="index-spread">
+    <nav class="course-rail" aria-label="课程目录">
+      <a href="#笔记索引" data-filter="" aria-current="true">全部课程 <span>{{ total }}</span></a>
+      {% for c in courses %}
+      {% if loop.changed(c.year) %}<h3>{{ c.year }}</h3>{% endif %}
+      <a href="#course-{{ loop.index }}" data-filter="{{ c.name }}">{{ c.name }} <span>{{ c.entries|length }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="course-list">
   {% endif %}
   {% for course in courses %}
   <section class="catalog-group" data-course="{{ course.name }}">
     {% if filters %}
-    <h2><a href="{{ link(course.dest) }}">{{ course.name }} <span>→</span></a><small>{{ course.year }}</small></h2>
+    <h2 id="course-{{ loop.index }}"><a href="{{ link(course.dest) }}">{{ course.name }} <small>课程页 →</small></a></h2>
     {% else %}
     <h2 id="my-notes">我的笔记与资料</h2>
     {% endif %}
     <ul>
       {% for item in course.entries %}
-      <li data-kind="{{ item.kind }}" data-topics="{{ item.topics|join(' ') }}">
+      <li data-kind="{{ item.kinds|join(' ') }}" data-topics="{{ item.topics|join(' ') }}">
         <a href="{{ link(item.dest) }}"{% if item.download %} download{% endif %}>
-          <span>{{ item.title }}</span>
-          <small>{% if item.download %}下载 {% endif %}{{ item.kind }}</small>
+          {% if item.chapter %}<span class="chapter">{{ item.chapter }}</span>{% endif %}
+          <span>{{ item.label }}</span>
+          {% if item.kind != '笔记' %}<small>{% if item.download %}↓ {% endif %}{{ item.kind }}</small>{% endif %}
         </a>
       </li>
       {% endfor %}
     </ul>
   </section>
   {% endfor %}
+  {% if filters %}
+    </div>
+  </div>
+  <script src="{{ link('javascripts/catalog.js') }}"></script>
+  {% endif %}
 </div>
-{% if filters %}
-<script src="{{ link('javascripts/catalog.js') }}" defer></script>
-{% endif %}

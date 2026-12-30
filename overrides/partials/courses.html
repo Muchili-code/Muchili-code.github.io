@@ -1,0 +1,17 @@
+<div class="term-index">
+  <div class="term-tools">
+    <a href="{{ link('Tag/tag.html') }}">全部笔记</a>
+    <a href="{{ link('Tag/tag.html') }}?kind=历年卷">历年卷</a>
+    <a href="{{ link('Tag/tag.html') }}?kind=复习提纲">复习提纲</a>
+    <a href="{{ repository }}">College-Notes ↗</a>
+  </div>
+  {% for course in courses %}
+    {% if loop.changed(course.year) %}
+    <h2><a href="{{ link(course.year_dest) }}">{{ course.year }} <small>学年碎碎念 →</small></a></h2>
+    {% endif %}
+    <div class="term-course">
+      <a href="{{ link(course.dest) }}">{{ course.name }}</a>
+      <a href="{{ link('Tag/tag.html') }}?course={{ course.name|urlencode }}">{{ course.entries|length }} 份资料 →</a>
+    </div>
+  {% endfor %}
+</div>

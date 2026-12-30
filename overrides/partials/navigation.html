@@ -28,6 +28,7 @@
               优绩主义挥舞着鞭子，驱使我去追赶每一个领域的领跑者。<br>
               <span>而漫无目的的奔忙，结局注定是平庸与疲惫。</span>
           </div>
+          <div class="nav-shortcuts"><a href="../research/index.html">科研检索</a><a href="../Miscellaneous/chalaoshi/chalaoshi.html">查老师</a><a href="#cat-teach">校内常用</a><a href="#cat-my">我的站点</a></div>
       </div>
 
       {% for category in categories %}
@@ -36,7 +37,11 @@
           <div class="grid-wrapper">
               {% for site in category.sites %}
               <a href="{{ site.url }}" class="nav-card"{% if site.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>
-                  <img loading="lazy" decoding="async" class="icon-img" src="./images/{{ site.icon }}" alt="">
+                  {% if site.icon %}
+                  <img loading="lazy" decoding="async" class="icon-img" width="32" height="32" src="./images/{{ site.icon }}" alt="">
+                  {% else %}
+                  <span class="icon-letter" aria-hidden="true">{{ site.title[0] }}</span>
+                  {% endif %}
                   <div class="title">{{ site.title }}</div>
                   <div class="desc">{{ site.description }}</div>
               </a>

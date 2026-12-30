@@ -1,6 +1,7 @@
 markdown-gfm-admonition==0.3.0
 
 mkdocs==1.6.1
+Pillow>=10.4
 mkdocs-material==9.7.1
 # mkdocs-materialx
 

@@ -1,9 +1,9 @@
 ---
-title: 标签与笔记
+title: 笔记索引
 hide:
   - statistics
   - toc
   - navigation
 ---
 
-# 标签与笔记
+# 笔记索引

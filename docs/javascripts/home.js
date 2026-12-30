@@ -279,7 +279,10 @@ function setupJournalPhoto() {
   photo.removeAttribute("width");
   photo.removeAttribute("height");
   dialog.querySelector("figure").prepend(photo);
-  button.addEventListener("click", () => dialog.showModal());
+  button.addEventListener("click", () => {
+    photo.removeAttribute("srcset");
+    dialog.showModal();
+  });
   dialog.querySelector("button").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
