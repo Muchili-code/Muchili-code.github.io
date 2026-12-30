@@ -37,15 +37,9 @@ US部分，zyx讲课毫无疑问，别听，人在那里就行，听课万万不
     - 教材：《Medical Imaging Signals and Systems》by Prince
 
 
-???+ note "我的笔记"
+<!-- course-directory -->
 
-    - [XRay & CT](../../../notes/College%203/1.生物医学成像技术/期末复习/1.XRayCT/XRayCT.md)
-    - [PET & SPECT](../../../notes/College%203/1.生物医学成像技术/期末复习/PET.md)
-    - [US](../../../notes/College%203/1.生物医学成像技术/期末复习/超声习题.md)
-    - [Optics](../../../notes/College%203/1.生物医学成像技术/期末复习/光学.md)
-    - [MRI](../../../notes/College%203/1.生物医学成像技术/期末复习/5. MRI/MRI.md)
-
-附上微雕。word版可以[访问链接](https://github.com/Muchili-code/College-Notes/tree/main/College%203/1.%E7%94%9F%E7%89%A9%E5%8C%BB%E5%AD%A6%E6%88%90%E5%83%8F%E6%8A%80%E6%9C%AF/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0)
+Word 版和 PDF 版可在上面的资料列表下载。
 
 > [!INFO]- "微雕(图片版)"
 > 
@@ -54,31 +48,8 @@ US部分，zyx讲课毫无疑问，别听，人在那里就行，听课万万不
 
 
 
-<!--
-<div style="display: flex; flex-direction: column; gap: 5px; margin: 20px 0;">
-    <div style="text-align: right; font-size: 0.8em; opacity: 0.7;">
-        <a href="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf" target="_blank" style="text-decoration: none; color: inherit;">
-            👉 无法查看完整 PDF？<span style="border-bottom: 1px solid currentColor;">点击此处打开</span>
-        </a>
-    </div>    
-    <iframe 
-        src="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf" 
-        style="width: 100%; height: 80vh; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 8px;"
-        loading="lazy"
-    ></iframe>
-</div>
--->
-
 微雕(pdf版)
 
-<object data="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf" type="application/pdf" width="100%" height="500">
-    <embed src="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf" type="application/pdf" />
+<object class="course-pdf" data="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf" type="application/pdf" width="100%" height="500">
+  <a href="../../../notes/College 3/1.生物医学成像技术/期末复习/微雕-simplised.pdf">打开 PDF</a>
 </object>
-
-<!--
-`mkdocs-macros-plugin`能够使得 markdown 支持该语法格式
-{% for i in range(0, 2) %}
-![图{{ i }}](../../../notes/College 3/1.生物医学成像技术/期末复习/Page_{{"%d"|format(i)}}.jpg)
-{% endfor %}
--->
-

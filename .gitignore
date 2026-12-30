@@ -1,2 +1,3 @@
 site/
 docs/ignore.md
+__pycache__/

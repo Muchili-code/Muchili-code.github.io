@@ -1,0 +1,6 @@
+<div class="course-shelf">
+  {% for course in courses %}
+  <a href="{{ link(course.dest) }}"><span>{{ course.year }}</span>{{ course.name }}<span aria-hidden="true">→</span></a>
+  {% endfor %}
+  <a href="{{ link('Tag/tag.html') }}">按标签找笔记 <span aria-hidden="true">→</span></a>
+</div>

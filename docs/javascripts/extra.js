@@ -170,7 +170,8 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!headerInner) return;
 
         // 创建按钮 DOM
-        const btn = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'snowflake-toggle md-header__option'; 
         btn.setAttribute('title', '切换雪花特效 (Snow Toggle)');
         
@@ -178,6 +179,7 @@ document.addEventListener("DOMContentLoaded", function() {
         let userPreference = localStorage.getItem('snow-effect') === 'true';
         
         // 设置初始图标和状态
+        btn.setAttribute('aria-pressed', String(userPreference));
         btn.innerHTML = userPreference ? iconSnow : iconNoSnow;
         if (userPreference) {
             turnOnSnow();
@@ -186,6 +188,7 @@ document.addEventListener("DOMContentLoaded", function() {
         // 点击事件处理
         btn.addEventListener('click', function() {
             userPreference = !userPreference;
+            btn.setAttribute('aria-pressed', String(userPreference));
             localStorage.setItem('snow-effect', userPreference); // 记住选择
             
             if (userPreference) {

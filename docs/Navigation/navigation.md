@@ -1,5 +1,7 @@
 ---
+title: 个人导航站
 hide:
+  - statistics
   - navigation
   - toc
   - feedback

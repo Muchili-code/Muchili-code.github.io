@@ -22,18 +22,7 @@ comments: true
     
     - 教材：《数据结构（C语言版）》严蔚敏、吴伟民等 编著
 
-???+ note "我的笔记"
-
-    - [0. 进阶语法知识](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/0.基础语法知识.md)
-    - [1. 绪论](https://muchili-code.github.io/notes/College%202/2.%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95%E5%88%86%E6%9E%90%EF%BC%88FDS%EF%BC%89-Fundemental%20Data%20Structure/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/%E8%87%AA%E5%B7%B1%E7%AC%94%E8%AE%B0/1.%E7%BB%AA%E8%AE%BA/)
-    - [2. 线性表](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/2.线性表.md)
-    - [3. 栈和队列](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/3.栈和队列.md)
-    - [4. 串](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/4.串.md)
-    - [5. 数组和广义表](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/5.数组和广义表.md)
-    - [6. 树](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/6.树.md)
-    - [7. 图](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记//7.图/7.图.md)
-    - [9. 查找](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/9.查找.md)
-    - [10. 排序](../../../notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/10.排序.md)
+<!-- course-directory -->
 
 ???+ tip "推荐阅读"
 
@@ -41,7 +30,7 @@ comments: true
     
     - [鹤翔万里的笔记本](https://note.tonycrane.cc/cs/algorithm/ds/)
     
-    - [咸鱼暄的入门路线](https://xuan-insr.github.io/math_ds_algo/getting_started/)
+    - [咸鱼暄的入门路线](https://open-xuan.github.io/math_ds_algo/getting_started/)
     
     - [noughtQ的笔记](https://note.noughtq.top/algo/fds/)
     

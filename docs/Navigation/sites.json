@@ -413,7 +413,7 @@
       },
       {
         "title": "“查老师”集合",
-        "url": "https://muchili-code.github.io/Miscellaneous/chalaoshi/chalaoshi/",
+        "url": "../Miscellaneous/chalaoshi/chalaoshi.html",
         "description": "教师评价",
         "icon": "查老师.png"
       },
@@ -572,7 +572,7 @@
     "sites": [
       {
         "title": "我的个人博客",
-        "url": "https://muchili-code.github.io/",
+        "url": "../index.html",
         "description": "返回主页",
         "icon": "我的博客.png"
       },

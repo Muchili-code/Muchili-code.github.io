@@ -20,7 +20,7 @@ comments: true
 ???+ example "一些心得"
 
      🌟 [GitHub星标与Fork显示](../../Site%20Instruction/仓库链接.md)<br>
-     🌷 [admonitions：丰富页面](https://owenllli.github.io/language/markdown/admonitions/#_7)<br>
+     🌷 [用 Admonitions 丰富页面（Material 官方文档）](https://squidfunk.github.io/mkdocs-material/reference/admonitions/)<br>
      🤩 [善用emoji表情](https://www.emojiall.com/zh-hans)<br>
      💎 [建议活用git](https://note.noughtq.top/tools/git)<br>
      ❇️ [学会使用markdown](https://hongjun.vip/markdown)

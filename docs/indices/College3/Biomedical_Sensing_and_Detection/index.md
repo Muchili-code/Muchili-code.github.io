@@ -4,7 +4,7 @@ comments: true
 
 # 生物医学传感与检测
 
-这一栏先作为课程资料入口，目前主要放置期末复习相关的微雕分享。
+这里收录期末复习微雕和三个学年的历年卷。
 
 ???+ abstract "摘要"
 
@@ -14,18 +14,10 @@ comments: true
     
     - 内容：生物医学传感、检测与相关期末复习资料
     
-    - 当前资料：传感微雕-汇总
+    - 当前资料：传感微雕汇总、22–23 至 24–25 学年试卷
 
-???+ note "微雕分享"
+<!-- course-directory -->
 
-    - [传感微雕-汇总](../../../notes/College%203/2.生物医学传感与检测/期末复习/传感微雕-汇总.pdf)
-
-???+ note "历年卷"
-
-    - [22-23](../../../notes/College%203/2.生物医学传感与检测/期末复习/【历年卷】/22-23.md)
-    - [23-24](../../../notes/College%203/2.生物医学传感与检测/期末复习/【历年卷】/23-24.md)
-    - [24-25](../../../notes/College%203/2.生物医学传感与检测/期末复习/【历年卷】/24-25.md)
-
-<object data="../../../notes/College 3/2.生物医学传感与检测/期末复习/传感微雕-汇总.pdf" type="application/pdf" width="100%" height="500">
-    <embed src="../../../notes/College 3/2.生物医学传感与检测/期末复习/传感微雕-汇总.pdf" type="application/pdf" />
+<object class="course-pdf" data="../../../notes/College 3/2.生物医学传感与检测/期末复习/传感微雕-汇总.pdf" type="application/pdf" width="100%" height="500">
+  <a href="../../../notes/College 3/2.生物医学传感与检测/期末复习/传感微雕-汇总.pdf">打开 PDF</a>
 </object>

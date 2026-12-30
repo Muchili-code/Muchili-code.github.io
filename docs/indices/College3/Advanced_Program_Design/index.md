@@ -24,9 +24,7 @@ comments: true
     
     - 教材：HEAD FIRST JAVA
 
-???+ note "我的笔记"
-
-      仍在大修中
+<!-- course-directory -->
 
 > [!TIP]
 > 

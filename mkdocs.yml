@@ -2,11 +2,11 @@ site_name: Muchili's Blog
 site_url: https://muchili-code.github.io/
 use_directory_urls: false  # 禁用目录级 URL，使文件索引方式与 typora 一致
 site_author: 慕迟离
-site_description: Welcome To my site!
+site_description: 慕迟离的个人主页，收录生物医学工程课程笔记、项目与学习资料。
 
 # 在页眉显示GitHub仓库链接
-repo_url: https://github.com/Muchili-code/muchili-code.github.io # 博客仓库的实际URL
-repo_name: Muchili/Blog # 自定义显示的仓库名称
+repo_url: https://github.com/Muchili-code/Muchili-code.github.io # 博客仓库的实际URL
+repo_name: Muchili-code / Blog
 
 theme:
   name: material
@@ -30,6 +30,7 @@ theme:
         name: 切换到浅色模式         
 
   features:
+    - toc.follow
     - navigation.tracking   # 在url中使用标题定位锚点，即追踪当前页面位置，自动更新浏览器URL
     #- navigation.path      # 显示当前路径
     - navigation.prune     # 侧边栏自动折叠，会使得侧边栏只显示当前页面所属的章节及其直接子页面
@@ -49,15 +50,11 @@ theme:
     - content.code.copy     
     - content.tabs          # 允许在 Markdown 中创建选项卡
 
-    #- toc.follow            # toc 跟随
     #- toc.integrate
     - toggle.scheme         # 启用主题切换
   # toc: 
   #  depth: 4
-  font:
-    text: JetBrains Mono, LXGW WenKai Screen GB Screen
-    code: JetBrains Mono, Consolas
-
+  font: false
 
 copyright: Copyright &copy; 2025 Muchili/All Rights Reserved. 
 
@@ -65,7 +62,7 @@ extra:
   generator: false          # 删除页脚的“使用 MkDocs Material制造”
   social:
     - icon: fontawesome/brands/github 
-      link: https://github.com/Muchili-code/Muchili-code.github.io
+      link: https://github.com/Muchili-code
       title: 我的Github主页 
     - icon: fontawesome/brands/bilibili 
       link: https://space.bilibili.com/3493125026744857?spm_id_from=333.1387.0.0
@@ -74,14 +71,8 @@ extra:
       link: https://www.cc98.org/ 
       title: CC98 论坛 
     - icon: fontawesome/solid/paper-plane 
-      link: mailto:<2979568058@qq.com> 
+      link: mailto:2979568058@qq.com
       title: 联系我 
-  repo:
-    provider: github
-    host: github.com
-    user: Muchili     
-    name: Blog        
-  repo_stats: true    # 启用星标和 Fork 数量显示
   alternate:  # 翻译功能
     - name: 中文
       link: "#zh"   
@@ -92,34 +83,15 @@ extra:
 
 extra_css:
   - css/card.css
-  #- css/code.css
   - css/custom.css
-  #- css/counter.css
-  - css/header.css
-  #- css/palette.css
-  - css/sidebar.css
+  - css/reading.css
   - css/extra.css
-  - css/adaptation.css
   - css/extra_changelog.css
-  - https://gcore.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css
-  - https://gcore.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.1.0/style.css
-  - https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap
-  - https://unpkg.com/katex@0/dist/katex.min.css  # katex样式
-  - https://cdn.jsdelivr.net/npm/pseudocode@latest/build/pseudocode.min.css
   
 extra_javascript:
   - javascripts/anchor.js
-  #- javascripts/code.js
   - javascripts/custom.js
   - javascripts/extra.js
-  - javascripts/katex.js 
-  - javascripts/toc.js 
-  - javascripts/typed_init.js
-  #- javascripts/typed.js
-  - https://cdn.jsdelivr.net/npm/typed.js@2.0.11
-  - https://unpkg.com/katex@0/dist/katex.min.js # KaTeX 核心 JS
-  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js # auto-render 扩展
-  - https://unpkg.com/mermaid@10.6.1/dist/mermaid.min.js
 
 markdown_extensions:
 
@@ -173,8 +145,16 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   
 
+# Keep the plugin template, the standalone notes config and an empty draft
+# available to their authors without publishing them as pages.
+exclude_docs: |
+  /assets/template.html
+  /notes/mkdocs.yml
+  /indices/Tools/typesetting/index.md
+
 hooks:
   - hooks/navigation.py
+  - hooks/catalog.py
 
 plugins:
   - awesome-pages
@@ -229,20 +209,21 @@ nav:
       - 4.串: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/4.串.md
       - 5.数组和广义表: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/5.数组和广义表.md
       - 6.树: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/6.树.md
-      - 7.图: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记//7.图/7.图.md
+      - 7.图: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/7.图/7.图.md
       - 9.查找: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/9.查找.md
       - 10.排序: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/10.排序.md
       - 总复习: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/总复习.md
+      - 次优查找树: notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/new.md
 
   - 📚College 3:
     - indices/College3/index.md
 
-    - 医学成像: 
+    - 生物医学成像技术:
       - indices/College3/Medical_Imaging/index.md
-      - CT: notes/College 3/1.生物医学成像技术/期末复习/1.XRayCT/XRayCT.md
-      - PET: notes/College 3/1.生物医学成像技术/期末复习/PET.md
-      - US: notes/College 3/1.生物医学成像技术/期末复习/超声习题.md
-      - Optics: notes/College 3/1.生物医学成像技术/期末复习/光学.md
+      - X 射线与 CT: notes/College 3/1.生物医学成像技术/期末复习/1.XRayCT/XRayCT.md
+      - PET 与 SPECT: notes/College 3/1.生物医学成像技术/期末复习/PET.md
+      - 超声习题（US）: notes/College 3/1.生物医学成像技术/期末复习/超声习题.md
+      - 光学（学习建议）: notes/College 3/1.生物医学成像技术/期末复习/光学.md
       - MRI: notes/College 3/1.生物医学成像技术/期末复习/5. MRI/MRI.md
 
     - 嵌入式系统:
@@ -260,12 +241,16 @@ nav:
       - 16.存储器管理单元及保护单元: notes/College 3/1.嵌入式系统/自己笔记/16-存储器管理单元及保护单元.md
       - 操作系统: notes/College 3/1.嵌入式系统/自己笔记/OS.md
       - Linux 线程编程: notes/College 3/1.嵌入式系统/自己笔记/Thread_program.md
+      - 嵌入式系统总复习: notes/College 3/1.嵌入式系统/自己笔记/exam.md
 
     - 高级程序设计: 
       - indices/College3/Advanced_Program_Design/index.md
       - Java 学习路线: notes/College 3/1.高级程序设计/期末复习/Java学习路线.md
       - Java 语法:
         - Java 基础语法: notes/College 3/1.高级程序设计/期末复习/Java基础语法.md
+        - Java 关键字: notes/College 3/1.高级程序设计/期末复习/Java关键字.md
+        - Java 语法详解: notes/College 3/1.高级程序设计/期末复习/Java超全基本语法.md
+        - Java Syntax（英文）: notes/College 3/1.高级程序设计/期末复习/Java Syntax.md
         - Java 变量类型: notes/College 3/1.高级程序设计/期末复习/Java变量类型.md
         - Java 数据类型: notes/College 3/1.高级程序设计/期末复习/Java数据类型结构.md
       - Java 面向对象: 
@@ -275,16 +260,19 @@ nav:
         - Java 静态类: notes/College 3/1.高级程序设计/期末复习/Java静态类与方法.md
       - Java 设计模式: 
         - Java 设计模式: notes/College 3/1.高级程序设计/期末复习/Java设计模式.md
-        - Java 测试驱动: notes/College 3/1.高级程序设计/期末复习/Java-写入一个程序.md
+        - 行为型设计模式: notes/College 3/1.高级程序设计/期末复习/Java设计模式-行为型.md
+        - 编写程序与测试驱动开发: notes/College 3/1.高级程序设计/期末复习/Java-写入一个程序.md
       - Java 正则: 
         - Java 正则表达式: notes/College 3/1.高级程序设计/期末复习/Java-正则表达式.md
         - Java 正则语法: notes/College 3/1.高级程序设计/期末复习/Java-正则语法.md
+        - 正则语法补充与示例: notes/College 3/1.高级程序设计/期末复习/Java-正则语法 (copy).md
+        - 正则表达式 30 分钟入门: notes/College 3/1.高级程序设计/期末复习/正则表达式30分钟入门教程.html
         - 正则表达式: notes/College 3/1.高级程序设计/期末复习/new_regex.html
       - 其他:
         - Java与python: notes/College 3/1.高级程序设计/期末复习/Java与python.md
-        - 测试驱动开发: notes/College 3/1.高级程序设计/期末复习/Java-写入一个程序.md
+        - 编写程序提纲: notes/College 3/1.高级程序设计/期末复习/编写程序.md
         - Web 开发: notes/College 3/1.高级程序设计/期末复习/Web开发.html
-        - exam: notes/College 3/1.高级程序设计/期末复习/exam.md
+        - Java 考试复习: notes/College 3/1.高级程序设计/期末复习/exam.md
 
     - 误差理论与数据处理: 
       - indices/College3/Error Theory/index.md
@@ -295,6 +283,8 @@ nav:
       - 5.最小二乘法: notes/College 3/1.误差理论和数据处理/期末复习/5-线性测量参数的最小二乘法处理.md
       - 6.回归分析: notes/College 3/1.误差理论和数据处理/期末复习/6-回归分析.md
       - 7.动态测试: notes/College 3/1.误差理论和数据处理/期末复习/7-动态测试.md
+      - 考点提纲: notes/College 3/1.误差理论和数据处理/期末复习/Review.md
+      - 误差理论与数据处理总复习: notes/College 3/1.误差理论和数据处理/期末复习/误差理论与数据处理.md
 
     - 生物医学图像处理:
       - indices/College3/Biomedical_Image_Processing/index.md

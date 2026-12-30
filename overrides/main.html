@@ -1,40 +1,40 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {% if page and 'class="arithmatex"' in page.content %}
+    <link rel="stylesheet" href="{{ 'assets/katex/katex.min.css' | url }}">
+    <script defer src="{{ 'assets/katex/katex.min.js' | url }}"></script>
+    <script defer src="{{ 'javascripts/katex.js' | url }}"></script>
+  {% endif %}
+{% endblock %}
+
 {% block scripts %}
-  {{ super() }} 
-  <script src="https://cdn.staticfile.net/translate.js/3.2.1/translate.js"></script>
+  {{ super() }}
+  {% if page and 'class="mermaid"' in page.content %}
+    <script defer src="https://unpkg.com/mermaid@10.6.1/dist/mermaid.min.js"></script>
+  {% endif %}
   <script>
-    // 1. 初始化
-    translate.language.setLocal('chinese_simplified'); 
-    //translate.service.use('client.edge'); 
-    
-    // 忽略本地开发的 CORS 报错（部分版本有效，若无效可忽略报错）
-    translate.listener.start(); 
-
-    // 2. 核心拦截逻辑（改为监听 Hash）
-    document.addEventListener('click', function(e) {
-      const targetLink = e.target.closest('a');
-      
-      if (targetLink) {
-        // 获取链接的 href 属性
-        const href = targetLink.getAttribute('href');
-        
-        // 判断是否是我们定义的切换按钮
-        if (href && (href.endsWith('#en') || href.endsWith('#zh'))) {
-           e.preventDefault(); // 习惯性阻止默认行为（虽然锚点不会跳转）
-           
-           console.log('检测到语言切换:', href);
-
-           if (href.endsWith('#en')) {
-             translate.changeLanguage('english');
-           } else {
-             translate.changeLanguage('chinese_simplified');
-           }
-        }
+    // Load the translation service only when the reader requests it.
+    document.addEventListener("click", async event => {
+      const link = event.target.closest("a[hreflang]");
+      if (!link || !["#en", "#zh"].includes(link.hash)) return;
+      event.preventDefault();
+      if (!window.translate) {
+        if (link.hash === "#zh") return;
+        const script = document.createElement("script");
+        script.src = "https://cdn.staticfile.net/translate.js/3.2.1/translate.js";
+        script.onload = () => {
+          translate.language.setLocal("chinese_simplified");
+          translate.listener.start();
+          translate.changeLanguage("english");
+          translate.execute();
+        };
+        script.onerror = () => alert("翻译服务暂时无法连接，请稍后重试。");
+        document.head.append(script);
+      } else {
+        translate.changeLanguage(link.hash === "#en" ? "english" : "chinese_simplified");
       }
     });
-
-    // 3. 启动
-    translate.execute(); 
   </script>
 {% endblock %}

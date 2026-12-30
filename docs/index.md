@@ -1,229 +1,130 @@
 ---
-title: " ⭐星河璀璨，志凌九霄🚀 "
-author: "Muchili"
+title: 慕迟离的笔记本
+author: Muchili
 date: "2025-07-31"
-description: "这是一个文档的简短描述"
+description: 浙江大学生物医学工程本科生慕迟离的作品、课程笔记与个人收藏。
 template: home.html
-statistics: True
+statistics: true
 comments: true
-hide: 
+glightbox: false
+hide:
+  - statistics
   - navigation
   - toc
 ---
 
-<link rel="stylesheet" href="./css/home.css">
-<script defer src="./javascripts/home.js"></script>
-
-<!--
-<div id="rcorners2">
-     <div id="rcorners1"class="date-display">
-          <p class="p1"> </p>
-     </div>
-     <style>
-        /* 将 rcorners2 居中，但不显示背景 */
-        #rcorners2 {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 10vh; /* 占用的视口高度 */
-            padding: 10px;
-        }
-        /* 设置日期显示区域的样式 */
-        .date-display {
-            color: #164cd5ff; /* 白色字体 */
-            font-size: 4;
-            font-weight: bold;
-            padding: 20px 60px;
-            border-radius: 15px;
-            background: linear-gradient(to right, #a1c2e7, #788bb8); /* 渐变 */
-            text-align: center;
-        }
-    </style>
-        <script defer>
-        function format(newDate) {
-            const day = newDate.getDay();
-            const y = newDate.getFullYear();
-            const m = newDate.getMonth() + 1 < 10 ? `0${newDate.getMonth() + 1}` : newDate.getMonth() + 1;
-            const d = newDate.getDate() < 10 ? `0${newDate.getDate()}` : newDate.getDate();
-            const h = newDate.getHours() < 10 ? `0${newDate.getHours()}` : newDate.getHours();
-            const min = newDate.getMinutes() < 10 ? `0${newDate.getMinutes()}` : newDate.getMinutes();
-            const s = newDate.getSeconds() < 10 ? `0${newDate.getSeconds()}` : newDate.getSeconds();
-            const dict = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五", 6: "六", 0: "天"};
-            return `${y}年${m}月${d}日 ${h}:${min}:${s} 星期${dict[day]}`;
-        }
-        const timerId = setInterval(() => {
-            const newDate = new Date();
-            const p1 = document.querySelector(".p1");
-            if (p1) {
-                p1.textContent = format(newDate);
-            }
-        }, 1000);
-    </script>
-</div>  
-<br>
-
-<center>
-    <font color="#788bb8" size="6" class="ml3"> 星河璀璨，志凌九霄</font>
-</center> 
---->
-
-<br>
-<br>
-<br>
-
-<body>
-    <p style="text-align: center; font-size: 28px ">
-                <span>🕐本站已经运行</span>
-                <span id='box1'></span>
-    </p>
-      <div id="box1"></div> <!--home.js的timingTime()函对应id="box1"-->
-</body>
-
-
-
-<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;" markdown="1">
-
-<a href="https://muchili-code.github.io/changelog.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px; border: 1px solid rgb(255, 196, 0); border-radius: 10px; text-decoration: none; color: inherit; transition: all 0.2s;" onmouseover="this.style.background='rgb(128,128,128,0.1)'" onmouseout="this.style.background='transparent'">
-<span style="font-size: 1.5em; margin-bottom: 4px; color: rgb(255, 196,0)">:material-clock-time-two-outline:</span>
-<span style="font-weight: bold; font-size: 0.9em; color: rgb(255, 196,0)">最近更新</span>
-</a>
-
-<a href="javascript:toggle_about();" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px; border: 1px solid rgb(1, 175, 255); border-radius: 10px; text-decoration: none; color: inherit; transition: all 0.2s;" onmouseover="this.style.background='rgba(128,128,128,0.1)'" onmouseout="this.style.background='transparent'">
-<span style="font-size: 1.5em; margin-bottom: 4px; color: rgb(1, 175, 255)">:octicons-person-16:</span>
-<span style="font-weight: bold; font-size: 0.9em; color: rgb(1, 175, 255)">关于我</span>
-</a>
-
-<a href="javascript:toggle_statistics();" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px; border: 1px solid rgb(24, 202, 134); border-radius: 10px; text-decoration: none; color: inherit; transition: all 0.2s;" onmouseover="this.style.background='rgba(128,128,128,0.1)'" onmouseout="this.style.background='transparent'">
-<span style="font-size: 1.5em; margin-bottom: 4px; color: rgb(24, 202, 134)">:material-chart-line:</span>
-<span style="font-weight: bold; font-size: 0.9em; color: rgb(24, 202, 134)">站点统计</span>
-</a>
-
-<a href="javascript:toggle_recommend();" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3px; border: 1px solid rgb(126, 87, 194); border-radius: 10px; text-decoration: none; color: inherit; transition: all 0.2s; ;" onmouseover="this.style.background='rgba(128,128,128,0.1)'" onmouseout="this.style.background='transparent'">
-<span style="font-size: 1.5em; margin-bottom: 4px; color: rgb(126, 87, 194)">:octicons-thumbsup-16:</span>
-<span style="font-weight: bold; font-size: 0.9em; color: rgb(126, 87, 194)">推荐阅读</span>
-</a>
+<div class="journal-meta">
+  <span>我的手账 <i>Muchili’s journal</i></span>
+  <span>本站已运行 <time id="site-age" datetime="2024-10-28T00:00:00+08:00">自 2024 年 10 月 28 日起</time></span>
 </div>
 
+<section class="profile-sheet" id="about">
+  <div class="profile-spread">
+    <div class="profile-copy">
+      <div class="journal-signature">
+        <img src="images/kuma.png" width="68" height="68" alt="小熊头像">
+        <div>
+          <h2>嗨，我是<mark>慕迟离</mark>！</h2>
+          <span>ZJU ’23　·　Biomedical Engineering</span>
+        </div>
+      </div>
+      <p>浙大生物医学工程本科生，正在摸索感兴趣的方向（似乎没有感兴趣的方向，maybe 较为浑噩）。平时喜欢阅读和钻研。纯天然牛马体质人，欢迎找我~</p>
+      <p>这是我的<mark>笔记本</mark>，基于 MkDocs Material 搭建，记录大学生活、课程笔记和一些个人感悟。</p>
+      <nav class="journal-contact" aria-label="个人链接">
+        <a href="https://blog-of-eden.vercel.app/">生活博客 ↗</a>
+        <a href="https://github.com/Muchili-code">GitHub ↗</a>
+        <a href="mailto:2979568058@qq.com">给我写信 ↗</a>
+      </nav>
+    </div>
+    <figure>
+      <img src="images/wallpaper_3.png" alt="伸出双手的蓝发少女插画" width="480" height="280">
+      <figcaption>Make BME Great Again!　✧</figcaption>
+    </figure>
+  </div>
+  <nav class="journal-shortcuts" aria-label="首页快捷入口">
+    <a href="#recent">◷　最近更新</a>
+    <a href="#about">☺　关于我</a>
+    <a href="#statistics">▥　站点统计</a>
+    <a href="#recommend">☆　推荐阅读</a>
+  </nav>
+</section>
 
-<div id="about" markdown="1" class="card" style="width: 40em; margin: 0 auto 20px auto; border-color: transparent; display: none; font-size: 95% ">
-<div style="padding-left: 1em; text-align: center" markdown="1">
-ZJU 本科 23 级 bmer<br>
-正在摸索感兴趣的方向（似乎没有感兴趣的方向，maybe较为浑噩）<br>
-平时喜欢阅读、钻研等。纯天然牛马体质人<br>
-欢迎找我~
-<br>
-[:fontawesome-solid-blog: 我的博客](https://blog-of-eden.vercel.app/) | 
-[:fontawesome-solid-box-archive: 我的 ZJU 课程资料库](https://github.com/Muchili-code/College-Notes) | 
-[:simple-github: 我的 GitHub](https://github.com/Muchili-code) | 
-[:material-email: 我的邮箱](mailto:<2979568058@qq.com>)
-</div>
-</div>
+<section id="projects">
+  <h2 class="journal-title">我的作品 <i>My works</i></h2>
+  <div class="projects">
+    <a href="relay/index.html">
+      <div><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#334959" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 7h18m-15 1v15L10 48q-4 9 5 9h33q8 0 5-8L37 23V8" fill="#d3edf9"/><path d="M19 36q6-4 13 0t12-1l8 15q2 5-4 5H15q-5 0-3-5z" fill="#64cbb0"/><circle cx="25" cy="45" r="3" fill="white"/><circle cx="33" cy="30" r="2"/><path d="M47 14l3 6 5 2-5 2-3 6-2-6-6-2 6-2z" fill="#ffce6b"/></svg><div><i>AI Lab</i><h3>慕迟离的 AI 小站</h3></div></div>
+      <p>在一个地方比较模型、查阅接口文档，接入常用的 AI 服务。</p>
+    </a>
+    <a href="Navigation/navigation.html">
+      <div><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#334959" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="31" cy="33" r="25" fill="#a4d7ef"/><circle cx="31" cy="33" r="19" fill="#fffbef"/><path d="m19 46 8-18 17-8-8 17Z" fill="#fe997d"/><path d="m19 46 8-18 9 9Z" fill="#91bbd8"/><path d="M31 14v3m0 32v3M12 33h3m32 0h3"/></svg><div><i>Bookmarks</i><h3>个人导航站</h3></div></div>
+      <p>把读论文、写代码和日常上网用得最多的站点分门别类。</p>
+    </a>
+    <a href="Tag/tag.html">
+      <div><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#334959" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 16 39-9 9 39-40 10z" fill="#ecb984"/><path d="m13 16 38-6 5 40-37 6z" fill="#fffaf0"/><path d="M12 15h41v42H12z" fill="#8ab8f6"/><path d="M20 15v42M8 22h8M8 30h8M8 38h8M8 46h8"/><path d="M26 23h21v12H26z" fill="white"/><path d="M30 29h13M39 57v-9h6v9l-3-2z" fill="#f8a396"/></svg><div><i>College Notes</i><h3>大学课程笔记</h3></div></div>
+      <p>从数据结构到医学成像，整理上课时的笔记、复习提纲和历年题解。</p>
+    </a>
+  </div>
+</section>
 
-<div id="statistics" markdown="1" class="card" style="max-width: 27em; margin: 0 auto 20px auto; border-color: transparent; display: none; font-size: 95%">
-<div style="padding-left: 1em;" markdown="1">
-- :material-file-document: 页面总数：{{pages}}  
-- :material-circle-edit-outline: 总字数：{{words}}  
-- :fontawesome-solid-code: 代码块行数：{{codes}}  
-- :octicons-clock-16: 上次更新时间：{{ git_revision_date_localized }}
-</div>
-</div>
+<section id="recommend">
+  <h2 class="journal-title">推荐阅读 <i>Reading</i></h2>
+  <!-- course-shelf -->
+  <nav class="journal-contact" aria-label="更多学习资料">
+    <a href="Tag/tag.html">笔记纲要</a>
+    <a href="Navigation/navigation.html">个人导航页</a>
+    <a href="https://github.com/Muchili-code/College-Notes">ZJU 课程资料库 ↗</a>
+  </nav>
+</section>
 
-<div id="recommend" markdown="1" class="card" style="max-width: 27em; margin: 0 auto 20px auto; border-color: transparent; display: none; font-size: 95%">
-<div style="padding-left: 1em;" markdown="1">
-- 🔡[笔记纲要](./Tag/tag.md)
-- 📊[个人导航页](./Navigation/navigation.md)
-</div>
-</div>
+<section id="statistics">
+  <h2 class="journal-title">Blog 信息 <i>About this blog</i></h2>
+  <div class="journal-stats">
+    <span><strong>{{ pages }}</strong> 个页面</span><span><strong>{{ words }}</strong> 个字</span>
+    <span><strong>{{ codes }}</strong> 行代码</span><span><strong>{{ images }}</strong> 张图片</span>
+  </div>
+  <div class="journal-columns">
+    <div id="recent">
+      <h3>最近更新</h3>
+      <p>本页更新于 {{ git_revision_date_localized }}</p>
+      <a href="changelog.html">查看更新记录 →</a>
+    </div>
+    <div>
+      <h3>About me</h3>
+      <p>A college student in ZJU majoring in Biomedical Engineering.<br>Optimistic ENFJ &amp; technical lover.</p>
+    </div>
+    <div>
+      <h3>听听歌</h3>
+      <p>舒缓一整天的疲惫！</p>
+      <a href="https://music.163.com/#/song?id=2089023383">♫　在网易云音乐打开 ↗</a>
+    </div>
+  </div>
+  <div class="journal-columns">
+    <div>
+      <h3>写给自己</h3>
+      <p>短期计划　好好学习，天天向上</p>
+      <p>长期计划　全面发展，屹立群山之巅！</p>
+      <p class="handwriting">⭐ 星河璀璨，🚀 志凌九霄<br>放弃的理由可以有很多个，但是坚持的理由只要一个。</p>
+    </div>
+    <div class="journal-collection">
+      <h3>我的收藏</h3>
+      <a href="Navigation/navigation.html">我的个人导航站</a>
+      <a href="link/index.html">我的大佬朋友们</a>
+      <a href="https://blog-of-eden.vercel.app/">我的个人生活主页</a>
+      <a href="indices/Site_Instruction/index.html">建站资料</a>
+    </div>
+    <div>
+      <h3>To Do List</h3>
+      <p>□　补充<del><a href="indices/College2/index.html">大二</a></del>的笔记</p>
+      <p>□　优化首页的内容与排版形式</p>
+      <progress max="100" value="75" aria-label="首页排版进度"></progress>　75%
+      <p>□　调整大三的笔记排版</p>
+    </div>
+  </div>
+</section>
 
-<br>
-<br>
-
----
-
-<div class="grid cards" markdown>
-
--   :material-notebook-edit-outline:{ .lg .middle } Blog 信息
-
-    ---
-    
-    ![image](images/wallpaper_3.png){ class="responsive-image" loading="lazy" align=right width="500" height="400" style="border-radius: 2.5em 1.5em 3em 2em / 2em 2.5em 1.5em 3em;" }
-
-    可以听听歌，舒缓一整天的疲惫！(播放曲目随机)
-
-    <iframe style="display: block; margin: 0 auto;" frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=2089023383&auto=1&height=66"></iframe>
-
-    - [x] 这是我的 ==笔记本==，基于MkDocs-material主题搭建，主要用于记录大学学习生活和期间的一些个人感悟。[我的个人主页](https://blog-of-eden.vercel.app/)请点击链接
-    - [x] [🕛上次更新](./changelog.md) 于 {{ git_revision_date_localized }} 
-    - [x] 目前本站共有 {{ pages }} 个页面，{{ words }} 个字，{{ codes }} 行代码，{{ images }} 张图片。
-
-    === "短期计划"
-
-        好好学习，天天向上
-
-    === "长期计划"
-
-        全面发展，屹立群山之巅！
-
-    === "对自己说的话"
-        
-        ⭐星河璀璨，🚀志凌九霄
-        
-        放弃的理由可以有很多个，但是坚持的理由只要一个
-
-</div>
-
-
-
-</div>
-
-
-
-<div class="grid cards" markdown="1">
-
--    :simple-github:{ .lg .middle } About me
-     
-     ---
-
-     :student: A college student in ZJU majoring in Biomedical Engineering<br>
-     📖 Major in Biomedical Engineering<br>
-     💡<strong><font color="#788bb8" size=3> Make BME Great Again！</font> </strong><br>
-     ❤️ Optimistic enfj&technical lover
-     
--   :simple-materialformkdocs:{ .lg .middle } 我的收藏
-    
-    ---
-
-     🚀 [我的个人导航站](https://muchili-code.github.io/Navigation/navigation.html)<br>
-     📋️ [我的大佬朋友们](https://muchili-code.github.io/link/index.html)<br>
-     🏷️ [我的个人生活主页](https://blog-of-eden.vercel.app/)<br>
-     🛡️ [建站资料](https://muchili-code.github.io/indices/Site_Instruction/)<br>
-
--   :material-book-education:{ .lg .middle } To Do List
-
-    ---
-
-    - [ ] 补充<del>[大二](https://muchili-code.github.io/indices/College2/)</del>的笔记
-    - [ ] 优化首页的内容与排版形式 <progress class="prog-custom" value="75" max="100"></progress> 75%
-    - [ ] 调整大三的笔记排版
-
-
-</div>
-
-
----
-
-<center size="2.5"> 芳乃太美啦 </center>
-
-
-
-<div style="text-align: center;">
-  <img src="./images/朝武芳乃.png" style="width: 80%; max-width: 100%;" />
-</div>
-
-
-<strong>
-     <center>
-          <font color="#788bb8" size="3" class="ml3"> Ciallo～(∠・ω＜)⌒☆ </font>
-     </center>     
-</strong>
-
+<figure class="journal-favorite">
+  <h2>芳乃太美啦</h2>
+  <img loading="lazy" src="images/朝武芳乃.png" alt="朝武芳乃眨眼的收藏插画" width="846" height="506">
+  <figcaption>Ciallo～(∠・ω＜)⌒☆</figcaption>
+</figure>

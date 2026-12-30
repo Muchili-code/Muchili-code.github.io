@@ -1,5 +1,9 @@
 ---
-statistics: false
+title: 友情链接
+glightbox: false
+hide:
+  - statistics
+  - toc
 comments: true
 ---
 
@@ -66,7 +70,7 @@ comments: true
   /* --- 标题 --- */
   .card .card-header a {
     font-size: 0.85rem;
-    color: #608dbd;
+    color: var(--reading-accent);
     line-height: 1.2;
     text-transform: none;
     font-weight: bold;
@@ -80,7 +84,7 @@ comments: true
   /* --- 正文/简介 --- */
   .card .card-header .info {
     font-size: 0.6rem;
-    color: #a3a3a3;
+    color: var(--md-default-fg-color--light);
     font-weight: normal; 
     text-transform: none;
     font-family: inherit; 
@@ -104,13 +108,13 @@ comments: true
 </div>
 
 
-<h>我的朋友们和大佬</h>
+# 我的朋友们和大佬
 
 <div class="link-container">
 
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/176311727?s=400&u=953f4d2a796d80a222e47435383aefddf0a94371&v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/176311727?s=400&u=953f4d2a796d80a222e47435383aefddf0a94371&v=4" />
     <div class="card-header">
       <a href="https://www.cnblogs.com/Muchilli" target="_blank">慕迟离</a>
       <div class="info">Keep the beginner's mind</div>
@@ -119,7 +123,7 @@ comments: true
   </div> 
 
   <div class="card">
-    <img class="ava" src="https://blog-of-eden.vercel.app/images/art/e00f1b0a3fc0b8bb.png" />
+    <img class="ava" loading="lazy" alt="" src="https://blog-of-eden.vercel.app/images/art/e00f1b0a3fc0b8bb.png" />
     <div class="card-header">
       <a href="https://blog-of-eden.vercel.app/" target="_blank">Eden Silas</a>
       <div class="info">听自己的心，徘徊还是所向披靡</div>
@@ -127,7 +131,7 @@ comments: true
   </div> 
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/44120331?v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/44120331?v=4" />
     <div class="card-header">
       <a href="https://note.tonycrane.cc/" target="_blank">鹤翔万里</a>
       <div class="info">ZJU MkDocs 笔记流鼻祖</div>
@@ -135,7 +139,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/88835299?v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/88835299?v=4" />
     <div class="card-header">
       <a href="https://note.noughtq.top/" target="_blank">NoughtQ</a>
       <div class="info">CS笔记大全</div>
@@ -143,7 +147,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/48550237?v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/48550237?v=4" />
     <div class="card-header">
       <a href="https://isshikihugh.github.io/zju-cs-asio/" target="_blank">ZJU CS</a>
       <div class="info">各类与 ZJU-CS 有关的网站</div>
@@ -151,7 +155,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://pic4.zhimg.com/80/v2-a0456a5f527c1923f096759f2926012f_1440w.webp" />
+    <img class="ava" loading="lazy" alt="" src="https://pic4.zhimg.com/80/v2-a0456a5f527c1923f096759f2926012f_1440w.webp" />
     <div class="card-header">
       <a href="https://wcowin.work/" target="_blank">Wcowin’s blog</a>
       <div class="info">循此苦旅，以达星辰</div>
@@ -159,15 +163,15 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/157186956?v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/157186956?v=4" />
     <div class="card-header">
-      <a href="https://wbx0710.github.io/mymkdocs/index.html" target="_blank">BiXing's Notebook</a>
+      <a href="https://bixingwu.com/mymkdocs/" target="_blank">BiXing's Notebook</a>
       <div class="info">ACEEer,bxgg真神</div>
     </div>
   </div>
 
   <div class="card">
-    <img class="ava" src="https://xw-soleil.github.io/img/myavatar.jpg" />
+    <img class="ava" loading="lazy" alt="" src="https://xw-soleil.github.io/img/myavatar.jpg" />
     <div class="card-header">
       <a href="https://xw-soleil.github.io/" target="_blank">Soleil’s Notebook</a>
       <div class="info">ACEEer,xw亦神</div>
@@ -175,7 +179,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://avatars.githubusercontent.com/u/140944302?v=4" />
+    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/140944302?v=4" />
     <div class="card-header">
       <a href="https://www.aboatwithflow.top/" target="_blank">Aboat’s Blog</a>
       <div class="info">ACEEer,Aboat Withflow</div>
@@ -183,7 +187,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://www.z-cosy.top/avatar.svg" />
+    <img class="ava" loading="lazy" alt="" src="https://www.z-cosy.top/avatar.svg" />
     <div class="card-header">
       <a href="https://www.z-cosy.top/" target="_blank">Z-cozy</a>
       <div class="info">wbgg</div>
@@ -191,7 +195,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://blog.unmyic.com/img/avatar.png" />
+    <img class="ava" loading="lazy" alt="" src="https://blog.unmyic.com/img/avatar.png" />
     <div class="card-header">
       <a href="https://blog.unmyic.com/" target="_blank">unmyic</a>
       <div class="info">jfgg</div>
@@ -199,7 +203,7 @@ comments: true
   </div>
 
   <div class="card">
-    <img class="ava" src="https://aprsev.github.io/pic/nav-logo.png" />
+    <img class="ava" loading="lazy" alt="" src="https://aprsev.github.io/pic/nav-logo.png" />
     <div class="card-header">
       <a href="https://aprsev.github.io/" target="_blank">aprsev</a>
       <div class="info">Aprsev house</div>
@@ -207,7 +211,7 @@ comments: true
   </div>
   
   <div class="card">
-    <img class="ava" src="https://lh-0124.github.io/img/%E5%A4%B4%E5%83%8F.jpg" />
+    <img class="ava" loading="lazy" alt="" src="https://lh-0124.github.io/img/%E5%A4%B4%E5%83%8F.jpg" />
     <div class="card-header">
       <a href="https://lh-0124.github.io/LHstudy/" target="_blank">LH's Study Site</a>
       <div class="info">98学习天地版主</div>

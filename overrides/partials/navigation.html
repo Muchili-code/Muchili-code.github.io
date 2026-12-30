@@ -21,12 +21,12 @@
           <button id="toggleBtn" type="button" class="footer-btn" title="折叠"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg></button>
       </div>
   </nav>
-  <main class="nav-main">
+  <div class="nav-main">
       <div class="header-area">
           <div class="main-title">我的导航站</div>
-          <div style="font-size: 18px; color: var(--text-sub);">
+          <div class="nav-motto">
               优绩主义挥舞着鞭子，驱使我去追赶每一个领域的领跑者。<br>
-              <span style="font-size: 0.8em; opacity: 0.8;">而漫无目的的奔忙，结局注定是平庸与疲惫。</span>
+              <span>而漫无目的的奔忙，结局注定是平庸与疲惫。</span>
           </div>
       </div>
 
@@ -35,7 +35,7 @@
           <div id="{{ category.id }}-title" class="category-title">{{ category.icon }} {{ category.title }}</div>
           <div class="grid-wrapper">
               {% for site in category.sites %}
-              <a href="{{ site.url }}" target="_blank" rel="noopener" class="nav-card">
+              <a href="{{ site.url }}" class="nav-card"{% if site.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>
                   <img loading="lazy" decoding="async" class="icon-img" src="./images/{{ site.icon }}" alt="">
                   <div class="title">{{ site.title }}</div>
                   <div class="desc">{{ site.description }}</div>
@@ -45,5 +45,5 @@
       </section>
       {% endfor %}
       <div class="footer-quote"><span id="typing-text">正在加载灵感...</span></div>
-  </main>
+  </div>
 </div>
