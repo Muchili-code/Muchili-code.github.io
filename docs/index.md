@@ -107,89 +107,147 @@ hide:
   </div>
 </section>
 
-<section id="blog-info" class="paper-card blog-card" aria-labelledby="blog-heading">
-  <h2 id="blog-heading" class="card-heading">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v5H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10M3 17h7m2-6 8-8 2 2-8 8-3 1Z"/></svg>
-    Blog 信息
-  </h2>
-  <div class="blog-spread">
-    <div class="blog-copy">
-      <ul class="blog-facts">
-        <li>这是我的<mark>笔记本</mark>，用来记录大学学习生活和一些个人感悟。<a href="https://blog-of-eden.vercel.app/">我的个人主页 ↗</a></li>
-        <li><a href="changelog.html">上次更新</a> 于 {{ git_revision_date_localized }}</li>
-        <li>本站共有 <b>{{ pages }}</b> 个页面，<b>{{ words }}</b> 个字，<b>{{ codes }}</b> 行代码，<b>{{ images }}</b> 张图片。</li>
-      </ul>
-      <div class="journal-plans" role="group" aria-label="我的计划与寄语">
-        <input type="radio" id="plan-short" name="plan" checked>
-        <label for="plan-short">短期计划</label>
-        <input type="radio" id="plan-long" name="plan">
-        <label for="plan-long">长期计划</label>
-        <input type="radio" id="plan-words" name="plan">
-        <label for="plan-words">对自己说的话</label>
-        <div class="plan-pages">
-          <p>好好学习，天天向上</p>
-          <p>全面发展，屹立群山之巅！</p>
-          <p>⭐ 星河璀璨，🚀 志凌九霄<br>放弃的理由可以有很多个，但是坚持的理由只要一个。</p>
+<section id="blog-info" class="journal-book" aria-labelledby="blog-heading">
+  <div class="book-spread">
+    <div class="book-gutter" aria-hidden="true"></div>
+    <div class="book-story">
+      <div class="book-heading">
+        <h2 id="blog-heading"><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="3" width="19" height="22" rx="3" fill="var(--fill)"/><path d="M10 3v22M3 8h4m-4 6h4m-4 6h4M14 9h6m-6 4h4"/><path d="M13 3v5l2.5-1L18 8V3Z" fill="var(--accent)"/></svg><span>Blog 信息</span></h2>
+        <a class="book-updated" href="changelog.html"><span class="book-updated-label">上次更新</span> <span class="book-date">{{ git_revision_date_localized }}</span></a>
+      </div>
+      <div class="book-text">
+        <p>这是我的<mark>笔记本</mark>，用来记录大学<span class="book-phrase">学习生活</span>和一些<span class="book-phrase">个人感悟。</span> <a href="https://blog-of-eden.vercel.app/">我的个人主页 <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21 21 7M8 7h13v13"/></svg></a></p>
+      </div>
+      <dl class="book-totals">
+        <div>
+          <dt><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="16" height="19" rx="2" fill="var(--fill)"/><path d="M8 3h10l6 6v11a2 2 0 0 1-2 2H8Z" fill="var(--back)"/><path d="M18 3v6h6m-12 4h8m-8 4h5"/></svg>页面</dt>
+          <dd>{{ pages }}</dd>
+        </div>
+        <div>
+          <dt><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="m4 24 2-8 14-14q5 1 6 6L12 22Z" fill="var(--fill)"/><path d="m6 16 6 6-8 2Z" fill="var(--back)"/><path d="m16 6 6 6M9 19l10-10m-5 15h10"/></svg>字数</dt>
+          <dd>{{ words }}</dd>
+        </div>
+        <div>
+          <dt><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="2.5" y="4" width="23" height="20" rx="2.5" fill="var(--fill)"/><path d="M3 10h22M6 7h.2m3 0h.2m.5 7L7 17l3 3m8-6 3 3-3 3m-3-7-2 8"/></svg>代码行</dt>
+          <dd>{{ codes }}</dd>
+        </div>
+        <div>
+          <dt><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="22" height="20" rx="3" fill="var(--fill)"/><circle cx="18" cy="10" r="2" fill="var(--accent)"/><path d="m3 19 7-7 6 7 4-3 5 5-2 3H5l-2-2Z" fill="var(--back)"/></svg>图片</dt>
+          <dd>{{ images }}</dd>
+        </div>
+      </dl>
+      <div class="book-plans">
+        <div class="book-tabs" role="tablist" aria-label="计划与寄语">
+          <button role="tab" id="plan-short" aria-selected="false" tabindex="-1" aria-controls="short-note" type="button">短期计划</button>
+          <button role="tab" id="plan-long" aria-selected="false" tabindex="-1" aria-controls="long-note" type="button">长期计划</button>
+          <button role="tab" id="plan-words" aria-selected="true" aria-controls="personal-note" type="button">对自己说的话</button>
+        </div>
+        <div class="book-pad">
+          <div class="book-words">
+            <p role="tabpanel" tabindex="0" id="short-note" aria-labelledby="plan-short" hidden>好好学习，天天向上</p>
+            <p role="tabpanel" tabindex="0" id="long-note" aria-labelledby="plan-long" hidden>全面发展，屹立群山之巅！</p>
+            <p role="tabpanel" tabindex="0" id="personal-note" aria-labelledby="plan-words"><strong><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2.5 17 11l8 3-8 3-3 8.5-3-8.5-8-3 8-3Z" fill="var(--accent)"/></svg> 星河璀璨，志凌九霄</strong><br><span class="book-phrase">放弃的理由可以有很多个，</span><span class="book-phrase">但是坚持的理由只要一个。</span></p>
+            <svg class="book-plane" aria-hidden="true" viewBox="0 0 136 57" fill="none">
+              <path d="M2 47q25 13 48-8c21-21-13-28-15-12s47 16 64-5" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round"/>
+              <path d="M92 17 132 3 115 37 108 24 99 29 101 22Z" fill="#c0e6f6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M99 29 106 21 132 3 101 22m5-1 9 16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
+    <div class="book-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="journal-music">
-      <div class="music-print">
-        <img src="images/wallpaper_2.png" alt="窗边的少女与雨后的夜空" width="480" height="270" loading="lazy">
-        <div class="music-caption">
-          <h3>潮汐手记</h3>
-          <span>原创钢琴曲 · 海边手账</span>
-        </div>
-        <audio controls preload="metadata" aria-label="潮汐手记" src="assets/audio/tide-journal.mp3"></audio>
+      <figure class="book-print">
+        <button class="book-print-inner" type="button" aria-label="放大窗边插画" aria-haspopup="dialog" aria-controls="journal-photo-view">
+          <img loading="lazy" src="images/wallpaper_2.png" width="480" height="270" alt="窗边的少女与雨后的夜空">
+          <span class="book-zoom" aria-hidden="true"><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m18 18 7 7M12 8v8m-4-4h8"/></svg></span>
+        </button>
+        <figcaption>听听歌，舒缓一整天的疲惫！<span class="book-stars" aria-hidden="true">✧</span></figcaption>
+        <svg class="book-stamp" aria-hidden="true" viewBox="0 0 108 92" fill="none" stroke="currentColor" stroke-linecap="round">
+          <g transform="rotate(-16 60 47)">
+            <circle cx="62" cy="46" r="38" stroke-width="2.5"/><circle cx="62" cy="46" r="33" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+            <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Georgia,serif" font-weight="bold"><text x="62" y="27" font-size="9" letter-spacing="1">Z J U</text><text x="62" y="69" font-size="8" letter-spacing="1">MUCHILI</text></g>
+            <path d="M46 52h31l-5 6H52z M60 50V31L48 48h12M64 32v16h12z" stroke-width="1.7"/>
+            <path d="M0 35q6-5 14 0t13 0 12 0M1 42q6-5 14 0t13 0 12 0M2 49q6-5 14 0t13 0 12 0" stroke-width="2"/>
+          </g>
+        </svg>
+      </figure>
+      <div class="book-audio">
+        <audio controls preload="metadata" aria-label="潮汐手记，原创钢琴曲" src="assets/audio/tide-journal.mp3"></audio>
         <div class="music-controls" hidden>
           <button class="music-toggle" type="button" aria-label="播放潮汐手记">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M6 4v16l14-8Z"/><path class="pause-shape" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M7 4v16l13-8Z"/><path class="pause-shape" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
           </button>
-          <span class="music-elapsed">0:00</span>
-          <input type="range" min="0" max="60" step="0.1" value="0" aria-label="播放进度">
-          <span class="music-duration">1:00</span>
-          <button type="button" class="music-loop" aria-label="单曲循环" aria-pressed="false" title="单曲循环">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 2 4 4-4 4m4-4H7a4 4 0 0 0-4 4v2m6 10-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-2"/></svg>
-          </button>
+          <div class="book-track">
+            <div><strong title="原创钢琴曲">潮汐手记<span class="book-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span></strong><span><span class="music-elapsed">0:00</span> / <span class="music-duration">1:00</span></span></div>
+            <input type="range" min="0" max="60" step="0.1" value="0" aria-label="播放进度">
+          </div>
+          <button type="button" class="music-loop" aria-label="单曲循环" aria-pressed="false" title="单曲循环"><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="m16 3 5 4-5 4m5-4H9a5 5 0 0 0-5 5v2m8 11-5-4 5-4m-5 4h12a5 5 0 0 0 5-5v-2"/></svg></button>
         </div>
+        <a class="book-previous" title="网易云原曲" href="https://music.163.com/#/song?id=2089023383" target="_blank" rel="noopener">以前在听的歌 <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21 21 7M8 7h13v13"/></svg></a>
       </div>
-      <p><span>听听歌，舒缓一整天的疲惫！</span><a href="https://music.163.com/#/song?id=2089023383">网易云原曲 ↗</a></p>
     </div>
   </div>
+  <div class="journal-cards" id="card-trio">
+    <section class="journal-card book-profile">
+      <div class="book-card-heading">
+        <h2><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 13v7q7 5 14 0v-7" fill="var(--fill)"/><path d="m1.5 11 12-6L26 11l-12.5 6Z" fill="var(--fill)"/><path d="M25.5 11v8m0 0-1 3h2Z" fill="var(--accent)"/><path d="M13 11h2"/></svg><span>About me</span></h2>
+        <span class="book-number"><svg class="book-barcode" aria-hidden="true" viewBox="0 0 82 14" preserveAspectRatio="none"><path stroke="currentColor" d="M1 0v14 M4 0v14 M6 0v14 M9 0v14 M10 0v14 M11 0v14 M15 0v14 M16 0v14 M20 0v14 M23 0v14 M26 0v14 M27 0v14 M28 0v14 M32 0v14 M34 0v14 M36 0v14 M37 0v14 M42 0v14 M44 0v14 M46 0v14 M47 0v14 M48 0v14 M52 0v14 M54 0v14 M55 0v14 M60 0v14 M62 0v14 M63 0v14 M64 0v14 M68 0v14 M72 0v14 M73 0v14 M75 0v14 M79 0v14 M81 0v14"/></svg>ZJU ’23</span>
+      </div>
+      <div class="book-student">
+        <img alt="小熊头像" width="60" height="60" src="images/kuma.png">
+        <div>
+          <p>A college student in ZJU majoring in Biomedical Engineering.</p>
+          <div class="book-labels"><span>ZJU</span><span>BME</span><span>ENFJ</span></div>
+        </div>
+      </div>
+      <p class="book-bio">Optimistic ENFJ &amp; technical lover.</p>
+      <div class="book-pledge">Make BME Great Again! <span aria-hidden="true">✩</span></div>
+    </section>
+    <section class="journal-card book-links">
+      <div class="book-card-heading">
+        <h2><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="m14 2.5 3.7 7.3 8.2 1.4-6 5.7 1.5 8.3-7.4-4-7.4 4 1.5-8.3-6-5.7 8.2-1.4Z" fill="var(--fill)"/></svg><span>我的收藏</span></h2>
+        <span class="book-flag" aria-hidden="true"></span>
+      </div>
+      <nav aria-label="我的收藏">
+        <a href="Navigation/navigation.html">
+          <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 8h2M3 7v2M23 23h3m-1.5-1.5v3" stroke="#dc9c24" stroke-width="1.4"/><circle cx="14" cy="14" r="10.5" fill="#f7c985"/><circle cx="14" cy="14" r="8.7" fill="#edf8fb" stroke-width="1.3"/><path d="M14 5.5v2m0 13v2m-8.5-8.5h2m13 0h2" stroke-width="1.4"/><path d="m8 20 4-8 8-4-4 8Z" fill="#88c8e8"/><path d="m20 8-8 4 4 4Z" fill="#f2907b"/><circle cx="14" cy="14" r=".8" fill="#fff"/></svg>
+          <span>我的个人导航站</span><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="link/index.html">
+          <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M11 4c0-2 2.1-2.2 3-.7C15 1.8 17 2 17 4c0 1.7-3 3.2-3 3.2S11 5.7 11 4Z" stroke="#a05d69" stroke-width="1.1" fill="#f79798"/><path d="M1.5 23v-2.2c1-6.5 12-6.5 13 0V23Z" fill="#85c7ee"/><path d="M13 24v-2q.7-5 6.5-5 6 0 7 5v2Z" fill="#d3baf0"/><circle cx="8" cy="12" r="4.2" fill="#ffe7b6"/><circle cx="20" cy="12.8" r="4.2" fill="#f5ccae"/><path d="M6.5 13v.1M9.5 13v.1m9 .5v.1m3-.1v.1" stroke-width="1.3"/></svg>
+          <span>我的大佬朋友们</span><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="https://blog-of-eden.vercel.app/" target="_blank" rel="noopener">
+          <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M18 4h4v9h-4Z" fill="#e59b7b"/><path d="M4 12v12h20V12L14 4Z" fill="#fff0c9"/><path d="M1 13 14 2l13 11-2 2L14 6 3 15Z" fill="#ef9476"/><path d="M8 24v-7a2.5 2.5 0 0 1 5 0v7Z" fill="#80bfae"/><path d="M16 15h5v5h-5Z" fill="#9bd7f0"/><circle cx="14" cy="10" r="1.35" fill="#f7cf73"/></svg>
+          <span>我的个人生活主页</span><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 21 21 7M8 7h13v13"/></svg>
+        </a>
+        <a href="indices/Site_Instruction/index.html">
+          <svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23 19.5 3.5l5 4.5-16.3 18Z" fill="#f5d078"/><path d="m17 7 2 2m-5 2 1.5 1.5m-5 2 2 2m-5 2L9 20" stroke-width="1.3"/><path d="M3 6 6 3l17 16 2 6-6-2Z" fill="#89d5b6"/><path d="m3 6 3-3 4 4-3 3Z" fill="#f4a29a"/><path d="m23 19 2 6-6-2Z" fill="#fff0cc"/><path d="m9 8.5 12 12" stroke-width="1"/></svg>
+          <span>建站资料</span><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h19m-7-7 7 7-7 7"/></svg>
+        </a>
+      </nav>
+    </section>
+    <section class="journal-card book-work">
+      <div class="book-card-heading">
+        <h2><svg class="book-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="21" rx="3" fill="var(--fill)"/><path d="M8 10h12v12H8z" fill="var(--back)" stroke="none"/><path d="M10 4h2a2 2 0 0 1 4 0h2v4h-8Z" fill="var(--back)"/><path d="m9 15 3 3 7-6m-6 10h6"/></svg><span>To Do List</span></h2>
+        <svg class="book-clip" aria-hidden="true" viewBox="0 0 32 66" fill="none">
+          <path d="M7 20V49a10 10 0 0 0 20 0V10a7 7 0 0 0-14 0v38a4 4 0 0 0 8 0V18" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M7 20V49m7-38v36m13-34v36" stroke="white" opacity=".5" stroke-width="1"/>
+        </svg>
+      </div>
+      <ul class="book-tasks">
+        <li><span>补充<del><a href="indices/College2/index.html">大二</a></del>的笔记</span></li>
+        <li>
+          <span>优化首页的<span class="book-phrase">内容与排版形式</span></span>
+          <div class="book-progress"><progress value="75" max="100" aria-label="首页排版进度"></progress><span>75%</span></div>
+        </li>
+        <li><span>调整大三的笔记排版</span></li>
+      </ul>
+    </section>
+  </div>
 </section>
-
-<div class="journal-columns">
-  <section class="paper-card">
-    <h2 class="card-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM14 10h4m-4 4h3M5 16a3.5 3.5 0 0 1 7 0"/><circle cx="8.5" cy="10" r="2.2"/></svg>
-      About me
-    </h2>
-    <p>A college student in ZJU majoring in Biomedical Engineering.</p>
-    <p>Optimistic ENFJ &amp; technical lover.</p>
-    <p class="handwriting">Make BME Great Again！</p>
-  </section>
-  <section class="paper-card journal-collection">
-    <h2 class="card-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg>
-      我的收藏
-    </h2>
-    <a href="Navigation/navigation.html">我的个人导航站</a>
-    <a href="link/index.html">我的大佬朋友们</a>
-    <a href="https://blog-of-eden.vercel.app/">我的个人生活主页</a>
-    <a href="indices/Site_Instruction/index.html">建站资料</a>
-  </section>
-  <section class="paper-card">
-    <h2 class="card-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v16h16V5h-4M9 3h6v4H9zM8 13l3 3 5-6"/></svg>
-      To Do List
-    </h2>
-    <ul class="journal-todos">
-      <li>补充<del><a href="indices/College2/index.html">大二</a></del>的笔记</li>
-      <li>优化首页的内容与排版形式<br><progress max="100" value="75" aria-label="首页排版进度"></progress>　75%</li>
-      <li>调整大三的笔记排版</li>
-    </ul>
-  </section>
-</div>
 
 <figure class="journal-favorite">
   <h2>芳乃太美啦</h2>

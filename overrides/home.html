@@ -3,6 +3,7 @@
 {% block extrahead %}
   {{ super() }}
   <link rel="stylesheet" href="{{ 'css/home.css' | url }}">
+  <link rel="stylesheet" href="{{ 'css/home-cards.css' | url }}">
   <script defer src="{{ 'javascripts/home.js' | url }}"></script>
 {% endblock %}
 
@@ -31,4 +32,11 @@
       </div>
     </article>
   </div>
+  <dialog class="book-image-modal" id="journal-photo-view" aria-label="欣赏插画">
+    <figure>
+      <button type="button" autofocus aria-label="关闭大图">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 12 12M5 17 17 5"/></svg>
+      </button>
+    </figure>
+  </dialog>
 {% endblock %}

@@ -67,7 +67,7 @@ function revealJournal() {
   }, { rootMargin: "0px 0px -24px" });
 
   for (const item of document.querySelectorAll(
-    ".journal-meta, .profile-sheet, .journal-title, .projects a, .paper-card, .journal-favorite"
+    ".journal-meta, .profile-sheet, .journal-title, .projects a, .book-spread, .journal-card, .journal-favorite"
   )) {
     if (item.getBoundingClientRect().bottom < 0) continue;
     item.classList.add("reveal-item", "await-reveal");
@@ -194,7 +194,103 @@ function setupMusic() {
   controls.hidden = false;
 }
 
+function formatBookDetails() {
+  // Keep the plugin's full timestamp in its tooltip and show only the day on the stamp.
+  const updated = document.querySelector(".book-updated");
+  const date = updated.querySelector(".book-date");
+  const timestamp = date.textContent.trim();
+  updated.title = "上次更新于 " + timestamp;
+  updated.setAttribute("aria-label", updated.title);
+  (date.firstElementChild || date).textContent = timestamp.split(/\s+/)[0];
+
+  const format = new Intl.NumberFormat("en-US");
+  for (const total of document.querySelectorAll(".book-totals dd")) {
+    const value = Number(total.textContent);
+    if (Number.isFinite(value)) total.textContent = format.format(value);
+  }
+}
+
+function setupPlans() {
+  const tabs = [...document.querySelectorAll(".book-tabs [role=tab]")];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  const sheet = document.querySelector(".book-words");
+  let current = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+  let turning;
+
+  function discardSheet() {
+    turning?.remove();
+    turning = null;
+  }
+
+  function select(index) {
+    if (index === current) return;
+    discardSheet();
+    if (!reducedMotion.matches) {
+      // Animate only the outgoing paper. The live panels stay in place for keyboard users.
+      const copy = sheet.cloneNode(true);
+      copy.inert = true;
+      copy.setAttribute("aria-hidden", "true");
+      for (const panel of copy.querySelectorAll("[role=tabpanel]")) {
+        for (const attr of ["id", "role", "aria-labelledby", "tabindex"]) panel.removeAttribute(attr);
+      }
+      copy.style.setProperty("--note", getComputedStyle(sheet).getPropertyValue("--note"));
+      copy.style.setProperty("--tilt", index > current ? "2.7deg" : "-2.7deg");
+      copy.classList.add("is-turning");
+      copy.addEventListener("animationend", event => {
+        if (event.target === copy && turning === copy) discardSheet();
+      });
+      sheet.after(copy);
+      turning = copy;
+    }
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    current = index;
+  }
+
+  reducedMotion.addEventListener("change", discardSheet);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      let next;
+      switch (event.key) {
+        case "Home": next = 0; break;
+        case "End": next = tabs.length - 1; break;
+        case "ArrowRight": next = (index + 1) % tabs.length; break;
+        case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+        default: return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      tabs[next].focus({ preventScroll: true });
+      select(next);
+    });
+  });
+}
+
+function setupJournalPhoto() {
+  const button = document.querySelector(".book-print-inner");
+  const dialog = document.getElementById(button.getAttribute("aria-controls"));
+  const photo = button.querySelector("img").cloneNode(false);
+  photo.removeAttribute("width");
+  photo.removeAttribute("height");
+  dialog.querySelector("figure").prepend(photo);
+  button.addEventListener("click", () => dialog.showModal());
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => button.focus({ preventScroll: true }));
+}
+
 setupCover();
 setupShortcuts();
 setupMusic();
+formatBookDetails();
+setupPlans();
+setupJournalPhoto();
 revealJournal();
