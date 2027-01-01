@@ -1,7 +1,7 @@
 /* The open notebook and the three cards below it share the homepage palette. */
 .journal-book {
-  --blue: #126d97;
-  --deep: #205575;
+  --blue: var(--reading-accent);
+  --deep: var(--md-accent-fg-color);
   --leaf: #207963;
   --ochre: #97631f;
   --indigo: #64589d;

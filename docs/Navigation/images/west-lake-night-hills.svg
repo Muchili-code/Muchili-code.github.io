@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <title>西湖夜色 · 远山与薄雾</title>
+  <defs>
+    <radialGradient id="air">
+      <stop stop-color="#406593" stop-opacity=".57"/>
+      <stop offset=".56" stop-color="#234b7b" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#173358" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#162a46"/>
+      <stop offset=".54" stop-color="#1a3353"/>
+      <stop offset="1" stop-color="#294660"/>
+    </linearGradient>
+    <linearGradient id="foothills" x2="0" y2="1">
+      <stop stop-color="#0c1c33"/>
+      <stop offset=".62" stop-color="#11263e"/>
+      <stop offset="1" stop-color="#1a334a"/>
+    </linearGradient>
+    <linearGradient id="haze" x2="0" y2="1">
+      <stop stop-color="#87b3d8" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#87b3d8" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#87b3d8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#89b8dd" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#467db4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- The transparent sky shows the two moving star fields. Solid ridges occlude them. -->
+  <ellipse cx="1180" cy="212" rx="670" ry="211" fill="url(#air)"/>
+  <ellipse cx="185" cy="198" rx="510" ry="194" fill="url(#air)" opacity=".57"/>
+  <path fill="url(#ridge)" d="M0 70l39 17 14-3 24 12 18-1 20 8 19-6 23 7 19-1 32 13
+    24-6 19 5 31-10 11 2 15-8 12 3 29-16 15 2 14-5 25 16 16 3 23 15 16 2 42 28 22 1
+    36 14 18-4 48 19 33-4 72 27 62 11 40-8 19 2 52-16 22-2 36-16 21 4 31-10 23 2
+    41-25 18 1 30-21 15 2 26 15 22 4 19 8 34-6 43 13 20-11 23 1 13-11 13 3 27-18 13 3
+    31-15 10 1 9-7 23-4 33-26 12 2 21-15 13 1 16-8 31 13 15-6 35 8 20-10 41-2
+    L1640 60V320H0Z"/>
+  <path fill="#132842" d="M0 140L33 128 55 129 116 93 135 97 153 82 168 80 188 87 199 84
+    218 92 236 90 267 115 284 119 321 139 343 145 360 141 389 152 436 159 511 190 545 187
+    580 197 642 202 701 223 788 238 847 249H0ZM1600 42L1566 70 1542 72 1510 99 1494 94
+    1468 114 1443 119 1416 141 1395 138 1364 156 1342 155 1313 166 1291 165 1256 186
+    1219 182 1173 204 1135 211 1098 205 1045 222 980 230 908 254H1600Z"/>
+  <path fill="url(#haze)" d="M0 96H1600V222H0Z"/>
+  <path fill="url(#foothills)" d="M0 107L29 109 40 106 65 124 73 121 111 140 129 140
+    157 156 189 165 235 185 270 179 297 186 314 183 349 200 387 211 440 234 543 238
+    603 250 758 251 833 246 894 250 1022 239 1060 234 1125 217 1163 219 1227 194 1250 197
+    1287 184 1318 189 1353 180 1373 185 1405 160 1439 157 1462 141 1478 144 1519 119
+    1531 121 1552 107 1566 110 1600 100V320H0Z"/>
+  <path fill="url(#haze)" d="M0 191H1600V300H0Z"/>
+  <ellipse cx="1176" cy="240" rx="430" ry="100" fill="url(#light)"/>
+</svg>

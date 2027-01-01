@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1200 336 400 96" preserveAspectRatio="none">
+  <title>晴日西湖 · 篷船与倒影</title>
+  <defs>
+    <linearGradient id="bamboo" x2="0" y2="1">
+      <stop stop-color="#ffe3a0"/>
+      <stop offset=".44" stop-color="#d8a467"/>
+      <stop offset="1" stop-color="#a37144"/>
+    </linearGradient>
+    <g id="sampan">
+      <path fill="#47777a" d="M-3-3Q23 2 50 1t56-4q-10 10-19 12H17Q5 5-3-3Z"/>
+      <path fill="#be894e" d="M15-1h75l-5 5H21Z"/>
+      <path fill="url(#bamboo)" d="M37-21h27Q76-21 77 1H47Z"/>
+      <path fill="#42656a" stroke="#f6cd86" stroke-width="2.5" d="M26 1q0-22 11-22T49 1Z"/>
+      <path fill="#d3a05d" d="M28 0v-4h8v4m1 0v-7h3v7"/>
+      <path fill="none" stroke="#845f35" stroke-width="1.1" d="M47-21Q58-21 58 1M56-21Q68-21 68 1"/>
+      <path fill="none" stroke="#ffedbc" stroke-width="1.7" d="M-3-3Q53 6 106-3M32-20q11-2 34-1"/>
+      <path stroke="#635f48" stroke-width="2" d="M85-8v10M79-7l39 16"/>
+      <path stroke="#93693e" stroke-width="3.4" d="M109 5l11 5"/>
+    </g>
+  </defs>
+  <ellipse cx="1365" cy="380" rx="67" ry="2" fill="#3e9491" opacity=".5"/>
+  <use href="#sampan" transform="translate(1310 370)" opacity=".86"/>
+  <use href="#sampan" transform="translate(1310 386) scale(1 -.68)" opacity=".33"/>
+  <g fill="none" stroke="#f9ffff" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round">
+    <path d="M1222 378h77m113 1h87m-267 12h47m-79 15h118M1433 384l110 8m-101-3 51 7"/>
+    <path d="M1300 381h42m5 0h14m23 0h7M1326 386h18m8 0h71M1302 391h18m35 4h20m6 0h12m10 0h27M1336 402h8m36 5h14"/>
+  </g>
+  <path stroke="#fff1bd" stroke-width="2" stroke-linecap="round" d="M1331 383h25m17 0h28m-60 11h21m6-5h15m-41 11h12"/>
+</svg>

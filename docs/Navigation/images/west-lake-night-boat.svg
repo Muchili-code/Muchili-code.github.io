@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1200 336 400 96" preserveAspectRatio="none">
+  <title>西湖夜色 · 渔火与舟影</title>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ffbd62" stop-opacity=".85"/>
+      <stop offset=".44" stop-color="#ff9e3d" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#ff8f2f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cabin" x2="0" y2="1">
+      <stop stop-color="#4b6c8c"/>
+      <stop offset=".19" stop-color="#203650"/>
+      <stop offset="1" stop-color="#071120"/>
+    </linearGradient>
+    <g id="boat">
+      <path fill="#09101c" stroke="#5b819c" stroke-width="1.4" d="M0 0q44 7 104 0l-14 9H16Z"/>
+      <path fill="url(#cabin)" stroke="#405b74" d="M28 2v-7q0-12 11-12h25q11 0 12 19Z"/>
+      <path fill="#080f1a" stroke="#9c8568" d="M30 1v-7a9 9 0 0 1 18 0v7Z"/>
+      <path stroke="#57718a" d="M53-16q8 4 7 17M81-4l38 13" fill="none"/>
+      <path stroke="#b99866" d="M25 1v-16h-7v4" fill="none"/>
+      <circle cx="18" cy="-7" r="13" fill="url(#glow)" opacity=".85"/>
+      <rect x="15.5" y="-11" width="5" height="7" rx="2" fill="#efc47d"/>
+      <path stroke="#d89a56" d="M12 2l24 1"/>
+    </g>
+  </defs>
+  <use href="#boat" transform="translate(1310 370)"/>
+  <use href="#boat" transform="translate(1310 386) scale(1 -.68)" opacity=".48"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#6888a7" opacity=".65" d="M1268 378h42m94 0h53m12 0h33M1298 382h52m9 0h18m9 0h29
+      M1350 388h34m4 0h48M1311 396h16m11 0h26m11 0h21m20 0h45M1342 404h29"/>
+    <path stroke="#f3b86e" stroke-width="1.6" opacity=".62" d="M1324 383h10m-14 5h14m-8 5h10m-17 6h9m-5 5h15m-13 8h6"/>
+  </g>
+</svg>

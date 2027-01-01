@@ -2,7 +2,7 @@
 body[data-md-color-scheme] {
   --index-dim: color-mix(in srgb, var(--md-default-fg-color) 73%, var(--md-default-bg-color));
   --index-wash: color-mix(in srgb, var(--reading-accent) 8%, transparent);
-  --index-marker: #ffe39c9e;
+  --index-marker: color-mix(in srgb, var(--reading-marker) 68%, transparent);
 }
 body[data-md-color-scheme="slate"] { --index-marker: #a67c305e; }
 .md-tabs__link { font-size: .78rem; opacity: .86; margin-top: .62rem; }

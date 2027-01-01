@@ -1,137 +1,344 @@
-/*nav-script.js */
+(() => {
+  const page = document.querySelector(".nav-page-wrapper");
+  const sky = page.querySelector(".nav-sky");
+  const sidebar = page.querySelector(".nav-sidebar");
+  const menu = sidebar.querySelector(".sidebar-menu");
+  const main = page.querySelector(".nav-main");
+  const search = page.querySelector(".site-search");
+  const input = search.querySelector("input");
+  const clear = search.querySelector("button");
+  const shortcut = search.querySelector("kbd");
+  const status = search.querySelector("#search-count");
+  const favoritesOnly = menu.querySelector(".favorites-only");
+  const hint = page.querySelector(".favorite-hint");
+  const empty = main.querySelector(".nav-empty");
+  const phone = matchMedia("(max-width: 840px)");
+  // A narrow desktop window can have a horizontal menu and still support motion.
+  const skyMotion = matchMedia("(min-width: 500px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
 
-// --- 侧边栏逻辑 ---
-const sidebar = document.getElementById('sidebar');
-const toggleBtn = document.getElementById('toggleBtn');
-const svgPath = toggleBtn.querySelector('path');
-if(localStorage.getItem('sidebarState') === 'collapsed') { setCollapsed(true); }
+  // Privacy settings or a full storage quota mustn't disable navigation.
+  function read(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
 
-toggleBtn.addEventListener('click', () => { setCollapsed(!sidebar.classList.contains('collapsed')); });
+  function save(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+      return true;
+    } catch { return false; }
+  }
 
-function setCollapsed(collapse) {
-    if(collapse) {
-        sidebar.classList.add('collapsed');
-        svgPath.setAttribute('d', 'M13 5l7 7-7 7M5 5l7 7-7 7'); 
-        localStorage.setItem('sidebarState', 'collapsed');
-    } else {
-        sidebar.classList.remove('collapsed');
-        svgPath.setAttribute('d', 'M11 19l-7-7 7-7m8 14l-7-7 7-7');
-        localStorage.setItem('sidebarState', 'expanded');
+  const favoritesKey = "muchili.nav.favorites";
+  const favorites = new Set();
+  try {
+    const saved = JSON.parse(read(favoritesKey));
+    if (Array.isArray(saved)) saved.forEach(url => favorites.add(url));
+  } catch { /* Ignore invalid saved data. */ }
+
+  let starred = false;
+  let hintTimer;
+  function explainFavorites(persisted) {
+    if (persisted && read("muchili.nav.favoritesExplained")) return;
+    hint.textContent = persisted
+      ? "已加入「我的收藏」，仅保存在当前浏览器中。"
+      : "浏览器无法保存收藏，关闭此页后将丢失。";
+    if (persisted) save("muchili.nav.favoritesExplained", "1");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { hint.textContent = ""; }, 4200);
+  }
+
+  // Index the static markup once. Relative links stay portable across preview URLs.
+  const normalize = text => text.normalize("NFKC").toLowerCase();
+  const groups = [...menu.querySelectorAll("a.sidebar-item")].map(link => {
+    const section = document.getElementById(link.getAttribute("href").slice(1));
+    const category = link.querySelector(".sidebar-text").textContent;
+    const sites = [...section.querySelectorAll(".site-tile")].map(tile => {
+      const card = tile.querySelector(".nav-card");
+      const star = tile.querySelector(".site-star");
+      const url = card.getAttribute("href");
+      const name = card.querySelector(".title").textContent;
+      const description = card.querySelector(".desc").textContent;
+      const text = normalize([name, description, category, card.hostname].join(" "));
+      const img = card.querySelector("img");
+      if (img) {
+        const fallback = () => {
+          const letter = document.createElement("span");
+          letter.className = "icon-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = name[0];
+          img.replaceWith(letter);
+        };
+        if (img.complete && !img.naturalWidth) fallback();
+        else img.addEventListener("error", fallback, { once: true });
+      }
+      function showStar() {
+        const saved = favorites.has(url);
+        star.setAttribute("aria-pressed", String(saved));
+        star.title = saved ? "取消收藏" : "收藏站点";
+      }
+      showStar();
+      star.hidden = false;
+      star.addEventListener("click", () => {
+        if (favorites.has(url)) favorites.delete(url);
+        else favorites.add(url);
+        const persisted = save(favoritesKey, JSON.stringify([...favorites]));
+        if (favorites.has(url)) explainFavorites(persisted);
+        else hint.textContent = "";
+        showStar();
+        if (starred) {
+          filterSites();
+          favoritesOnly.focus({ preventScroll: true });
+        }
+      });
+      return { tile, card, url, text };
+    });
+    return { link, section, sites };
+  });
+
+  // Keep the active category in view without scrolling the entire page.
+  let selected;
+  let tracking = false;
+  let skyRange;
+  function trackCategory() {
+    tracking = false;
+    const scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (skyMotion.matches) {
+      // Extend the textures only when the page height changes. Scroll only moves them.
+      if (skyRange !== scrollRange) {
+        skyRange = scrollRange;
+        sky.style.setProperty("--sky-range", skyRange + "px");
+      }
+      const offset = Math.min(scrollRange, Math.max(0, window.scrollY));
+      sky.style.setProperty("--sky-scroll", offset + "px");
+      // Keep the boat on the lake and avoid fast travel on short filtered lists.
+      const progress = offset / Math.max(scrollRange, 2 * innerHeight, 1);
+      sky.style.setProperty("--lake-progress", String(progress));
     }
-}
+    // As the footer enters the viewport, keep the top of the rail below the header.
+    const end = phone.matches || !window.scrollY ? innerHeight : main.getBoundingClientRect().bottom;
+    const limit = end < innerHeight ? Math.round(end) + "px" : "";
+    const resized = sidebar.style.getPropertyValue("--rail-end") !== limit;
+    if (resized) sidebar.style.setProperty("--rail-end", limit);
 
-// Keep the current category visible in both the desktop rail and the phone tab strip.
-const menu = sidebar.querySelector('.sidebar-menu');
-const categories = [...document.querySelectorAll('.nav-main .category-box')];
-const links = [...menu.querySelectorAll('.sidebar-item')];
-let selected;
-let scheduled = false;
-function trackCategory() {
-    scheduled = false;
-    const threshold = window.innerWidth <= 768 ? 136 : 102;
-    let current = 0;
-    for (const [i, section] of categories.entries()) {
-        if (section.getBoundingClientRect().top > threshold) break;
-        current = i;
+    const visible = starred ? [] : groups.filter(group => !group.section.hidden);
+    let current = visible[0];
+    if (current) {
+      const threshold = parseFloat(getComputedStyle(current.section).scrollMarginTop) + 10;
+      for (const group of visible) {
+        if (group.section.getBoundingClientRect().top > threshold) break;
+        current = group;
+      }
+      if (window.scrollY > 0 && window.scrollY >= scrollRange - 3) {
+        // On tall screens several anchors can land at the same scroll position.
+        const target = visible.find(group => group.link.hash === location.hash);
+        current = target && target.section.getBoundingClientRect().top >= threshold - 12
+          ? target : visible.at(-1);
+      }
     }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
-        current = categories.length - 1;
-    }
-    const next = links[current];
-    if (!next || selected === next) return;
-    selected?.removeAttribute('aria-current');
-    selected = next;
-    selected.setAttribute('aria-current', 'location');
+    if (selected === current?.link && !resized) return;
+    selected?.removeAttribute("aria-current");
+    selected = current?.link;
+    if (!selected) return;
+    selected.setAttribute("aria-current", "location");
     const item = selected.getBoundingClientRect();
     const box = menu.getBoundingClientRect();
     if (item.right > box.right || item.left < box.left) {
-        menu.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
+      menu.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
     }
     if (item.bottom > box.bottom || item.top < box.top) {
-        menu.scrollTop += item.top - box.top + (item.height - box.height) / 2;
+      menu.scrollTop += item.top - box.top + (item.height - box.height) / 2;
     }
-}
-function scheduleTracking() {
-    if (!scheduled) requestAnimationFrame(trackCategory);
-    scheduled = true;
-}
-window.addEventListener('scroll', scheduleTracking, {passive: true});
-window.addEventListener('resize', scheduleTracking);
-window.addEventListener('load', trackCategory);
-trackCategory();
+  }
+  function scheduleTracking() {
+    if (!tracking) requestAnimationFrame(trackCategory);
+    tracking = true;
+  }
+  function syncSkyMotion() {
+    sky.classList.toggle("moving", skyMotion.matches);
+    scheduleTracking();
+  }
+  syncSkyMotion();
+  skyMotion.addEventListener("change", syncSkyMotion);
+  window.addEventListener("scroll", scheduleTracking, { passive: true });
+  window.addEventListener("load", scheduleTracking);
+  window.addEventListener("resize", () => {
+    selected?.removeAttribute("aria-current");
+    selected = null;
+    scheduleTracking();
+  });
 
-// --- 拖拽与重置逻辑 ---
-const root = document.documentElement;
-const resetBtn = document.getElementById('resetBtn');
-const savedTop = localStorage.getItem('sidebarTop');
-const savedBottom = localStorage.getItem('sidebarBottom');
-if (savedTop) root.style.setProperty('--sidebar-top', savedTop);
-if (savedBottom) root.style.setProperty('--sidebar-bottom', savedBottom);
+  let firstMatch;
+  function filterSites() {
+    const query = normalize(input.value.trim());
+    const words = query ? query.split(/\s+/) : [];
+    let total = 0;
+    firstMatch = null;
+    for (const group of groups) {
+      let count = 0;
+      for (const { tile, card, url, text } of group.sites) {
+        tile.hidden = (starred && !favorites.has(url)) || !words.every(word => text.includes(word));
+        if (tile.hidden) continue;
+        if (!firstMatch) firstMatch = card;
+        count++;
+      }
+      group.section.hidden = count === 0;
+      total += count;
+    }
+    clear.hidden = !input.value;
+    shortcut.hidden = !!input.value;
+    status.textContent = query ? total + " 个结果" : "";
+    favoritesOnly.setAttribute("aria-pressed", String(starred));
+    favoritesOnly.title = starred ? "返回全部站点" : "我的收藏（当前浏览器）";
+    input.placeholder = starred ? "在收藏中搜索" : "搜索站点、分类或域名";
+    empty.hidden = total > 0;
+    if (!total) {
+      const noStars = starred && !query;
+      empty.querySelector("h2").textContent = noStars ? "还没有收藏站点" : "没有找到匹配的站点";
+      empty.querySelector("p").textContent = noStars ? "点击站点右上角的星标，收藏会保存在当前浏览器中。" :
+        starred ? "试试其他关键词，或再点一次「我的收藏」返回全部站点。" : "试试站点名称、分类或域名。";
+    }
+    scheduleTracking();
+  }
+  function resetFilters() {
+    input.value = "";
+    starred = false;
+    filterSites();
+  }
+  function clearSearch() {
+    input.value = "";
+    filterSites();
+    input.focus();
+  }
 
-function makeResizable(resizer, isTop) {
-    resizer.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-        function onMouseMove(e) {
-            if (isTop) {
-                const newTop = Math.max(70, e.clientY);
-                root.style.setProperty('--sidebar-top', newTop + 'px');
-            } else {
-                const newBottom = Math.max(0, window.innerHeight - e.clientY);
-                root.style.setProperty('--sidebar-bottom', newBottom + 'px');
-            }
-        }
-        function onMouseUp() {
-            localStorage.setItem('sidebarTop', getComputedStyle(root).getPropertyValue('--sidebar-top'));
-            localStorage.setItem('sidebarBottom', getComputedStyle(root).getPropertyValue('--sidebar-bottom'));
-            document.removeEventListener('mousemove', onMouseMove);
-            document.removeEventListener('mouseup', onMouseUp);
-        }
+  search.hidden = false;
+  favoritesOnly.hidden = false;
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = "⌘ K";
+  input.addEventListener("input", filterSites);
+  clear.addEventListener("click", clearSearch);
+  input.addEventListener("keydown", event => {
+    if (event.isComposing) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (input.value) clearSearch();
+      else input.blur();
+    } else if (event.key === "Enter" && input.value.trim() && firstMatch) {
+      event.preventDefault();
+      firstMatch.click();
+    } else if (event.key === "ArrowDown" && firstMatch) {
+      event.preventDefault();
+      firstMatch.focus();
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k" ||
+        event.altKey || event.shiftKey || event.isComposing ||
+        document.querySelector("#__search:checked, #__drawer:checked")) return;
+    event.preventDefault();
+    search.scrollIntoView({ block: "center", behavior: "instant" });
+    input.focus({ preventScroll: true });
+    input.select();
+  });
+  favoritesOnly.addEventListener("click", () => {
+    starred = !starred;
+    input.value = "";
+    filterSites();
+    if (page.getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
+  });
+  empty.querySelector("button").addEventListener("click", () => {
+    resetFilters();
+    input.focus();
+  });
+  // Category links leave the favorites filter before the native fragment jump.
+  function reveal(hash) {
+    const target = groups.find(group => group.link.hash === hash);
+    if (!target || (!starred && !target.section.hidden)) return;
+    resetFilters();
+    return target.section;
+  }
+  page.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) reveal(link.hash);
+  });
+  window.addEventListener("hashchange", () => {
+    reveal(location.hash)?.scrollIntoView();
+    scheduleTracking();
+  });
+
+  filterSites();
+
+  // Retain the old sidebar preference keys. Clamp their effective values in CSS.
+  const toggle = sidebar.querySelector("#toggleBtn");
+  const reset = sidebar.querySelector("#resetBtn");
+  function setCollapsed(collapsed) {
+    page.classList.toggle("sidebar-collapsed", collapsed);
+    toggle.title = collapsed ? "展开分类栏" : "折叠分类栏";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    scheduleTracking();
+  }
+  setCollapsed(read("sidebarState") === "collapsed");
+  sidebar.querySelector(".sidebar-footer").hidden = false;
+  toggle.addEventListener("click", () => {
+    const collapse = !page.classList.contains("sidebar-collapsed");
+    setCollapsed(collapse);
+    save("sidebarState", collapse ? "collapsed" : "expanded");
+  });
+
+  function setBounds(top, bottom) {
+    sidebar.style.setProperty("--sidebar-top", top || "");
+    sidebar.style.setProperty("--sidebar-bottom", bottom || "");
+    sidebar.classList.toggle("resized", !!bottom);
+  }
+  setBounds(read("sidebarTop"), read("sidebarBottom"));
+  reset.addEventListener("click", () => {
+    setBounds(null, null);
+    save("sidebarTop", null);
+    save("sidebarBottom", null);
+  });
+  for (const handle of sidebar.querySelectorAll(".resizer")) {
+    const fromTop = handle.classList.contains("top");
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || phone.matches) return;
+      handle.setPointerCapture(event.pointerId);
+      const { top, bottom } = sidebar.getBoundingClientRect();
+      handle.onpointermove = move => {
+        const delta = move.clientY - event.clientY;
+        const start = fromTop ? Math.min(top + delta, bottom - 150) : top;
+        const end = fromTop ? bottom : Math.max(top + 150, bottom + delta);
+        setBounds(Math.max(0, start) + "px", Math.max(8, innerHeight - end) + "px");
+      };
+      handle.onlostpointercapture = () => {
+        handle.onpointermove = null;
+        save("sidebarTop", sidebar.style.getPropertyValue("--sidebar-top") || null);
+        save("sidebarBottom", sidebar.style.getPropertyValue("--sidebar-bottom") || null);
+      };
     });
-}
-makeResizable(document.getElementById('resizer-top'), true);
-makeResizable(document.getElementById('resizer-bottom'), false);
+  }
 
-resetBtn.addEventListener('click', () => {
-    localStorage.removeItem('sidebarTop');
-    localStorage.removeItem('sidebarBottom');
-    root.style.removeProperty('--sidebar-top');
-    root.style.removeProperty('--sidebar-bottom');
-    resetBtn.style.transform = "rotate(-360deg)";
-    setTimeout(() => resetBtn.style.transform = "none", 400);
-});
-
-// --- 底部文字渐变轮播 ---
-const quotes = [
-    "或许国内绝大部分大学的本科教学，不是濒临崩溃，而是早已崩溃",
+  // Rotate the original quotes only while the footer can actually be read.
+  const quote = main.querySelector("#typing-text");
+  const quotes = [
+    quote.innerText,
     "真理无法被传授，而应在每个人自己的命运中寻得",
     "既然没有所谓的彼岸，那么每一个当下本身就是金子",
     "人不是被事情困扰，而是被对事情的看法困扰",
     "生活不可能像你想象得那么好，但也不会像你想象得那么糟"
-];
-let index = 0;
-const textElement = document.getElementById('typing-text');
-textElement.innerText = quotes[0];
-
-setInterval(() => {
-    textElement.style.opacity = 0; // 淡出
-    setTimeout(() => {
-        index = (index + 1) % quotes.length;
-        textElement.innerText = quotes[index]; // 切换文字
-        textElement.style.opacity = 1; // 淡入
-    }, 800); // 必须与 CSS 中的 transition 时间一致 (0.8s)
-}, 5000);
-
-// --- 默认图标兜底 ---
-document.querySelectorAll('.nav-card .icon-img').forEach(img => {
-    const useDefaultIcon = () => {
-        img.removeAttribute('srcset');
-        img.src = './images/default.svg';
-    };
-    if (img.complete && img.naturalHeight === 0) {
-        useDefaultIcon();
-    } else {
-        img.addEventListener('error', useDefaultIcon, { once: true });
-    }
-});
+  ];
+  let index = 0;
+  let timer;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (!entry.isIntersecting) return;
+      timer = setInterval(() => {
+        quote.style.opacity = "0";
+        setTimeout(() => {
+          index = (index + 1) % quotes.length;
+          quote.textContent = quotes[index];
+          quote.style.opacity = "1";
+        }, 250);
+      }, 9000);
+    }).observe(quote.parentElement);
+  }
+})();

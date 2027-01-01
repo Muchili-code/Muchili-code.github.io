@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <title>晴日西湖 · 柳岸、石桥与三潭印月</title>
+  <defs>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#f3fcf5" stop-opacity="0"/>
+      <stop offset=".08" stop-color="#d9f0eb" stop-opacity=".56"/>
+      <stop offset=".42" stop-color="#b7e6de" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#83ccc6" stop-opacity=".72"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff1b3" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#fffceb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shore" x2="0" y2="1">
+      <stop stop-color="#8bb684" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#5da69b" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".24" y2="1">
+      <stop stop-color="#d2df79"/>
+      <stop offset=".42" stop-color="#8bb16a"/>
+      <stop offset="1" stop-color="#549082"/>
+    </linearGradient>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#f2d7a7"/>
+      <stop offset=".47" stop-color="#c8bb9b"/>
+      <stop offset="1" stop-color="#80a3a2"/>
+    </linearGradient>
+    <g id="willow">
+      <path fill="none" stroke="#617d67" stroke-width="3" d="M0 0q-6-17 1-35m-2 22-12-20m11 25 14-21"/>
+      <path fill="url(#leaf)" d="M-30-6q-2-26 9-29 2-10 10-9 8-9 16-4 14-1 17 13 11 5 7 30l-5-15-1 12-7-21-1 20-4-15-4 12-4-22-7 16-2-7-7 17 1-16-9 20 1-20Z"/>
+      <path fill="none" stroke="#80ab61" stroke-linecap="round" stroke-width="1.7"
+        d="M-19-26q-6 6-8 26m10-24-4 18m5-19-1 21m20-27 2 17m11-21q6 14 4 31m2-28q6 9 5 31"/>
+      <path fill="none" stroke="#e8ed94" stroke-width="1.7" d="M-28-17q3-23 16-24m-7 14q3-17 13-18m-7 17 5-12M0-46q6 0 9 18m6-12 4 13"/>
+    </g>
+    <g id="bank">
+      <path fill="url(#shore)" d="M0 172l25-4 36 13 15 1 32 18 36 3 29 18 43 10 37 13 106 8H0Z
+        M1600 155l-43 20-30 6-31 23-31-3-10 2-20-5-23 12-19 1-38 22-31 3-39 12-121 4H1600Z"/>
+      <path fill="#73a671" opacity=".59" d="M1600 196q-21-15-42 1-25-11-44 9-16-4-24 6-26-2-42 8-12-8-27 2-19-5-31 11-31-3-44 8l-65 11h319Z"/>
+      <path fill="#548f82" opacity=".72" d="M1600 221q-30-13-66-1-24-8-47 7-21-11-46 0-28-1-39 9-29-5-61 7l-91 9h350Z"/>
+      <use href="#willow" transform="translate(26 232) scale(1.25)"/>
+      <use href="#willow" transform="translate(73 224) scale(-.73 .77)"/>
+      <use href="#willow" transform="translate(1361 248) scale(.48)"/>
+      <use href="#willow" transform="translate(1390 247) scale(-.75 .68)"/>
+      <use href="#willow" transform="translate(1441 245) scale(.94 1.1)"/>
+      <use href="#willow" transform="translate(1478 245) scale(-.64 .8)"/>
+      <use href="#willow" transform="translate(1541 244) scale(1.25 1.47)"/>
+      <use href="#willow" transform="translate(1598 245) scale(-1.38 1.23)"/>
+      <path fill="#547e73" d="M1240 252q153-9 215-10l36 1 72-5 37 2v12Z"/>
+      <path fill="none" stroke="#ffe8ae" stroke-width="2.5" d="M1307 248l106-5 65-1m17 0 74-5"/>
+    </g>
+    <g id="bridge">
+      <path fill="url(#stone)" d="M-10 231q52 8 93-10 55-24 110-2 58 24 140 27l85 6H186a46 34 0 0 0-92 0H-10Z"/>
+      <path fill="#597f83" d="M94 252a46 34 0 0 1 92 0h-9a41 31 0 0 0-82 0Z"/>
+      <path fill="none" stroke="#ffe7b5" stroke-width="2.5" d="M92 252a48 36 0 0 1 96 0M-10 231q52 8 93-10 55-24 110-2 58 24 140 27"/>
+      <path fill="none" stroke="#79928a" stroke-width="2" d="M-10 223q52 8 93-10 55-24 110-2 56 24 123 27
+        M18 224v10m22-11v10m22-13v10m21-17v10m22-21v14m21-18v14m22-14v14m22-11v14m22-6v10m23-1v10m23-3v10m23-5v10m23-6v10"/>
+      <path fill="none" stroke="#fff0cc" stroke-width="2" d="M-10 221q52 8 93-10 55-24 110-2 56 24 123 27"/>
+    </g>
+    <g id="pagoda">
+      <path fill="#77928e" d="M-14 0v-4l6-3q-10-13 3-21l-2-4-7-4q12 1 14-14 2 15 14 14l-7 4-2 4Q18-20 8-7l6 3V0Z"/>
+      <path fill="#e3c796" d="M0-49q-3 10-13 13H2ZM-5-28Q-17-19-8-7h7Q-6-18 2-28Z"/>
+      <circle cy="-49" r="2.8" fill="#8c987c"/>
+      <path stroke="#ffebc3" stroke-width="1.65" d="M-14-36H3M-8-28H6M-10-7H5M-15-4H9"/>
+      <g fill="#3f666d"><circle cy="-17" r="2.9"/><ellipse cx="-8" cy="-17" rx="1.4" ry="2.3"/><ellipse cx="8" cy="-17" rx="1.4" ry="2.3"/></g>
+    </g>
+    <g id="pool">
+      <ellipse cy="1" rx="22" ry="2" fill="#58958d"/>
+      <use href="#pagoda"/>
+      <use href="#pagoda" transform="translate(0 4) scale(1 -.66)" opacity=".34"/>
+      <path stroke="#fffdec" stroke-width="2" stroke-linecap="round" d="M-41 2h23m15 0h35m-40 6h20m-18 14h10m-17-6h16"/>
+    </g>
+    <g id="ripples" fill="none" stroke-linecap="round">
+      <path d="M0 0h42m5 0h14m23 0h7M26 5h18m8 0h71M2 10h18m35 4h20m6 0h12m10 0h27M36 21h8m36 5h14"/>
+    </g>
+  </defs>
+  <path fill="url(#water)" d="M0 232h1600v248H0Z"/>
+  <ellipse cx="1180" cy="303" rx="224" ry="119" fill="url(#sun)"/>
+  <use href="#bank" opacity=".79"/>
+  <use href="#bank" opacity=".27" transform="translate(0 456) scale(1 -.8)"/>
+  <use href="#bridge" opacity=".78"/>
+  <use href="#bridge" transform="translate(0 446) scale(1 -.76)" opacity=".28"/>
+  <use href="#pool" transform="translate(1324 298) scale(.6)"/>
+  <use href="#pool" transform="translate(1500 285) scale(.5)"/>
+  <use href="#pool" transform="translate(1426 336) scale(.89)"/>
+  <g stroke="#fff" stroke-opacity=".64" stroke-width="1.5">
+    <path d="M0 253h427m613 0h560M16 261h89m29 0h128m7 0h21m1031 4h79m12 0h162M0 274h189m56 2h121m827 2h178m128 3h115"/>
+    <use href="#ripples" x="102" y="280"/>
+    <use href="#ripples" x="1475" y="294"/>
+    <use href="#ripples" x="1154" y="329"/>
+    <use href="#ripples" x="445" y="335"/>
+    <use href="#ripples" x="674" y="422"/>
+  </g>
+  <g stroke="#f9ffff" stroke-opacity=".75" stroke-width="1.5">
+    <use href="#ripples" transform="translate(80 392) scale(1.65)"/>
+    <path d="M1179 442h263m-857-56h44m-189-2h101"/>
+  </g>
+  <g stroke="#458e95" stroke-opacity=".23" stroke-width="1.5">
+    <use href="#ripples" x="217" y="333"/>
+    <use href="#ripples" x="1042" y="401"/>
+    <use href="#ripples" transform="translate(1425 426) scale(1.6 .82)"/>
+    <use href="#ripples" transform="translate(16 449) scale(1.5 .7)"/>
+    <use href="#ripples" transform="translate(765 309) scale(.73 .55)"/>
+    <use href="#ripples" transform="translate(491 448) scale(1.28 .79)"/>
+    <use href="#ripples" transform="translate(1452 365) scale(1.4 .9)"/>
+  </g>
+  <!-- The narrow band of sunlight breaks into wider glints in the foreground. -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#fff" stroke-width="2.5" d="M1170 253h19m-35 5h15m5 0h28m-32 5h21m-42 8h60m-37 6h15
+      M1159 285h32m15 0h11m-80 9h57m-20 7h32m-63 13h16m15 0h57m-74 13h35m-91 15h50m-40 15h23m20 1h72"/>
+    <path stroke="#ffe6a2" stroke-width="2" opacity=".89" d="M1172 255h24m-42 10h24m8 0h12m-21 9h14m-46 7h32m7 10h27
+      M1131 306h42m7 0h12m-51 15h24m17 18h26m-37 34h38m-89 0h18M32 263h52m32 6h15m38 8h41m-64 10h23M1378 259h79m44 7h33"/>
+    <path stroke="#fffdeb" stroke-width="2" d="M51 308h76m46-9h32m-36 14h59M1065 389h79m19 13h42m-57 18h33m-135 21h56"/>
+  </g>
+</svg>

@@ -1,54 +1,96 @@
+{% set paths = {
+  'fold': 'm11 18-6-6 6-6m8 12-6-6 6-6',
+  'reset': 'M3 12a9 9 0 1 0 2-6L3 8m0-5v5h5',
+  'search': 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5',
+  'close': 'm6 6 12 12M6 18 18 6',
+  'star': 'm12 2 3 6.25 6.9 1-5 4.9 1.2 6.85L12 17.75 5.9 21l1.2-6.85-5-4.9 6.9-1L12 2Z'
+} %}
+{% macro icon(name) -%}
+  <svg class="nav-symbol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ paths[name] }}"/></svg>
+{%- endmacro %}
+
 <link rel="stylesheet" href="./nav_style.css">
 <script defer src="./nav_script.js"></script>
 
 <div class="nav-page-wrapper">
-
-  <div id="stars"></div><div id="stars2"></div><div id="stars3"></div>
+  <div class="nav-sky" aria-hidden="true">
+    <div class="nav-lake"><span class="nav-moon"></span></div>
+  </div>
+  <header class="header-area">
+    <h1>我的导航站</h1>
+    <div class="nav-motto">
+      优绩主义挥舞着鞭子，<span class="phrase">驱使我去追赶每一个领域的领跑者。</span><br>
+      <span>而漫无目的的奔忙，结局注定是平庸与疲惫。</span>
+    </div>
+    <div class="site-search" role="search" aria-label="站点筛选" hidden>
+      {{ icon('search') }}
+      <input id="site-search" type="search" aria-label="筛选站点" aria-controls="nav-results"
+             placeholder="搜索站点、分类或域名" autocomplete="off" spellcheck="false" enterkeyhint="go">
+      <kbd aria-hidden="true">Ctrl K</kbd>
+      <span id="search-count" role="status"></span>
+      <button type="button" title="清空搜索" aria-label="清空搜索" hidden>{{ icon('close') }}</button>
+    </div>
+    <nav class="nav-shortcuts" aria-label="快捷入口">
+      <a href="../research/index.html">科研检索</a>
+      <a href="../Miscellaneous/chalaoshi/chalaoshi.html">查老师</a>
+      <a href="#cat-teach">校内常用</a>
+      <a href="#cat-my">我的站点</a>
+    </nav>
+  </header>
 
   <nav id="sidebar" class="nav-sidebar" aria-label="导航分类">
-      <div id="resizer-top" class="resizer top"></div>
-      <div class="sidebar-menu">
-          {% for category in categories %}
-          <a href="#{{ category.id }}" class="sidebar-item" aria-label="{{ category.title }}">
-              <span class="sidebar-icon" aria-hidden="true">{{ category.icon }}</span>
-              <span class="sidebar-text">{{ category.title }}</span>
-          </a>
-          {% endfor %}
-      </div>
-      <div id="resizer-bottom" class="resizer bottom"></div>
-      <div class="sidebar-footer">
-          <button id="resetBtn" type="button" class="footer-btn" title="恢复"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
-          <button id="toggleBtn" type="button" class="footer-btn" title="折叠"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg></button>
-      </div>
-  </nav>
-  <div class="nav-main">
-      <div class="header-area">
-          <div class="main-title">我的导航站</div>
-          <div class="nav-motto">
-              优绩主义挥舞着鞭子，驱使我去追赶每一个领域的领跑者。<br>
-              <span>而漫无目的的奔忙，结局注定是平庸与疲惫。</span>
-          </div>
-          <div class="nav-shortcuts"><a href="../research/index.html">科研检索</a><a href="../Miscellaneous/chalaoshi/chalaoshi.html">查老师</a><a href="#cat-teach">校内常用</a><a href="#cat-my">我的站点</a></div>
-      </div>
-
+    <div class="resizer top"></div>
+    <div class="sidebar-menu" id="category-menu">
+      <button class="sidebar-item favorites-only" type="button" aria-label="我的收藏" aria-pressed="false" aria-controls="nav-results" hidden>
+        <span class="sidebar-icon" aria-hidden="true">⭐</span>
+        <span class="sidebar-text">我的收藏</span>
+      </button>
       {% for category in categories %}
-      <section id="{{ category.id }}" class="category-box" aria-labelledby="{{ category.id }}-title">
-          <div id="{{ category.id }}-title" class="category-title">{{ category.icon }} {{ category.title }}</div>
-          <div class="grid-wrapper">
-              {% for site in category.sites %}
-              <a href="{{ site.url }}" class="nav-card"{% if site.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>
-                  {% if site.icon %}
-                  <img loading="lazy" decoding="async" class="icon-img" width="32" height="32" src="./images/{{ site.icon }}" alt="">
-                  {% else %}
-                  <span class="icon-letter" aria-hidden="true">{{ site.title[0] }}</span>
-                  {% endif %}
-                  <div class="title">{{ site.title }}</div>
-                  <div class="desc">{{ site.description }}</div>
-              </a>
-              {% endfor %}
-          </div>
-      </section>
+      <a href="#{{ category.id }}" class="sidebar-item" title="{{ category.title }}" aria-label="{{ category.title }}">
+        <span class="sidebar-icon" aria-hidden="true">{{ category.icon }}</span>
+        <span class="sidebar-text">{{ category.title }}</span>
+      </a>
       {% endfor %}
-      <div class="footer-quote"><span id="typing-text">正在加载灵感...</span></div>
+    </div>
+    <div class="sidebar-footer" hidden>
+      <button id="resetBtn" type="button" title="恢复侧栏高度" aria-label="恢复侧栏高度">{{ icon('reset') }}</button>
+      <button id="toggleBtn" type="button" aria-controls="category-menu">{{ icon('fold') }}</button>
+    </div>
+    <div class="resizer bottom"></div>
+  </nav>
+
+  <div class="nav-main" id="nav-results">
+    {% for category in categories %}
+    <section id="{{ category.id }}" class="category-box" aria-labelledby="{{ category.id }}-title">
+      <h2 id="{{ category.id }}-title" class="category-title">
+        <span aria-hidden="true">{{ category.icon }}</span>{{ category.title }}
+      </h2>
+      <div class="grid-wrapper">
+        {% for site in category.sites %}
+        <div class="site-tile">
+          <a href="{{ site.url }}" class="nav-card" title="{{ site.title }} · {{ site.description }}"{% if site.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>
+            {% if site.icon %}
+            <img loading="lazy" decoding="async" class="icon-img" width="36" height="36" src="./images/{{ site.icon }}" alt="">
+            {% else %}
+            <span class="icon-letter" aria-hidden="true">{{ site.title[0] }}</span>
+            {% endif %}
+            <span class="title">{{ site.title }}</span>
+            <span class="desc">{{ site.description }}</span>
+          </a>
+          <button class="site-star" type="button" aria-label="收藏 {{ site.title }}" aria-pressed="false" hidden>{{ icon('star') }}</button>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <div class="nav-empty" hidden>
+      <h2></h2>
+      <p></p>
+      <button type="button">查看全部站点</button>
+    </div>
+    <div class="footer-quote">
+      <span id="typing-text">或许国内绝大部分大学的本科教学，不是濒临崩溃，而是早已崩溃</span>
+    </div>
   </div>
+  <div class="favorite-hint" role="status"></div>
 </div>

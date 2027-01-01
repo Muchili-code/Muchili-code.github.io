@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <title>晴日西湖 · 远山与薄雾</title>
+  <defs>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#85b2d2" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#c4e0eb" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="near" x2="0" y2="1">
+      <stop stop-color="#539fac" stop-opacity=".47"/>
+      <stop offset=".86" stop-color="#8ac4bf" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#c7e2e2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fcfffd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff7e2" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Open space between the two shores keeps the centre of the directory quiet. -->
+    <g id="hills">
+      <path fill="url(#far)" d="M0 68q20 4 42 19l12-2 23 12 13-2 21 10 14-6 22 8 27-1 43 18
+        17-5 20 6 28-11 12 2 15-8 12 3 32-17 15 2 12-5 26 15 12 1 23 17 16 2 36 23
+        16-1 29 13 23-4 42 17 40-4 75 28 62 9 40-7 16 2 45-16 25-2 47-17 23 4 33-9
+        21 1 44-26 16 2 39-27 18 2 31 18 21 1 23 6 30-7 46 12 32-12 20 1 16-12
+        12 2 28-20 11 2 24-12 9 2 13-9 21-2 29-25 14 1 19-14 14 1 8-6 24 11 13-3V266H0Z"/>
+      <path fill="url(#far)" d="M0 130l32-8 21 1 54-33 14 2 17-13 15-2 15 6 11-4 12 7 13-1 27 22
+        19 4 29 17 15 2 27 12 25-3 19 10 34 5 56 24 21-1 44 11 56 7 59 20 37 2 35 10
+        120 23H0ZM1600 35l-31 24-18 3-33 27-12-4-28 19-24 4-17 16-40 7-29 18
+        -23-4-25 12-25 2-40 24-40-2-40 17-40 9-38-5-57 17-44 2-93 28H1600Z"/>
+      <path fill="url(#mist)" d="M0 112h1600v106H0Z"/>
+      <path fill="url(#near)" d="M0 100l29 8 12-2 21 16 9-3 27 15 12 1 19 11 26 4 24 14 15 1
+        47 17 27-6 17 5 15-2 17 10 39 7 31 13 18 2 68 22 102 19H0Z
+        M1600 108l-21 4-19-2-18 8-11-2-18 10-16 1-31 18-11-1-25 14-25 1-30 21-27 4-12 7
+        -27-4-14 3-24-11-17 4-27-5-16 9-19-1-49 25-23 2-18 10-24-1-28 10-52 5-28 8-109 11H1600Z"/>
+    </g>
+
+    <path id="bird" d="M0 1q6-1 10 4Q15 0 22 0q-8 3-12 8Q6 3 0 1Z"/>
+  </defs>
+  <use href="#hills"/>
+  <ellipse cx="1000" cy="230" rx="540" ry="140" fill="url(#glow)"/>
+  <g fill="#436d89" opacity=".57">
+    <use href="#bird" transform="translate(238 56) rotate(-12) scale(.9)"/>
+    <use href="#bird" transform="translate(265 41) rotate(8) scale(.63)"/>
+    <use href="#bird" transform="translate(279 62) rotate(-8) scale(.46)"/>
+    <use href="#bird" transform="translate(1204 111) rotate(8) scale(.7)"/>
+    <use href="#bird" transform="translate(1228 93) rotate(-17) scale(.5)"/>
+  </g>
+  <use href="#hills" opacity=".24" transform="translate(0 472) scale(1 -.79)"/>
+  <path fill="url(#mist)" d="M0 212h1600v104H0Z"/>
+</svg>

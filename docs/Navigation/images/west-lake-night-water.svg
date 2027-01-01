@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" preserveAspectRatio="none">
+  <title>西湖夜色 · 石桥灯火与三潭印月</title>
+  <defs>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#213b55" stop-opacity="0"/>
+      <stop offset=".08" stop-color="#1b354e"/>
+      <stop offset=".28" stop-color="#12283e"/>
+      <stop offset=".72" stop-color="#0c1b30"/>
+      <stop offset="1" stop-color="#0a1427"/>
+    </linearGradient>
+    <radialGradient id="silver">
+      <stop stop-color="#6c9ecb" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#4c8bb9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold">
+      <stop stop-color="#ffc17b" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#f79c48" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lamp" opacity=".84">
+      <circle r="9" fill="url(#gold)"/>
+      <circle r="1.55" fill="#ffdda0"/>
+    </g>
+    <g id="shore">
+      <path fill="#0a182b" d="M0 172L26 169 61 181 80 183 113 202 143 205 176 221 215 228
+        257 241 367 252H0ZM1600 155L1557 175 1527 181 1496 204 1465 201 1455 203 1435 198
+        1412 210 1393 211 1355 233 1324 236 1285 248 1226 252H1600Z"/>
+      <path fill="#071427" d="M1600 213q-33-9-53 4-38-5-59 8-9-2-17 2-4-7-12-4-4-9-13-3
+        -7-3-11 6-9-5-18 4-14-5-25 5-32-6-44 7-31-3-52 6l-66 4h370Z"/>
+      <g opacity=".84">
+        <use href="#lamp" transform="translate(1380 238) scale(.52)"/>
+        <use href="#lamp" transform="translate(1394 237) scale(.36)"/>
+        <use href="#lamp" transform="translate(1460 232) scale(.59)"/>
+        <use href="#lamp" transform="translate(1512 227) scale(.5)"/>
+        <use href="#lamp" transform="translate(1521 226) scale(.36)"/>
+      </g>
+    </g>
+    <g id="bridge">
+      <path fill="#071325" fill-rule="evenodd" d="M-10 231q52 8 93-10 55-24 110-2 58 24 140 27l85 6H-10Z
+        M94 252a46 34 0 0 1 92 0Z"/>
+      <path fill="none" stroke="#415f7e" stroke-width="1.5" d="M-10 223q52 8 93-10 55-24 110-2 56 24 123 27
+        M94 252a46 34 0 0 1 92 0M18 224v10m22-11v10m22-13v10m21-17v10m22-24v17m21-19v16m22-16v16
+        m22-13v16m22-6v10m23-1v10m23-3v10m23-5v10m23-6v10"/>
+      <use href="#lamp" x="40" y="223"/>
+      <use href="#lamp" x="105" y="201"/>
+      <use href="#lamp" x="170" y="201"/>
+      <use href="#lamp" x="238" y="226"/>
+    </g>
+    <g id="pagoda">
+      <ellipse cy="1" rx="22" ry="2" fill="#081321"/>
+      <path fill="#091426" stroke="#51718a" stroke-width="1.2"
+            d="M-14 0v-4l6-3q-10-13 3-21l-2-4-7-4q12 1 14-14 2 15 14 14l-7 4-2 4Q18-20 8-7l6 3V0Z"/>
+      <circle cy="-49" r="2.8" fill="#3d607d"/>
+      <path stroke="#58768f" stroke-width="1.5" d="M-8-28H8M-10-7H10M-15-4H15"/>
+      <circle cy="-17" r="9" fill="url(#gold)" opacity=".67"/>
+      <g fill="#e1b783"><circle cy="-17" r="2.6"/><ellipse cx="-8" cy="-17" rx="1" ry="2"/><ellipse cx="8" cy="-17" rx="1" ry="2"/></g>
+    </g>
+    <g id="pool">
+      <use href="#pagoda"/>
+      <use href="#pagoda" transform="translate(0 4) scale(1 -.66)" opacity=".32"/>
+      <path stroke="#7193ad" stroke-linecap="round" opacity=".56" d="M-41 2h23m15 0h35m-40 6h20m-18 14h10"/>
+      <path stroke="#e2a865" stroke-width="1.4" opacity=".65" d="M-3 12h9m-11 4h7m-3 3h5"/>
+    </g>
+    <path id="wave" fill="none" stroke-linecap="round"
+          d="M0 1l62-1m8 0h11m9 0h34M24 6h27m20 3h11m12-1h76M9 15h19m14 2h63m-8 8h15m-41 5h23"/>
+  </defs>
+  <path d="M0 232H1600V480H0Z" fill="url(#lake)"/>
+  <ellipse cx="1180" cy="302" rx="218" ry="155" fill="url(#silver)"/>
+  <use href="#shore"/>
+  <use href="#shore" transform="translate(0 457) scale(1 -.8)" opacity=".46"/>
+  <use href="#bridge"/>
+  <use href="#bridge" transform="translate(0 446) scale(1 -.76)" opacity=".44"/>
+  <g stroke="#7399b9" stroke-width="1.3" opacity=".22">
+    <path d="M0 253h416m185 2h231m15 0h86m157-2h510M18 266h95m56 2h87m55 0h65m970-4h76m14 0h160"/>
+    <use href="#wave" x="85" y="273"/>
+    <use href="#wave" x="427" y="306"/>
+    <use href="#wave" transform="translate(1470 351) scale(.86)"/>
+    <use href="#wave" transform="translate(220 351) scale(1.3 .85)"/>
+    <use href="#wave" x="654" y="380"/>
+    <use href="#wave" x="914" y="291"/>
+    <use href="#wave" transform="translate(-47 421) scale(1.42 1)"/>
+    <use href="#wave" x="453" y="455"/>
+    <use href="#wave" x="839" y="431"/>
+    <use href="#wave" transform="translate(1323 416) scale(1.84 1)"/>
+  </g>
+  <g stroke="#efb676" stroke-linecap="round" opacity=".52">
+    <path d="M35 269h12m-14 5h9m-4 6h12m47 1h15m-18 5h9m1 5h11m-15 11h8m-11 8h14
+      M164 285h13m-12 5h7m-11 6h13m-9 8h5m63-37h10m-14 5h12m-6 6h8M1374 266h11m67 3h12m44-1h13"/>
+  </g>
+  <!-- The silver path broadens towards the viewer. -->
+  <g fill="none" stroke-linecap="round" opacity=".84">
+    <path stroke="#a7c9df" stroke-width="1.4" opacity=".48" d="M1168 254h21m-32 4h17m3 0h25m-46 6h36
+      M1170 271h30m-47 6h21m15 0h4m-51 8h48m11 1h12m-46 8h37m-49 14h17m10 0h22M1164 325h48m-26 16h22"/>
+    <path stroke="#7bafd4" stroke-width="1.7" opacity=".33" d="M1128 299h35m41 3h17m-80 12h67m-109 8h23
+      M1130 333h57m13-1h28m-64 18h46m15 0h27m-144 9h32m17 2h35m-49 13h88m-139 14h42m40 4h83m-111 14h66"/>
+    <path stroke="#6996bd" stroke-width="2" opacity=".24" d="M1060 398h41m20 14h42m46 8h93m-200 8h74m28 0h20
+      M1051 445h49m37 0h83m9-1h49m-110 21h93m-119 6h17"/>
+  </g>
+  <use href="#pool" transform="translate(1324 298) scale(.6)"/>
+  <use href="#pool" transform="translate(1500 285) scale(.5)"/>
+  <use href="#pool" transform="translate(1426 336) scale(.89)"/>
+</svg>
