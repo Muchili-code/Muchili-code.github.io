@@ -1,5 +1,6 @@
 (() => {
   const page = document.querySelector(".nav-page-wrapper");
+  const siteHeader = document.querySelector(".md-header");
   const sky = page.querySelector(".nav-sky");
   const sidebar = page.querySelector(".nav-sidebar");
   const menu = sidebar.querySelector(".sidebar-menu");
@@ -15,6 +16,7 @@
   const phone = matchMedia("(max-width: 840px)");
   // A narrow desktop window can have a horizontal menu and still support motion.
   const skyMotion = matchMedia("(min-width: 500px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const scrollTimeline = CSS.supports("animation-timeline: scroll(root block)");
 
   // Privacy settings or a full storage quota mustn't disable navigation.
   function read(key) {
@@ -96,51 +98,75 @@
     return { link, section, sites };
   });
 
-  // Keep the active category in view without scrolling the entire page.
+  // Measure after layout changes, never once per category per scroll frame.
   let selected;
   let tracking = false;
-  let skyRange;
+  let layoutDirty = true;
+  let headerSolid = false;
+  let lastRange = -1;
+  let lastInnerH = -1;
+  let visible, scrollRange, mainBottom;
+  function measureLayout(y) {
+    layoutDirty = false;
+    scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    mainBottom = main.getBoundingClientRect().bottom + y;
+    visible = starred ? [] : groups.filter(group => !group.section.hidden);
+    if (visible.length) {
+      const margin = parseFloat(getComputedStyle(visible[0].section).scrollMarginTop) + 10;
+      for (const group of visible) group.start = group.section.getBoundingClientRect().top + y - margin;
+    }
+    // A scroll timeline without a scroll range would show its endpoint.
+    sky.classList.toggle("moving", skyMotion.matches && scrollRange > 0);
+    if (skyMotion.matches && (scrollRange !== lastRange || innerHeight !== lastInnerH)) {
+      lastRange = scrollRange;
+      lastInnerH = innerHeight;
+      sky.style.setProperty("--sky-range", scrollRange + "px");
+      const lakeScale = Math.min(1, scrollRange / Math.max(2 * innerHeight, 1));
+      sky.style.setProperty("--lake-scale", String(lakeScale));
+    }
+  }
+
   function trackCategory() {
     tracking = false;
-    const scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    if (skyMotion.matches) {
-      // Extend the textures only when the page height changes. Scroll only moves them.
-      if (skyRange !== scrollRange) {
-        skyRange = scrollRange;
-        sky.style.setProperty("--sky-range", skyRange + "px");
-      }
-      const offset = Math.min(scrollRange, Math.max(0, window.scrollY));
+    const y = window.scrollY;
+    const solid = y > 24;
+    if (solid !== headerSolid) {
+      headerSolid = solid;
+      siteHeader?.classList.toggle("nav-header-solid", solid);
+    }
+    const measured = layoutDirty;
+    if (measured) measureLayout(y);
+    if (!scrollTimeline && skyMotion.matches) {
+      const offset = Math.min(scrollRange, Math.max(0, y));
       sky.style.setProperty("--sky-scroll", offset + "px");
-      // Keep the boat on the lake and avoid fast travel on short filtered lists.
       const progress = offset / Math.max(scrollRange, 2 * innerHeight, 1);
       sky.style.setProperty("--lake-progress", String(progress));
     }
     // As the footer enters the viewport, keep the top of the rail below the header.
-    const end = phone.matches || !window.scrollY ? innerHeight : main.getBoundingClientRect().bottom;
+    const end = phone.matches || !y ? innerHeight : mainBottom - y;
     const limit = end < innerHeight ? Math.round(end) + "px" : "";
     const resized = sidebar.style.getPropertyValue("--rail-end") !== limit;
     if (resized) sidebar.style.setProperty("--rail-end", limit);
 
-    const visible = starred ? [] : groups.filter(group => !group.section.hidden);
     let current = visible[0];
-    if (current) {
-      const threshold = parseFloat(getComputedStyle(current.section).scrollMarginTop) + 10;
-      for (const group of visible) {
-        if (group.section.getBoundingClientRect().top > threshold) break;
-        current = group;
-      }
-      if (window.scrollY > 0 && window.scrollY >= scrollRange - 3) {
-        // On tall screens several anchors can land at the same scroll position.
-        const target = visible.find(group => group.link.hash === location.hash);
-        current = target && target.section.getBoundingClientRect().top >= threshold - 12
-          ? target : visible.at(-1);
-      }
+    for (const group of visible) {
+      if (group.start > y) break;
+      current = group;
     }
-    if (selected === current?.link && !resized) return;
-    selected?.removeAttribute("aria-current");
-    selected = current?.link;
+    if (current && y > 0 && y >= scrollRange - 3) {
+      // On tall screens several anchors can land at the same scroll position.
+      const target = visible.find(group => group.link.hash === location.hash);
+      current = target && target.start >= y - 12 ? target : visible.at(-1);
+    }
+    if (selected !== current?.link) {
+      selected?.removeAttribute("aria-current");
+      selected = current?.link;
+      selected?.setAttribute("aria-current", "location");
+    } else if (!measured && !resized) {
+      return;
+    }
     if (!selected) return;
-    selected.setAttribute("aria-current", "location");
+    if (menu.scrollHeight <= menu.clientHeight && menu.scrollWidth <= menu.clientWidth) return;
     const item = selected.getBoundingClientRect();
     const box = menu.getBoundingClientRect();
     if (item.right > box.right || item.left < box.left) {
@@ -154,19 +180,16 @@
     if (!tracking) requestAnimationFrame(trackCategory);
     tracking = true;
   }
-  function syncSkyMotion() {
-    sky.classList.toggle("moving", skyMotion.matches);
+  function invalidateLayout() {
+    layoutDirty = true;
     scheduleTracking();
   }
-  syncSkyMotion();
-  skyMotion.addEventListener("change", syncSkyMotion);
+  skyMotion.addEventListener("change", invalidateLayout);
   window.addEventListener("scroll", scheduleTracking, { passive: true });
-  window.addEventListener("load", scheduleTracking);
-  window.addEventListener("resize", () => {
-    selected?.removeAttribute("aria-current");
-    selected = null;
-    scheduleTracking();
-  });
+  window.addEventListener("load", invalidateLayout);
+  window.addEventListener("resize", invalidateLayout);
+  const sizes = new ResizeObserver(invalidateLayout);
+  sizes.observe(main);
 
   let firstMatch;
   function filterSites() {
@@ -198,7 +221,7 @@
       empty.querySelector("p").textContent = noStars ? "点击站点右上角的星标，收藏会保存在当前浏览器中。" :
         starred ? "试试其他关键词，或再点一次「我的收藏」返回全部站点。" : "试试站点名称、分类或域名。";
     }
-    scheduleTracking();
+    invalidateLayout();
   }
   function resetFilters() {
     input.value = "";
@@ -266,6 +289,7 @@
   });
 
   filterSites();
+  trackCategory();
 
   // Retain the old sidebar preference keys. Clamp their effective values in CSS.
   const toggle = sidebar.querySelector("#toggleBtn");
@@ -275,7 +299,7 @@
     toggle.title = collapsed ? "展开分类栏" : "折叠分类栏";
     toggle.setAttribute("aria-label", toggle.title);
     toggle.setAttribute("aria-expanded", String(!collapsed));
-    scheduleTracking();
+    invalidateLayout();
   }
   setCollapsed(read("sidebarState") === "collapsed");
   sidebar.querySelector(".sidebar-footer").hidden = false;

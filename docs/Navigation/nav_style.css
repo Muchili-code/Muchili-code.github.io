@@ -1,4 +1,4 @@
-/* Only navigation.html loads this sheet. Keep the blog's header, tabs and fonts. */
+/* Only navigation.html loads this sheet. */
 body[data-md-color-scheme] {
   /* Let the scenery sit behind both the directory and the blog footer. */
   isolation: isolate;
@@ -6,7 +6,7 @@ body[data-md-color-scheme] {
   --nav-muted: #516478;
   --nav-subtle: #53677a;
   --nav-accent: var(--reading-accent);
-  --nav-rail: rgb(255 255 255 / 80%);
+  --nav-rail: #f2faff;
   --nav-line: rgb(37 84 120 / 12%);
   --nav-rule: rgb(37 84 120 / 23%);
   --nav-lit: #fff;
@@ -20,6 +20,7 @@ body[data-md-color-scheme] {
 /* Keep the daylight wash still behind the moving landscape. */
 body[data-md-color-scheme="default"] {
   --nav-ink: var(--md-default-fg-color);
+  --nav-sky-blue: #7ec2ef;
   background: var(--reading-paper);
 }
 body[data-md-color-scheme="default"]::before {
@@ -28,16 +29,17 @@ body[data-md-color-scheme="default"]::before {
   z-index: -1;
   inset: 0;
   background:
-    radial-gradient(ellipse 44% 36% at 73% 57%, #fff6dc, #fff9ecad 49%, transparent),
-    radial-gradient(ellipse 48% 43% at 20% 58%, #f9fdfedb, transparent),
-    linear-gradient(180deg, #c5e5fa, #e1f3fb 38%, #f2f9f6 70%, #ceeae7);
+    radial-gradient(ellipse 46% 36% at 73% 56%, #fff8e2, #fff9ecad 49%, transparent),
+    radial-gradient(ellipse 48% 43% at 20% 58%, #f8fdfedb, transparent),
+    linear-gradient(180deg, var(--nav-sky-blue) 0, #9ed5f7 12%, #c9e8fb 28%, #ebf6fa 52%, #f4faf9 74%, #dff1ef 100%);
   pointer-events: none;
+  will-change: transform;
 }
 body[data-md-color-scheme="slate"] {
   --nav-ink: #f4f6fc;
   --nav-muted: #c3cede;
   --nav-subtle: #abbacf;
-  --nav-rail: rgb(28 37 53 / 78%);
+  --nav-rail: #192336;
   --nav-line: rgb(188 216 255 / 14%);
   --nav-rule: rgb(164 199 235 / 29%);
   --nav-lit: #283951;
@@ -47,7 +49,66 @@ body[data-md-color-scheme="slate"] {
   --nav-hills: url("./images/west-lake-night-hills.svg");
   --nav-water: url("./images/west-lake-night-water.svg");
   --nav-boat: url("./images/west-lake-night-boat.svg");
-  background: radial-gradient(ellipse at bottom, #111c2d 0%, #0a1120 50%, #050812 100%) fixed;
+  background: #080f1d;
+}
+/* Echo the homepage's top dark gradient scrim so light mode stays grounded and
+   row A (.md-tabs) dissolves seamlessly into the West Lake illustration in both themes.
+   Keep backdrop-filter off so Edge scrolling stays smooth. */
+body[data-md-color-scheme] :is(.md-header, .md-tabs) { backdrop-filter: none; }
+body[data-md-color-scheme] .md-tabs {
+  position: relative;
+  z-index: 2;
+  border-bottom: 0;
+  box-shadow: none;
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(4 18 36 / 75%);
+}
+body[data-md-color-scheme] .md-tabs__link { opacity: .94; }
+body[data-md-color-scheme] .md-tabs__item--active .md-tabs__link,
+body[data-md-color-scheme] .md-tabs__link:is(:hover, :focus-visible) {
+  opacity: 1;
+  color: #fff;
+}
+body[data-md-color-scheme] .md-tabs__link:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+body[data-md-color-scheme="default"] .md-header {
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(5 22 44 / 58%);
+  background: linear-gradient(180deg, rgb(6 22 42 / 80%) 0%, rgb(10 34 60 / 62%) 100%);
+}
+body[data-md-color-scheme="default"] .md-header:is(.md-header--shadow, .nav-header-solid) {
+  background: #0c2642;
+  box-shadow: 0 3px 14px rgb(5 18 36 / 24%);
+}
+body[data-md-color-scheme="default"] .md-tabs {
+  background: linear-gradient(180deg, rgb(10 34 60 / 62%) 0%, rgb(13 42 72 / 34%) 58%, rgb(13 42 72 / 0%) 100%);
+}
+body[data-md-color-scheme="slate"] .md-header {
+  background: linear-gradient(180deg, rgb(3 6 12 / 92%) 0%, rgb(5 10 20 / 68%) 100%);
+}
+body[data-md-color-scheme="slate"] .md-header:is(.md-header--shadow, .nav-header-solid) {
+  background: #050a14;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 38%);
+}
+body[data-md-color-scheme="slate"] .md-tabs {
+  background: linear-gradient(180deg, rgb(5 10 20 / 68%) 0%, rgb(6 12 24 / 34%) 56%, rgb(6 12 24 / 0%) 100%);
+}
+[data-md-color-scheme="default"] .snowflake-toggle svg path { fill: #fff; }
+@media (min-width: 60em) {
+  body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__form {
+    background-color: rgb(255 255 255 / 16%);
+  }
+  body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__form:hover {
+    background-color: rgb(255 255 255 / 24%);
+  }
+  body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__input,
+  body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__input::placeholder,
+  body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__input + .md-search__icon {
+    color: #fff;
+    opacity: .94;
+  }
 }
 [data-md-color-scheme="default"] .md-header .md-search {
   --md-default-bg-color: #fff;
@@ -61,13 +122,18 @@ body[data-md-color-scheme="slate"] {
 .md-content__inner > p:has(link[rel="stylesheet"]) { display: none; }
 .md-source-file { text-align: right; margin: 0 1rem 1rem; }
 
-/* Both themes use the same viewport clip and scroll handler. */
+/* The viewport holds the scene still while each layer moves inside it. */
 .nav-sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
+}
+[data-md-color-scheme="slate"] .nav-sky {
+  background: radial-gradient(ellipse at bottom, #111c2d, #0a1120 50%, #050812);
 }
 .nav-lake {
   position: absolute;
@@ -78,18 +144,28 @@ body[data-md-color-scheme="slate"] {
   width: max(100%, 820px);
   height: min(54vh, max(29vw, 250px));
   background: var(--nav-hills) center / 100% 100% no-repeat;
+  will-change: transform;
 }
 .nav-lake::before, .nav-lake::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--nav-water) center / 100% 100% no-repeat;
+  will-change: transform;
 }
 .nav-lake::after {
   /* Crop the boat, its reflection and wake to their part of the 1600 × 480 viewBox. */
   inset: 70% 0 10% 75%;
   background-image: var(--nav-boat);
 }
+/* Mist over the text area only. The cover illustration keeps its full palette. */
+[data-md-color-scheme="default"] .nav-lake { opacity: .58; }
+[data-md-color-scheme="default"] .nav-lake::before { opacity: .84; }
+[data-md-color-scheme="default"] .nav-lake::after { opacity: .72; }
+[data-md-color-scheme="slate"] .nav-lake::before {
+  background-image: linear-gradient(transparent, #09112066 42%, #080f1d55), var(--nav-water);
+}
+[data-md-color-scheme="slate"] .nav-lake::after { opacity: .55; }
 .nav-moon { display: none; }
 [data-md-color-scheme="slate"] .nav-sky.moving .nav-moon {
   /* Let the illustrated crescent leave first. Align this one with the glints at x=1180. */
@@ -103,17 +179,15 @@ body[data-md-color-scheme="slate"] {
   border-radius: 50%;
   box-shadow: inset -4px -3px 0 #ffe9bf;
   filter: drop-shadow(0 0 5px #a9cdf9a3);
-  opacity: clamp(0, (var(--lake-progress, 0) - .14) * 7, .78);
+  opacity: clamp(0, (var(--lake-progress, 0) - .14) * 6, .66);
 }
 /* These offsets add to the hills' travel. The boat's box is 1/5 of the lake height. */
-.nav-sky.moving .nav-lake {
-  transform: translate3d(0, calc(6% * var(--lake-progress, 0)), 0);
-}
+.nav-sky.moving .nav-lake,
 .nav-sky.moving .nav-lake::before {
-  transform: translate3d(0, calc(6% * var(--lake-progress, 0)), 0);
+  --offset: translate3d(0, calc(6% * var(--lake-progress, 0)), 0);
 }
 .nav-sky.moving .nav-lake::after {
-  transform: translate3d(calc(-36vw * var(--lake-progress, 0)), calc(45% * var(--lake-progress, 0)), 0);
+  --offset: translate3d(calc(-25vw * var(--lake-progress, 0)), calc(45% * var(--lake-progress, 0)), 0);
 }
 
 /* The finer stars move more slowly. */
@@ -126,27 +200,14 @@ body[data-md-color-scheme="slate"] {
 .nav-sky::before {
   --drift: .07;
   opacity: .62;
+  will-change: transform;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='536' height='419' fill='none' stroke-linecap='round'%3E%3Cpath stroke='%23b6d7ff' stroke-opacity='.42' d='M23 93h.1M17 345h.1M102 12h.1M152 173h.1M295 358h.1M31 273h.1M266 80h.1M75 403h.1M441 160h.1M221 58h.1M404 235h.1M59 108h.1M490 97h.1M507 216h.1M42 168h.1M113 254h.1M165 322h.1M297 11h.1M159 88h.1M394 79h.1M133 222h.1M293 199h.1M455 366h.1M277 109h.1M348 77h.1M106 131h.1M468 238h.1M87 230h.1M388 113h.1M406 371h.1M86 344h.1M153 385h.1M359 264h.1M497 29h.1M2 152h.1M493 398h.1M317 116h.1M72 31h.1M214 263h.1M221 407h.1M283 240h.1M471 319h.1M373 192h.1M190 28h.1M312 294h.1M350 368h.1M119 196h.1M203 319h.1M309 25h.1'/%3E%3Cpath stroke='%23daeaff' stroke-width='1.4' stroke-opacity='.65' d='M176 53h.1M54 347h.1M362 136h.1M151 293h.1M260 222h.1M444 54h.1M479 282h.1M515 343h.1M216 118h.1M96 179h.1M30 210h.1M246 371h.1M296 167h.1M333 326h.1M411 199h.1M373 401h.1M24 49h.1M121 63h.1M396 302h.1M477 132h.1M514 181h.1'/%3E%3Cpath stroke='%23fff2d8' stroke-opacity='.78' stroke-width='1.7' d='M83 285h.1M367 36h.1M257 143h.1M430 338h.1M186 205h.1M496 61h.1M275 296h.1M131 366h.1'/%3E%3C/svg%3E");
 }
 .nav-sky::after {
   --drift: .18;
-  --point: #e1efff .7px, #8ac4ff88 1.2px, transparent 3.5px;
   opacity: .42;
-  background:
-    radial-gradient(circle at 50% 35%, var(--point)) 17% 0,
-    radial-gradient(circle at 50% 21%, var(--point)) 29% 0,
-    radial-gradient(circle at 50% 68%, var(--point)) 46% 0,
-    radial-gradient(circle at 50% 41%, var(--point)) 56% 0,
-    radial-gradient(circle at 50% 86%, var(--point)) 74% 0,
-    radial-gradient(circle at 50% 57%, var(--point)) 94% 0,
-    radial-gradient(circle at 50% 91%, var(--point)) 35% 0,
-    radial-gradient(circle at 50% 60%, var(--point)) 21% 0,
-    radial-gradient(circle at 50% 14%, var(--point)) 64% 0,
-    radial-gradient(circle at 50% 33%, var(--point)) 83% 0,
-    radial-gradient(circle at 50% 75%, var(--point)) 4% 0,
-    radial-gradient(circle at 50% 49%, var(--point)) 31% 0;
-  background-size: 8px 100%;
-  background-repeat: repeat-y;
+  will-change: transform, opacity;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480' fill='none'%3E%3Cg opacity='.55' fill='%238ac4ff'%3E%3Ccircle cx='109' cy='168' r='2.3'/%3E%3Ccircle cx='186' cy='101' r='2.3'/%3E%3Ccircle cx='294' cy='326' r='2.3'/%3E%3Ccircle cx='358' cy='197' r='2.3'/%3E%3Ccircle cx='474' cy='413' r='2.3'/%3E%3Ccircle cx='602' cy='274' r='2.3'/%3E%3Ccircle cx='224' cy='437' r='2.3'/%3E%3Ccircle cx='134' cy='288' r='2.3'/%3E%3Ccircle cx='410' cy='67' r='2.3'/%3E%3Ccircle cx='531' cy='158' r='2.3'/%3E%3Ccircle cx='26' cy='360' r='2.3'/%3E%3Ccircle cx='198' cy='235' r='2.3'/%3E%3C/g%3E%3Cg fill='%23e1efff'%3E%3Ccircle cx='109' cy='168' r='1.1'/%3E%3Ccircle cx='186' cy='101' r='1.1'/%3E%3Ccircle cx='294' cy='326' r='1.1'/%3E%3Ccircle cx='358' cy='197' r='1.1'/%3E%3Ccircle cx='474' cy='413' r='1.1'/%3E%3Ccircle cx='602' cy='274' r='1.1'/%3E%3Ccircle cx='224' cy='437' r='1.1'/%3E%3Ccircle cx='134' cy='288' r='1.1'/%3E%3Ccircle cx='410' cy='67' r='1.1'/%3E%3Ccircle cx='531' cy='158' r='1.1'/%3E%3Ccircle cx='26' cy='360' r='1.1'/%3E%3Ccircle cx='198' cy='235' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
 }
 @keyframes nav-twinkle { from { opacity: .26; } to { opacity: .64; } }
 /* Paint into the extra space above the viewport, but position stars relative to
@@ -156,9 +217,43 @@ body[data-md-color-scheme="slate"] {
   top: calc(-1 * var(--travel));
   padding-top: var(--travel);
   background-origin: content-box;
-  transform: translate3d(0, calc(var(--sky-scroll, 0px) * var(--drift)), 0);
+  --offset: translate3d(0, calc(var(--sky-scroll, 0px) * var(--drift)), 0);
 }
 .nav-sky.moving::after { animation: nav-twinkle 6s ease-in-out infinite alternate; }
+.nav-sky.moving .nav-lake, .nav-sky.moving .nav-lake::before, .nav-sky.moving .nav-lake::after,
+.nav-sky.moving::before, .nav-sky.moving::after {
+  transform: var(--offset);
+}
+/* With a scroll timeline --offset is the endpoint, not a per-frame JS update.
+   Scale --lake-progress via --lake-scale so short filtered pages never accelerate or jump. */
+@supports (animation-timeline: scroll(root block)) {
+  @keyframes nav-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: var(--offset); }
+  }
+  @keyframes nav-moonrise {
+    from, 14% { opacity: 0; }
+    25%, to { opacity: calc(.66 * clamp(0, (var(--lake-scale, 1) - .25) * 4, 1)); }
+  }
+  .nav-sky.moving {
+    --sky-scroll: var(--sky-range, 0px);
+    --lake-progress: var(--lake-scale, 1);
+  }
+  .nav-sky.moving .nav-lake, .nav-sky.moving .nav-lake::before, .nav-sky.moving .nav-lake::after,
+  .nav-sky.moving::before, .nav-sky.moving::after {
+    transform: none;
+  }
+  .nav-sky.moving .nav-lake, .nav-sky.moving .nav-lake::before, .nav-sky.moving .nav-lake::after,
+  .nav-sky.moving .nav-moon, .nav-sky.moving::before, .nav-sky.moving::after {
+    animation: nav-drift linear both;
+    animation-timeline: scroll(root block);
+  }
+  .nav-sky.moving .nav-moon { animation-name: nav-moonrise; }
+  .nav-sky.moving::after {
+    animation: nav-drift linear both, nav-twinkle 6s ease-in-out infinite alternate;
+    animation-timeline: scroll(root block), auto;
+  }
+}
 
 .nav-page-wrapper {
   --gutter: clamp(16px, 1.6vw, 28px);
@@ -205,18 +300,23 @@ body[data-md-color-scheme="slate"] {
   /* Align the paper plane with the title and keep it clear of the motto. */
   top: 62px;
   right: calc(-1 * var(--gutter));
-  transform: translateY(-32%);
+  transform: translate3d(0, -32%, 0);
+  will-change: transform;
+  contain: paint;
   aspect-ratio: 3;
   width: min(72%, 855px);
   background: var(--nav-image) right center / 100% auto no-repeat;
   mask-image:
     linear-gradient(108deg, transparent 30%, #0003 46%, #000d 69%, #000 87%),
-    linear-gradient(transparent, #000 20%, #000 77%, transparent),
+    linear-gradient(to bottom, transparent 0%, #0006 14%, #000 32%, #000 76%, transparent 100%),
     linear-gradient(to left, var(--lake-edge, #000), #000 14%);
   mask-composite: intersect;
 }
 @media (min-width: 1521px) {
   .header-area::before { --lake-edge: transparent; }
+}
+@media (min-width: 76.25em) {
+  .header-area::before { top: 44px; }
 }
 .header-area h1 {
   margin: 0 0 10px;
@@ -256,7 +356,11 @@ body[data-md-color-scheme="slate"] {
   background: var(--nav-rail);
   border: 1px solid var(--nav-line);
   border-radius: 24px;
-  box-shadow: 0 3px 12px #132e5209;
+  box-shadow: 0 4px 16px rgb(16 49 82 / 9%);
+}
+[data-md-color-scheme="default"] .site-search {
+  background: rgb(255 255 255 / 88%);
+  border-color: rgb(22 76 112 / 18%);
 }
 .site-search:focus-within { border-color: var(--nav-accent); background: var(--nav-lit); }
 .site-search input {
@@ -404,6 +508,7 @@ body[data-md-color-scheme="slate"] {
 .nav-main .category-box {
   margin-bottom: 32px;
   scroll-margin-top: var(--nav-offset);
+  contain: layout style;
 }
 .nav-main .category-title {
   display: flex;
@@ -482,17 +587,14 @@ body[data-md-color-scheme="slate"] {
 }
 /* Keep the scenery quiet behind the letters without adding panels. */
 [data-md-color-scheme="slate"] .nav-page-wrapper :is(.title, .desc, .category-title, .nav-motto, .nav-shortcuts a, .sidebar-text, .footer-quote) {
-  text-shadow: 0 0 2px #080f1d, 0 0 4px #080f1d, 0 0 8px #080f1d;
+  text-shadow: 0 0 2px #080f1d, 0 0 5px #080f1d;
 }
-[data-md-color-scheme="default"] .nav-page-wrapper :is(.category-title, .sidebar-text, .footer-quote) {
-  text-shadow: 0 0 2px #f5fbfd, 0 0 5px #f5fbfd, 0 0 9px #f5fbfd;
-}
-[data-md-color-scheme="default"] .nav-page-wrapper :is(.title, .desc, .nav-motto) {
-  text-shadow: 0 0 1px #fff, 0 0 2px #fff, 0 0 4px #f7fcfa, 0 0 8px #f7fcfa;
+[data-md-color-scheme="default"] .nav-page-wrapper :is(.title, .desc, .category-title, .nav-motto, .sidebar-text, .footer-quote) {
+  text-shadow: 0 1px 3px #fff;
 }
 @media (max-width: 679px) {
   /* The cropped right bank sits behind the last column on phones. */
-  [data-md-color-scheme="default"] .nav-lake { opacity: .8; }
+  [data-md-color-scheme="default"] .nav-lake { opacity: .38; }
 }
 .site-tile .site-star {
   position: absolute;
@@ -574,9 +676,19 @@ body[data-md-color-scheme="slate"] {
     max-height: none;
     margin: 0 calc(-1 * var(--gutter));
     background: var(--nav-rail);
-    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--nav-line);
   }
+  /* Material normally positions this button on top of the category strip. */
+  body[data-md-color-scheme] .md-top {
+    top: auto !important;
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+    right: .55rem;
+    margin: 0;
+    transform: none;
+    padding: .45rem;
+    font-size: 0;
+  }
+  body[data-md-color-scheme] .md-top svg { width: 1.1rem; height: 1.1rem; }
   .sidebar-footer, .resizer { display: none; }
   .sidebar-menu {
     display: flex;

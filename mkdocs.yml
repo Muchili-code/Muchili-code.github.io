@@ -1,5 +1,6 @@
 site_name: Muchili's Blog
 site_url: https://muchili-code.github.io/
+dev_addr: 127.0.0.1:8002
 use_directory_urls: false  # 禁用目录级 URL，使文件索引方式与 typora 一致
 site_author: 慕迟离
 site_description: 慕迟离的个人主页，收录生物医学工程课程笔记、项目与学习资料。
