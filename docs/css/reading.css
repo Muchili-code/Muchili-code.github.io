@@ -30,9 +30,23 @@ body[data-md-color-scheme] {
 }
 .md-typeset :is(h1,h2,h3,h4) { line-height: 1.45; text-wrap: pretty; }
 .md-typeset h1 { font-size: 1.84em; color: var(--md-default-fg-color); }
-/* A short mark on article titles. The indexes have their own full-width stroke. */
-:where([data-md-color-scheme="default"]) .md-content__inner > h1 {
-  background: linear-gradient(var(--reading-marker), var(--reading-marker)) left 1.13em / 2em .14em no-repeat;
+/* A short mark on article titles. Using ::after avoids cutting across wrapped lines. */
+:where([data-md-color-scheme="default"]) .md-content__inner:not(:has(.full-index, .term-index, .section-index)) > h1::after {
+  content: "";
+  display: block;
+  width: 2em;
+  height: .14em;
+  margin-top: .18em;
+  border-radius: 2px;
+  background: var(--reading-marker);
+}
+.md-typeset .page-stats {
+  margin: 0 0 1.25em;
+  font-size: .88em;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset h1 + .page-stats {
+  margin-top: -.85em;
 }
 .md-typeset h2 { font-size: 1.42em; }
 .md-typeset h3 { font-size: 1.18em; }
@@ -67,8 +81,85 @@ body[data-md-color-scheme] {
   font-size: .88em;
 }
 .note-links a:first-child { margin-right: auto; }
+
+/* Collapsible PDF preview cards */
+.md-typeset .pdf-card {
+  margin: 1rem 0 1.35rem;
+  border: 1px solid var(--reading-line);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--md-default-fg-color) 2%, var(--md-default-bg-color));
+  overflow: hidden;
+}
+.md-typeset .pdf-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--reading-line);
+  font-size: 0.88em;
+}
+.md-typeset .pdf-card-title {
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .pdf-card-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--reading-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.md-typeset .pdf-card > details.pdf-preview {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.md-typeset .pdf-card > details.pdf-preview > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 1rem;
+  font-size: 0.86em;
+  color: var(--md-default-fg-color--light);
+  background: transparent;
+  cursor: pointer;
+}
+.md-typeset .pdf-card > details.pdf-preview > summary::before {
+  display: none;
+}
+.md-typeset .pdf-card > details.pdf-preview > summary::after {
+  position: static;
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.5rem;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.md-typeset .pdf-card > details.pdf-preview[open] > summary::after {
+  transform: rotate(225deg);
+}
+.md-typeset .pdf-card iframe {
+  display: block;
+  width: 100%;
+  height: min(74vh, 720px);
+  border: 0;
+  border-top: 1px solid var(--reading-line);
+}
 @media (max-width: 920px) {
-  .md-typeset .course-pdf { max-height: 60vh; }
+  .md-typeset .course-pdf,
+  .md-typeset .pdf-card iframe { max-height: 60vh; }
 }
 @media (max-width: 560px) {
   .md-header .md-header__title { margin-inline: .2rem; font-size: 16px; }
@@ -77,7 +168,6 @@ body[data-md-color-scheme] {
     padding-inline: 9px;
   }
   .md-header .md-header__option { margin: 0; }
-  .md-header .snow-icon-img { width: 22px; height: 22px; }
 }
 @media (max-width: 360px) {
   .md-header .md-header__title { font-size: 14px; }

@@ -1,54 +1,59 @@
 {% if page.meta.comments %}
   <h2 id="__comments">{{ lang.t("meta.comments") }}</h2>
-  <!-- Insert generated snippet here -->
-  <script src="https://giscus.app/client.js"
-        data-repo="Muchili-code/Muchili-code.github.io"
-        data-repo-id="R_kgDOPR8ZWg"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOPR8ZWs4CuX5k"
-        data-mapping="url"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
-</script>
-  <!-- Synchronize Giscus theme with palette -->
+  <div class="giscus-mount"></div>
   <script>
-    var giscus = document.querySelector("script[src*=giscus]")
-
-    // Set palette on initial load
-    var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
-      var theme = palette.color.scheme === "slate"
-        ? "transparent_dark"
-        : "light"
-
-      // Instruct Giscus to set theme
-      giscus.setAttribute("data-theme", theme) 
-    }
-
-    // Register event handlers after documented loaded
-    document.addEventListener("DOMContentLoaded", function() {
-      var ref = document.querySelector("[data-md-component=palette]")
-      ref?.addEventListener("change", function() {
-        var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
-          var theme = palette.color.scheme === "slate"
-            ? "transparent_dark"
-            : "light"
-
-          // Instruct Giscus to change theme
-          var frame = document.querySelector(".giscus-frame")
-          frame?.contentWindow?.postMessage(
-            { giscus: { setConfig: { theme } } },
-            "https://giscus.app"
-          )
+    (() => {
+      function getTheme() {
+        const domScheme = document.body?.getAttribute("data-md-color-scheme");
+        if (domScheme) return domScheme === "slate" ? "transparent_dark" : "light";
+        let scheme;
+        try {
+          const palette = typeof __md_get === "function" ? __md_get("__palette") : null;
+          scheme = palette?.color?.scheme;
+        } catch {
+          scheme = undefined;
         }
-      })
-    })
+        if (scheme) return scheme === "slate" ? "transparent_dark" : "light";
+        return matchMedia("(prefers-color-scheme: dark)").matches ? "transparent_dark" : "light";
+      }
+
+      const mount = document.currentScript?.previousElementSibling;
+      let giscusScript = null;
+      if (mount) {
+        giscusScript = document.createElement("script");
+        giscusScript.src = "https://giscus.app/client.js";
+        giscusScript.setAttribute("data-repo", "Muchili-code/Muchili-code.github.io");
+        giscusScript.setAttribute("data-repo-id", "R_kgDOPR8ZWg");
+        giscusScript.setAttribute("data-category", "Announcements");
+        giscusScript.setAttribute("data-category-id", "DIC_kwDOPR8ZWs4CuX5k");
+        giscusScript.setAttribute("data-mapping", "url");
+        giscusScript.setAttribute("data-strict", "0");
+        giscusScript.setAttribute("data-reactions-enabled", "1");
+        giscusScript.setAttribute("data-emit-metadata", "0");
+        giscusScript.setAttribute("data-input-position", "top");
+        giscusScript.setAttribute("data-theme", getTheme());
+        giscusScript.setAttribute("data-lang", "zh-CN");
+        giscusScript.crossOrigin = "anonymous";
+        giscusScript.async = true;
+        mount.appendChild(giscusScript);
+      }
+
+      function syncTheme() {
+        const theme = getTheme();
+        if (giscusScript) giscusScript.setAttribute("data-theme", theme);
+        const frame = document.querySelector(".giscus-frame");
+        frame?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme } } },
+          "https://giscus.app"
+        );
+      }
+
+      if (document.body && typeof MutationObserver === "function") {
+        new MutationObserver(syncTheme).observe(document.body, {
+          attributes: true,
+          attributeFilter: ["data-md-color-scheme"],
+        });
+      }
+    })();
   </script>
 {% endif %}

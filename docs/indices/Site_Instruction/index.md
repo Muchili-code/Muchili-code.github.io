@@ -1,5 +1,5 @@
 ---
-title: "建档指南"
+title: "建站指南"
 statistics: false
 comments: true
 ---

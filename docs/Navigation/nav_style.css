@@ -36,7 +36,8 @@ body[data-md-color-scheme="slate"] {
 }
 
 /* Echo the homepage's top dark gradient scrim in both themes; keep blur off for smooth Edge scroll. */
-body[data-md-color-scheme] :is(.md-header, .md-tabs) { backdrop-filter: none; }
+body[data-md-color-scheme] :is(.md-header, .md-tabs) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+body[data-md-color-scheme] .md-header::before { display: none; }
 body[data-md-color-scheme] .md-tabs {
   position: relative;
   z-index: 2;
@@ -71,7 +72,6 @@ body[data-md-color-scheme="slate"] .md-header:is(.md-header--shadow, .nav-header
 body[data-md-color-scheme="slate"] .md-tabs {
   background: linear-gradient(180deg, rgb(5 10 20 / 68%), rgb(6 12 24 / 34%) 56%, transparent);
 }
-[data-md-color-scheme="default"] .snowflake-toggle svg path { fill: #fff; }
 @media (min-width: 60em) {
   body[data-md-color-scheme="default"] #__search:not(:checked) ~ .md-header .md-search__form {
     background-color: rgb(255 255 255 / 16%);
@@ -92,8 +92,7 @@ body[data-md-color-scheme="slate"] .md-tabs {
 
 .md-main__inner.md-grid { max-width: 1520px; margin: 0 auto; }
 .md-content__inner.md-typeset { margin: 0; padding: 0; }
-.md-content__inner::before, .md-content__inner::after,
-.md-content__inner > p:has(link[rel="stylesheet"]) { display: none; }
+.md-content__inner::before, .md-content__inner::after { display: none; }
 .md-source-file { text-align: right; margin: 0 1rem 1rem; }
 
 /* Single fixed sky container holds both the sky gradient and parallax layers (saves a full-screen GPU layer). */

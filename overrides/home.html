@@ -5,7 +5,8 @@
   <script>
     // Preload only the cover Material will use, including a saved theme override.
     (() => {
-      const saved = __md_get("__palette")?.color?.scheme;
+      let saved;
+      try { saved = __md_get("__palette")?.color?.scheme; } catch { saved = undefined; }
       const dark = saved ? saved === "slate" : matchMedia("(prefers-color-scheme: dark)").matches;
       const crop = matchMedia("(max-aspect-ratio: 21/25)").matches ? "-portrait" : "";
       const link = document.createElement("link");

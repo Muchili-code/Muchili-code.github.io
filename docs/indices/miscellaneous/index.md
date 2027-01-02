@@ -21,4 +21,4 @@ comments: true
 </div>
 
 
-<img src="../../images/wallpaper_2.png" alt="示例图片" >
+<img src="../../images/wallpaper_2.png" alt="窗边的少女与雨后的夜空">

@@ -189,7 +189,7 @@
             "title": "FC8软件库",
             "url": "https://www.fc8.top/",
             "description": "资源下载",
-            "icon": "FC8软件库.png"
+            "icon": null
           },
           {
             "title": "IT技术之家",
@@ -376,7 +376,7 @@
         "title": "爱学术",
         "url": "https://www.iresearch.cn/",
         "description": "学术导航",
-        "icon": "爱学术.png"
+        "icon": null
       },
       {
         "title": "WOS",
@@ -434,7 +434,7 @@
             "title": "素质拓展",
             "url": "https://sztz.zju.edu.cn/dekt/",
             "description": "浙江大学素拓网站",
-            "icon": "素质拓展.png"
+            "icon": null
           },
           {
             "title": "智云课堂",
@@ -446,7 +446,7 @@
             "title": "教学资源",
             "url": "https://jxzygl.zju.edu.cn/",
             "description": "资源管理",
-            "icon": "教学资源.png"
+            "icon": null
           },
           {
             "title": "“查老师”集合",
@@ -481,7 +481,7 @@
             "title": "RVPN",
             "url": "https://rvpn.zju.edu.cn/",
             "description": "校外访问",
-            "icon": "RVPN.png"
+            "icon": null
           },
           {
             "title": "WebVPN",
@@ -493,13 +493,13 @@
             "title": "上网认证",
             "url": "http://net3.zju.edu.cn/",
             "description": "校园网连接",
-            "icon": "上网认证.png"
+            "icon": null
           },
           {
             "title": "网络缴费",
             "url": "https://myvpn.zju.edu.cn/",
             "description": "学杂费",
-            "icon": "网络缴费.png"
+            "icon": null
           },
           {
             "title": "正版软件",
@@ -552,19 +552,19 @@
             "title": "生仪学院",
             "url": "http://www.cbeis.zju.edu.cn/",
             "description": "生物医学工程",
-            "icon": "生仪学院.png"
+            "icon": null
           },
           {
             "title": "本科生院",
             "url": "http://bksy.zju.edu.cn/",
             "description": "教学管理",
-            "icon": "本科生院.png"
+            "icon": null
           },
           {
             "title": "心理服务",
             "url": "http://www.xlzx.zju.edu.cn/",
             "description": "心理健康中心",
-            "icon": "心理服务.png"
+            "icon": null
           },
           {
             "title": "智慧团建",
@@ -582,7 +582,7 @@
             "title": "竞赛管理",
             "url": "http://kyjs.zju.edu.cn/preview#/preview",
             "description": "学科竞赛",
-            "icon": "竞赛管理.png"
+            "icon": null
           },
           {
             "title": "学信网",

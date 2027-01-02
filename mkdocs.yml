@@ -11,8 +11,9 @@ repo_name: Muchili-code / Blog
 
 theme:
   name: material
-  custom_dir: overrides 
-  language: zh 
+  custom_dir: overrides
+  language: zh
+  logo: images/book.png
   favicon: images/kuma.png
 
   palette: 
@@ -47,32 +48,28 @@ theme:
     - search.suggest        
 
     - content.code.annotate # 代码行号
-    - content.code.copy     
-    - content.tabs          # 允许在 Markdown 中创建选项卡
-
-    #- toc.integrate
-    - toggle.scheme         # 启用主题切换
+    - content.code.copy
   # toc: 
   #  depth: 4
   font: false
 
-copyright: Copyright &copy; 2025 Muchili/All Rights Reserved. 
+copyright: Copyright &copy; 2025–2027 Muchili / All Rights Reserved.
 
 extra:
   generator: false          # 删除页脚的“使用 MkDocs Material制造”
   social:
-    - icon: fontawesome/brands/github 
+    - icon: fontawesome/brands/github
       link: https://github.com/Muchili-code
-      title: 我的Github主页 
-    - icon: fontawesome/brands/bilibili 
+      name: 我的 GitHub 主页
+    - icon: fontawesome/brands/bilibili
       link: https://space.bilibili.com/3493125026744857?spm_id_from=333.1387.0.0
-    - icon: custom/cc98 
-    # D:\Program Files (x86)\Python\python-3.12.10\Lib\site-packages\material\templates\.icons是默认的图标目录，容易出错；此外其寻找方式以自己为根目录
-      link: https://www.cc98.org/ 
-      title: CC98 论坛 
-    - icon: fontawesome/solid/paper-plane 
+      name: 我的 Bilibili 主页
+    - icon: custom/cc98
+      link: https://www.cc98.org/
+      name: CC98 论坛
+    - icon: fontawesome/solid/paper-plane
       link: mailto:2979568058@qq.com
-      title: 联系我 
+      name: 联系我
   alternate:  # 翻译功能
     - name: 中文
       link: "#zh"   
@@ -82,17 +79,13 @@ extra:
       lang: en
 
 extra_css:
-  - css/card.css
   - css/fonts/reading.css
   - css/custom.css
   - css/reading.css
   - css/index.css
-  - css/extra.css
-  - css/extra_changelog.css
-  
+
 extra_javascript:
   - javascripts/anchor.js
-  - javascripts/custom.js
   - javascripts/extra.js
 
 markdown_extensions:
@@ -156,21 +149,23 @@ exclude_docs: |
   /Navigation/download_icons.py
   /Navigation/README.txt
   /Navigation/OtherSite.json
-  /Navigation/images/potrace.exe
+  /Navigation/sites.json
   /Navigation/images/convert_png_to_svg.py
+  /changelog.yml
+  /relay/README.txt
+  /relay/preview/
+  /Artificial Intelligent/GitHub Pages Instruction/GitHub的奇怪指南.md
 
 hooks:
+  - hooks/changelog.py
   - hooks/navigation.py
   - hooks/catalog.py
   - hooks/images.py
 
 plugins:
-  - awesome-pages
   - callouts:
       aliases: false
-  - changelog
   - glightbox
-  #- macros
   - search
   - git-revision-date-localized:
       type: datetime
@@ -320,6 +315,7 @@ nav:
       - indices/Site_Instruction/index.md
       - Git 命令行: Artificial Intelligent/GitHub Pages Instruction/Git命令行.md
       - Git 追踪原理: Artificial Intelligent/GitHub Pages Instruction/Git追踪原理.md
+      - Git 常见问题: Artificial Intelligent/GitHub Pages Instruction/Git遇到过的一些问题.md
       - 仓库作为子模块: Artificial Intelligent/GitHub Pages Instruction/仓库作为子模块.md
       - 项目文件大纲: Artificial Intelligent/GitHub Pages Instruction/项目文件大纲.md
       - 建站参考: Site Instruction/referrence.md

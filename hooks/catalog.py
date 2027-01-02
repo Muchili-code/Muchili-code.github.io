@@ -47,13 +47,15 @@ def _entry(title, src, course, files):
     if not file:
         raise PluginError(f"Missing course resource: {src}")
     path = PurePosixPath(src)
-    if path.suffix in (".pdf", ".docx"):
-        kind = path.suffix[1:].upper()
-    elif path.suffix == ".html":
+    suffix = path.suffix.lower()
+    if suffix in (".pdf", ".docx"):
+        kind = suffix[1:].upper()
+    elif suffix == ".html":
         kind = "网页"
     elif "历年卷" in src:
         kind = "历年卷"
-        title += " 历年卷解答" if "解答" in src else " 历年卷"
+        if "历年卷" not in title:
+            title += " 历年卷解答" if "解答" in src else " 历年卷"
     elif re.search("复习|提纲|exam", title + path.stem, re.I):
         kind = "复习提纲"
     else:
@@ -96,13 +98,18 @@ def on_nav(nav, *, config, files):
     by_note.clear()
     for grade, children in _years(config.nav):
         year_index = files.get_file_from_path(children[0])
+        if not year_index:
+            continue
         for child in children[1:]:
             if not isinstance(child, dict):
                 continue
             title, items = next(iter(child.items()))
-            index, *links = list(_targets(items))
+            targets = list(_targets(items))
+            if len(targets) < 2:
+                continue
+            index, *links = targets
             index_file = files.get_file_from_path(index[1])
-            if not links or not index_file:
+            if not index_file:
                 continue
             prefix = "/".join(links[0][1].split("/")[:3]) + "/"
             course = dict(name=title, year=grade, year_dest=year_index.dest_uri,
@@ -177,8 +184,9 @@ def on_page_content(html, *, page, **kwargs):
         return html.replace("<!-- course-shelf -->", render("shelf.html", courses=courses))
     if src in by_note:
         course = by_note[src]
-        return render("note-links.html", course=course, source=quote(src[6:])) + html
+        return render("note-links.html", course=course, source=quote(src.removeprefix("notes/"))) + html
     if "<!-- course-directory -->" in html:
-        course = next(c for c in courses if c["index"] == src)
-        listing = render("catalog.html", courses=[course], filters=False)
-        return html.replace("<!-- course-directory -->", listing)
+        course = next((c for c in courses if c["index"] == src), None)
+        if course is not None:
+            listing = render("catalog.html", courses=[course], filters=False)
+            return html.replace("<!-- course-directory -->", listing)

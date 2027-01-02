@@ -92,7 +92,7 @@ hide:
 <section id="projects">
   <h2 class="journal-title">我的作品 <i>My works</i></h2>
   <div class="projects">
-    <a href="relay/index.html">
+    <a href="relay/index.html" target="_blank" rel="noopener">
       <div><svg width="60" height="60" viewBox="0 0 64 64" fill="none" stroke="#334959" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 7h18m-15 1v15L10 48q-4 9 5 9h33q8 0 5-8L37 23V8" fill="#d3edf9"/><path d="M19 36q6-4 13 0t12-1l8 15q2 5-4 5H15q-5 0-3-5z" fill="#64cbb0"/><circle cx="25" cy="45" r="3" fill="white"/><circle cx="33" cy="30" r="2"/><path d="M47 14l3 6 5 2-5 2-3 6-2-6-6-2 6-2z" fill="#ffce6b"/></svg><div><i>AI Lab</i><h3>慕迟离的 AI 小站</h3></div></div>
       <p>在一个地方比较模型、查阅接口文档，接入常用的 AI 服务。</p>
     </a>

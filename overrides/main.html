@@ -9,6 +9,12 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page and page.meta and page.meta.disable_snow %}
+    <meta name="disable-snow" content="true">
+  {% endif %}
+  {% if page and page.meta and page.meta.changelog %}
+    <link rel="stylesheet" href="{{ 'css/changelog.css' | url }}">
+  {% endif %}
   {% if page and 'class="arithmatex"' in page.content %}
     <link rel="stylesheet" href="{{ 'assets/katex/katex.min.css' | url }}">
     <script defer src="{{ 'assets/katex/katex.min.js' | url }}"></script>
@@ -18,30 +24,95 @@
 
 {% block scripts %}
   {{ super() }}
-  {% if page and 'class="mermaid"' in page.content %}
-    <script defer src="https://unpkg.com/mermaid@10.6.1/dist/mermaid.min.js"></script>
-  {% endif %}
   <script>
-    // Load the translation service only when the reader requests it.
-    document.addEventListener("click", async event => {
-      const link = event.target.closest("a[hreflang]");
-      if (!link || !["#en", "#zh"].includes(link.hash)) return;
-      event.preventDefault();
-      if (!window.translate) {
-        if (link.hash === "#zh") return;
+    // Load the translation service on demand, persist across pages, and handle failures cleanly.
+    (() => {
+      const STORAGE_KEY = "muchili.translate.lang";
+      let loading = false;
+      let desiredLang = "";
+      let toastTimer = null;
+
+      function readLang() {
+        try { return sessionStorage.getItem(STORAGE_KEY) || ""; } catch { return ""; }
+      }
+      function writeLang(value) {
+        try {
+          if (value) sessionStorage.setItem(STORAGE_KEY, value);
+          else sessionStorage.removeItem(STORAGE_KEY);
+        } catch { /* ignore storage errors in restricted contexts */ }
+      }
+      function showToast(message) {
+        let el = document.getElementById("translate-toast");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "translate-toast";
+          el.className = "site-toast";
+          el.setAttribute("role", "status");
+          el.setAttribute("aria-live", "polite");
+          document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+      }
+
+      function applyLanguage(target) {
+        desiredLang = target;
+        if (window.translate) {
+          if (translate.selectLanguageTag) translate.selectLanguageTag.show = false;
+          translate.changeLanguage(target);
+          return;
+        }
+        if (target === "chinese_simplified" || loading) return;
+        loading = true;
         const script = document.createElement("script");
         script.src = "https://cdn.staticfile.net/translate.js/3.2.1/translate.js";
         script.onload = () => {
+          loading = false;
+          if (!window.translate) {
+            script.remove();
+            writeLang("");
+            showToast("翻译服务初始化失败，请稍后重试。");
+            return;
+          }
           translate.language.setLocal("chinese_simplified");
+          if (translate.selectLanguageTag) translate.selectLanguageTag.show = false;
           translate.listener.start();
-          translate.changeLanguage("english");
-          translate.execute();
+          if (desiredLang !== "chinese_simplified") {
+            translate.changeLanguage(desiredLang || target);
+            translate.execute();
+          }
         };
-        script.onerror = () => alert("翻译服务暂时无法连接，请稍后重试。");
+        script.onerror = () => {
+          loading = false;
+          script.remove();
+          writeLang("");
+          showToast("翻译服务暂时无法连接，请稍后重试。");
+        };
         document.head.append(script);
-      } else {
-        translate.changeLanguage(link.hash === "#en" ? "english" : "chinese_simplified");
       }
-    });
+
+      document.addEventListener("click", event => {
+        const link = event.target.closest("a[hreflang]");
+        if (!link || !["#en", "#zh"].includes(link.hash)) return;
+        event.preventDefault();
+        if (link.hash === "#en") {
+          writeLang("english");
+          applyLanguage("english");
+        } else {
+          writeLang("");
+          applyLanguage("chinese_simplified");
+        }
+      });
+
+      if (readLang() === "english") {
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", () => applyLanguage("english"), { once: true });
+        } else {
+          applyLanguage("english");
+        }
+      }
+    })();
   </script>
 {% endblock %}

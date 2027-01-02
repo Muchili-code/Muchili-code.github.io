@@ -54,15 +54,14 @@ jobs:
 
       # 步骤 3: 安装 MkDocs 及其主题依赖。
       - name: Install dependencies # 步骤名称
-        run: | # 关键：这里使用了一个竖线 |，表示下面的内容是多行字符串
-          pip install mkdocs-material "Pillow>=10.4"
-          pip install markdown-gfm-admonition mkdocs-mermaid2-plugin
-          pip install mkdocs-statistics-plugin mkdocs-changelog-plugin mkdocs-awesome-pages-plugin mkdocs-glightbox mkdocs-git-revision-date-localized-plugin mkdocs-callouts mkdocs-macros-plugin
+        run: pip install -r requirements.txt
 
-      # 步骤 4: 构建 MkDocs 网站。
+      # 步骤 4: 构建 MkDocs 网站并执行离线链接与锚点检查。
       # 这将在工作流程的运行器中生成 'site' 文件夹，包含所有静态网站文件。
-      - name: Build # 步骤名称
-        run: mkdocs build
+      - name: Build and verify # 步骤名称
+        run: |
+          mkdocs build
+          python scripts/check_site.py
         env: # <-- 在这里添加 env 块
           MKDOCS_MATERIAL_GITHUB_TOKEN: ${{ secrets.MKDOCS_BUILD_TOKEN }} # <-- 引用你之前在仓库 Secrets 中设置的 PAT  
           # 确保这里的 'MKDOCS_BUILD_TOKEN' 与你在 GitHub 仓库 Settings -> Secrets and variables -> Actions 中设置的 Secret 名称完全一致。

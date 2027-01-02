@@ -1,5 +1,8 @@
 - "2027":
   - "2027-01-02":
+    - "function":
+        text: 精简全站构建架构与冗余静态资产，自研按需更新记录钩子并关闭无图页灯箱，修复移动端搜索与多项前端交互及对比度体验
+        href: /
     - "pageupdate":
         text: 重构个人导航站为西湖日夜主题，新增站内搜索与本地收藏，精简重构为 6 大类目录并大幅优化首屏加载与滚动性能
         href: /Navigation/navigation.html
@@ -58,11 +61,11 @@
   - "2025-11-14":
     - "pageupdate":
         text: 添加嵌入式系统的笔记
-        href: /notes/College 3/1.嵌入式系统/自己笔记/1-导论.html
+        href: /notes/College%203/1.嵌入式系统/自己笔记/1-导论.html
   - "2025-08-12":
     - "pageupdate":
         text: 添加数据结构的笔记
-        href: /notes/College 2/2.数据结构与算法分析（FDS）-Fundemental Data Structure/期末复习/自己笔记/0.基础语法知识.html
+        href: /notes/College%202/2.数据结构与算法分析（FDS）-Fundemental%20Data%20Structure/期末复习/自己笔记/0.基础语法知识.html
   - "2025-08-11":
     - "function":
         text: 增加了网站的一些功能

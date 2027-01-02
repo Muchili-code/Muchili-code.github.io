@@ -1,0 +1,202 @@
+/* Loaded only on pages with `changelog: True` in frontmatter. */
+
+body[data-md-color-scheme="default"] {
+  --timeline-card-bg: #f5fafc;
+  --timeline-card-border: rgb(15 99 141 / 18%);
+  --timeline-card-shadow: 0 2px 10px rgb(15 60 90 / 6%);
+  --timeline-line: rgb(15 99 141 / 28%);
+  --timeline-dot: #0f638d;
+  --timeline-dot-ring: var(--reading-paper, #eff7f9);
+}
+
+body[data-md-color-scheme="slate"] {
+  --timeline-card-bg: color-mix(in srgb, var(--md-default-fg-color) 7%, var(--md-default-bg-color));
+  --timeline-card-border: color-mix(in srgb, var(--md-default-fg-color) 16%, transparent);
+  --timeline-card-shadow: 0 2px 12px rgb(0 0 0 / 24%);
+  --timeline-line: color-mix(in srgb, var(--md-default-fg-color) 24%, transparent);
+  --timeline-dot: #8ccfee;
+  --timeline-dot-ring: var(--md-default-bg-color);
+}
+
+.timeline-wrapper {
+  position: relative;
+  flex: 1;
+  padding: 12px 4px 24px 0;
+}
+
+.timeline-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  top: 0;
+  left: 19px;
+  bottom: 0;
+  background-image: linear-gradient(
+    to top,
+    transparent,
+    var(--timeline-line) 72px
+  );
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.15em;
+}
+
+.timeline-dot-wrapper {
+  flex: 0 0 52px;
+}
+
+.timeline-dot {
+  position: relative;
+  left: 13px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--timeline-dot);
+  box-shadow: 0 0 0 5px var(--timeline-dot-ring);
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.timeline-content::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  background-color: var(--timeline-card-bg);
+  border-left: 1px solid var(--timeline-card-border);
+  border-bottom: 1px solid var(--timeline-card-border);
+  left: -8px;
+  top: calc(50% - 7px);
+  z-index: 1;
+}
+
+.timeline-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: var(--timeline-card-bg);
+  border: 1px solid var(--timeline-card-border);
+  box-shadow: var(--timeline-card-shadow);
+  border-radius: 0.65rem;
+  padding: 12px 16px;
+  color: var(--md-default-fg-color);
+}
+
+.changelog-time {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: var(--reading-accent);
+  scroll-margin-top: 4.5rem;
+}
+
+.changelog-time::before {
+  content: "🕙 ";
+}
+
+.changelog-content {
+  margin-top: 8px;
+}
+
+.changelog-content p {
+  margin-top: 0;
+  margin-bottom: 6px;
+  line-height: 1.7;
+}
+
+.changelog-content p:last-child {
+  margin-bottom: 0;
+}
+
+.changelog-content a {
+  color: var(--md-default-fg-color);
+}
+
+.changelog-content a:hover {
+  color: var(--reading-accent);
+}
+
+.changelog-type {
+  display: inline-block;
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 2px 7px;
+  margin-right: 4px;
+  vertical-align: 1px;
+  color: #fff;
+  background-color: #0f638d;
+}
+
+.changelog-type::before {
+  content: "更新";
+}
+
+.changelog-type-function {
+  background-color: #b52b27;
+}
+
+.changelog-type-function::before {
+  content: "功能性更新";
+}
+
+.changelog-type-pageupdate {
+  background-color: #0f638d;
+}
+
+.changelog-type-pageupdate::before {
+  content: "页面更新";
+}
+
+.changelog-type-newpage {
+  background-color: #8f5400;
+}
+
+.changelog-type-newpage::before {
+  content: "新增页面";
+}
+
+[data-md-color-scheme="slate"] .changelog-type-pageupdate {
+  background-color: #1d5fa7;
+}
+
+[data-md-color-scheme="slate"] .changelog-type-function {
+  background-color: #c0392b;
+}
+
+[data-md-color-scheme="slate"] .changelog-type-newpage {
+  background-color: #9a5b00;
+}
+
+@media (max-width: 560px) {
+  .timeline-wrapper::before {
+    left: 13px;
+  }
+
+  .timeline-dot-wrapper {
+    flex: 0 0 38px;
+  }
+
+  .timeline-dot {
+    left: 7px;
+  }
+
+  .timeline-card {
+    padding: 10px 12px;
+  }
+}

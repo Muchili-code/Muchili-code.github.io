@@ -171,7 +171,8 @@ function setupMusic() {
     if (!audio.paused) return audio.pause();
     try {
       await audio.play();
-    } catch {
+    } catch (error) {
+      if (error?.name === "AbortError") return;
       useNativeControls();
     }
   });

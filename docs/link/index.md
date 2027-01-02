@@ -7,226 +7,208 @@ hide:
 comments: true
 ---
 
-<div id="links">
 <style>
-  /* --- 容器布局 (由 #links 改为 .link-container) --- */
-  .link-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-    margin-bottom: 40px; /* 增加底部间距，把不同分类隔开 */
-    width: 100%;
+  .friend-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 40px;
   }
-  /* --- 卡片主体 --- */
-  .card {
-    width: calc(50% - 10px);
-    height: 100px;
-    padding: 10px 15px;
-    box-sizing: border-box;
-    border-radius: 10px;
+
+  .md-typeset a.friend-card {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    /* 强制覆盖暗色模式默认样式 */
-    background-color: transparent !important;
-    border: 1px solid transparent !important;
-    box-shadow: none !important;    
-    font-family: inherit; 
-    transition: all 0.3s ease;
+    gap: 15px;
+    min-height: 92px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--reading-line);
+    background: color-mix(in srgb, var(--md-default-fg-color) 2.5%, var(--md-default-bg-color));
+    color: var(--md-default-fg-color);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
-  /* --- 鼠标悬停效果 --- */
-  .card:hover {
-    transform: translateY(-3px);
-    background-color: rgba(96, 141, 189, 0.15) !important;
-    border: 1px solid rgba(96, 141, 189, 0) !important;
-    box-shadow: 0 4px 15px rgba(96, 141, 189, 0.3) !important;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+
+  .md-typeset a.friend-card:hover,
+  .md-typeset a.friend-card:focus-visible {
+    transform: translateY(-2px);
+    text-decoration: none;
+    border-color: var(--reading-accent);
+    background: color-mix(in srgb, var(--reading-accent) 9%, var(--md-default-bg-color));
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--reading-accent) 16%, transparent);
   }
-  /* 去除链接下划线 */
-  .card a {
-    border: none !important;
-    text-decoration: none !important;
+
+  .md-typeset a.friend-card:focus-visible {
+    outline: 2px solid var(--reading-accent);
+    outline-offset: 2px;
   }
-  /* --- 头像 --- */
-  .card .ava {
-    width: 60px !important;
-    height: 60px !important;
-    border-radius: 50% !important;
-    margin: 0 !important;
-    margin-right: 15px !important;
+
+  .md-typeset .friend-card img.friend-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
     object-fit: cover;
-    flex-shrink: 0;
+    flex: 0 0 58px;
+    margin: 0;
+    box-shadow: none;
+    border: 1px solid var(--reading-line);
   }
-  /* --- 文字区域 --- */
-  .card .card-header {
+
+  .friend-body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    flex-grow: 1;
-    overflow: hidden;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
   }
-  /* --- 标题 --- */
-  .card .card-header a {
-    font-size: 0.85rem;
+
+  .friend-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.3;
     color: var(--reading-accent);
-    line-height: 1.2;
-    text-transform: none;
-    font-weight: bold;
-    margin-top: -5px;
-    margin-bottom: 5px;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    display: block;
-  }
-  /* --- 正文/简介 --- */
-  .card .card-header .info {
-    font-size: 0.6rem;
-    color: var(--md-default-fg-color--light);
-    font-weight: normal; 
-    text-transform: none;
-    font-family: inherit; 
     white-space: nowrap;
-    /*overflow: hidden;*/
-    text-overflow: ellipsis;
-    word-wrap: break-word; /* 强制长单词/长短句换行 */
-    white-space: normal;   /* 确保是正常换行模式 */
+    transition: color 0.2s ease;
   }
-  /* 悬停时标题高亮颜色 */
-  .card:hover .card-header a {
-    color: #d480aa;
+
+  .md-typeset a.friend-card:hover .friend-name,
+  .md-typeset a.friend-card:focus-visible .friend-name {
+    color: var(--md-accent-fg-color);
   }
-  /* 手机端适配 */
+
+  [data-md-color-scheme="slate"] .md-typeset a.friend-card:hover .friend-name,
+  [data-md-color-scheme="slate"] .md-typeset a.friend-card:focus-visible .friend-name {
+    color: #b4e2ff;
+  }
+
+  .friend-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--md-default-fg-color--light);
+    overflow-wrap: anywhere;
+  }
+
   @media (max-width: 768px) {
-    .card {
-      width: 100%;
+    .friend-grid {
+      grid-template-columns: 1fr;
     }
   }
-  </style>
-</div>
-
+</style>
 
 # 我的朋友们和大佬
 
-<div class="link-container">
+<div class="friend-grid">
+  <a class="friend-card" href="https://www.cnblogs.com/Muchilli" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/176311727?s=400&u=953f4d2a796d80a222e47435383aefddf0a94371&v=4">
+    <span class="friend-body">
+      <span class="friend-name">慕迟离</span>
+      <span class="friend-desc">Keep the beginner's mind · 闻见知行</span>
+    </span>
+  </a>
 
+  <a class="friend-card" href="https://blog-of-eden.vercel.app/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://blog-of-eden.vercel.app/images/art/e00f1b0a3fc0b8bb.png">
+    <span class="friend-body">
+      <span class="friend-name">Eden Silas</span>
+      <span class="friend-desc">听自己的心，徘徊还是所向披靡</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/176311727?s=400&u=953f4d2a796d80a222e47435383aefddf0a94371&v=4" />
-    <div class="card-header">
-      <a href="https://www.cnblogs.com/Muchilli" target="_blank">慕迟离</a>
-      <div class="info">Keep the beginner's mind</div>
-      <div class="info">闻见知行</div>
-    </div>
-  </div> 
+  <a class="friend-card" href="https://note.tonycrane.cc/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/44120331?v=4">
+    <span class="friend-body">
+      <span class="friend-name">鹤翔万里</span>
+      <span class="friend-desc">ZJU MkDocs 笔记流鼻祖</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://blog-of-eden.vercel.app/images/art/e00f1b0a3fc0b8bb.png" />
-    <div class="card-header">
-      <a href="https://blog-of-eden.vercel.app/" target="_blank">Eden Silas</a>
-      <div class="info">听自己的心，徘徊还是所向披靡</div>
-    </div>
-  </div> 
+  <a class="friend-card" href="https://note.noughtq.top/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/88835299?v=4">
+    <span class="friend-body">
+      <span class="friend-name">NoughtQ</span>
+      <span class="friend-desc">CS笔记大全</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/44120331?v=4" />
-    <div class="card-header">
-      <a href="https://note.tonycrane.cc/" target="_blank">鹤翔万里</a>
-      <div class="info">ZJU MkDocs 笔记流鼻祖</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://isshikihugh.github.io/zju-cs-asio/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/48550237?v=4">
+    <span class="friend-body">
+      <span class="friend-name">ZJU CS</span>
+      <span class="friend-desc">各类与 ZJU-CS 有关的网站</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/88835299?v=4" />
-    <div class="card-header">
-      <a href="https://note.noughtq.top/" target="_blank">NoughtQ</a>
-      <div class="info">CS笔记大全</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://wcowin.work/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://pic4.zhimg.com/80/v2-a0456a5f527c1923f096759f2926012f_1440w.webp">
+    <span class="friend-body">
+      <span class="friend-name">Wcowin’s blog</span>
+      <span class="friend-desc">循此苦旅，以达星辰</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/48550237?v=4" />
-    <div class="card-header">
-      <a href="https://isshikihugh.github.io/zju-cs-asio/" target="_blank">ZJU CS</a>
-      <div class="info">各类与 ZJU-CS 有关的网站</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://bixingwu.com/mymkdocs/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/157186956?v=4">
+    <span class="friend-body">
+      <span class="friend-name">BiXing's Notebook</span>
+      <span class="friend-desc">ACEEer, bxgg 真神</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://pic4.zhimg.com/80/v2-a0456a5f527c1923f096759f2926012f_1440w.webp" />
-    <div class="card-header">
-      <a href="https://wcowin.work/" target="_blank">Wcowin’s blog</a>
-      <div class="info">循此苦旅，以达星辰</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://xw-soleil.github.io/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://xw-soleil.github.io/img/myavatar.jpg">
+    <span class="friend-body">
+      <span class="friend-name">Soleil’s Notebook</span>
+      <span class="friend-desc">ACEEer, xw 亦神</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/157186956?v=4" />
-    <div class="card-header">
-      <a href="https://bixingwu.com/mymkdocs/" target="_blank">BiXing's Notebook</a>
-      <div class="info">ACEEer,bxgg真神</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://www.aboatwithflow.top/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://avatars.githubusercontent.com/u/140944302?v=4">
+    <span class="friend-body">
+      <span class="friend-name">Aboat’s Blog</span>
+      <span class="friend-desc">ACEEer, Aboat Withflow</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://xw-soleil.github.io/img/myavatar.jpg" />
-    <div class="card-header">
-      <a href="https://xw-soleil.github.io/" target="_blank">Soleil’s Notebook</a>
-      <div class="info">ACEEer,xw亦神</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://www.z-cosy.top/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://www.z-cosy.top/avatar.svg">
+    <span class="friend-body">
+      <span class="friend-name">Z-cozy</span>
+      <span class="friend-desc">wbgg</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://avatars.githubusercontent.com/u/140944302?v=4" />
-    <div class="card-header">
-      <a href="https://www.aboatwithflow.top/" target="_blank">Aboat’s Blog</a>
-      <div class="info">ACEEer,Aboat Withflow</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://blog.unmyic.com/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://blog.unmyic.com/img/avatar.png">
+    <span class="friend-body">
+      <span class="friend-name">unmyic</span>
+      <span class="friend-desc">jfgg</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://www.z-cosy.top/avatar.svg" />
-    <div class="card-header">
-      <a href="https://www.z-cosy.top/" target="_blank">Z-cozy</a>
-      <div class="info">wbgg</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://aprsev.github.io/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://aprsev.github.io/pic/nav-logo.png">
+    <span class="friend-body">
+      <span class="friend-name">aprsev</span>
+      <span class="friend-desc">Aprsev house</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://blog.unmyic.com/img/avatar.png" />
-    <div class="card-header">
-      <a href="https://blog.unmyic.com/" target="_blank">unmyic</a>
-      <div class="info">jfgg</div>
-    </div>
-  </div>
+  <a class="friend-card" href="https://lh-0124.github.io/LHstudy/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://lh-0124.github.io/img/%E5%A4%B4%E5%83%8F.jpg">
+    <span class="friend-body">
+      <span class="friend-name">LH's Study Site</span>
+      <span class="friend-desc">98 学习天地版主</span>
+    </span>
+  </a>
 
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://aprsev.github.io/pic/nav-logo.png" />
-    <div class="card-header">
-      <a href="https://aprsev.github.io/" target="_blank">aprsev</a>
-      <div class="info">Aprsev house</div>
-    </div>
-  </div>
-  
-  <div class="card">
-    <img class="ava" loading="lazy" alt="" src="https://lh-0124.github.io/img/%E5%A4%B4%E5%83%8F.jpg" />
-    <div class="card-header">
-      <a href="https://lh-0124.github.io/LHstudy/" target="_blank">LH's Study Site</a>
-      <div class="info">98学习天地版主</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <img class="ava" src="https://sherlock-miller.github.io/webshow/mark.svg" alt="" style="box-sizing: border-box; padding: 2px;" />
-    <div class="card-header">
-      <a href="https://sherlock-miller.github.io/webshow/" target="_blank">Webshow</a>
-      <div class="info">去逛逛独立网站</div>
-    </div>
-  </div>
-
-
-
-  
+  <a class="friend-card" href="https://sherlock-miller.github.io/webshow/" target="_blank" rel="noopener noreferrer">
+    <img class="friend-avatar" loading="lazy" decoding="async" alt="" src="https://sherlock-miller.github.io/webshow/mark.svg" style="box-sizing: border-box; padding: 4px; background: #fff;">
+    <span class="friend-body">
+      <span class="friend-name">Webshow</span>
+      <span class="friend-desc">去逛逛独立网站</span>
+    </span>
+  </a>
 </div>
