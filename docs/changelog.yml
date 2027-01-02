@@ -5,6 +5,13 @@
         href: /Navigation/navigation.html
 
 - "2026":
+  - "2026-12-30":
+    - "pageupdate":
+        text: 重构首页为海滨手账风格，加入滚动封面、活页笔记本简介、可展开功能面板与三张纪念卡片
+        href: /
+    - "function":
+        text: 重构全站页面布局与顶部导航结构，新增可检索课程笔记总目录，接入本地霞鹜文楷子集字体与 WebP 图片优化
+        href: /indices/index.html
   - "2026-11-23":
     - "pageupdate":
         text: 重构导航站结构，将站点清单与页面模板拆分，让维护逻辑更清晰。新增 MkDocs 构建钩子，自动根据站点清单生成侧栏和导航卡片。
