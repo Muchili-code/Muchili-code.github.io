@@ -1,128 +1,130 @@
 (() => {
-  const page = document.querySelector(".nav-page-wrapper");
-  const siteHeader = document.querySelector(".md-header");
-  const sky = page.querySelector(".nav-sky");
-  const sidebar = page.querySelector(".nav-sidebar");
-  const menu = sidebar.querySelector(".sidebar-menu");
-  const main = page.querySelector(".nav-main");
-  const search = page.querySelector(".site-search");
-  const input = search.querySelector("input");
-  const clear = search.querySelector("button");
-  const shortcut = search.querySelector("kbd");
-  const status = search.querySelector("#search-count");
-  const favoritesOnly = menu.querySelector(".favorites-only");
-  const hint = page.querySelector(".favorite-hint");
-  const empty = main.querySelector(".nav-empty");
+  const $ = (s, root = document) => root.querySelector(s);
+  const page = $(".nav-page-wrapper");
+  const siteHeader = $(".md-header");
+  const sky = $(".nav-sky", page);
+  const sidebar = $(".nav-sidebar", page);
+  const menu = $(".sidebar-menu", sidebar);
+  const main = $(".nav-main", page);
+  const search = $(".site-search", page);
+  const input = $("input", search);
+  const clear = $("button", search);
+  const shortcut = $("kbd", search);
+  const status = $("#search-count", search);
+  const favoritesOnly = $(".favorites-only", menu);
+  const hint = $(".favorite-hint", page);
+  const empty = $(".nav-empty", main);
   const phone = matchMedia("(max-width: 840px)");
-  // A narrow desktop window can have a horizontal menu and still support motion.
   const skyMotion = matchMedia("(min-width: 500px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const scrollTimeline = CSS.supports("animation-timeline: scroll(root block)");
 
-  // Privacy settings or a full storage quota mustn't disable navigation.
-  function read(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-  }
-
-  function save(key, value) {
+  const store = (key, value) => {
     try {
-      if (value === null) localStorage.removeItem(key);
-      else localStorage.setItem(key, value);
+      if (value === undefined) return localStorage.getItem(key);
+      value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
       return true;
-    } catch { return false; }
-  }
+    } catch { return value === undefined ? null : false; }
+  };
 
-  const favoritesKey = "muchili.nav.favorites";
+  const favKey = "muchili.nav.favorites";
   const favorites = new Set();
   try {
-    const saved = JSON.parse(read(favoritesKey));
-    if (Array.isArray(saved)) saved.forEach(url => favorites.add(url));
-  } catch { /* Ignore invalid saved data. */ }
+    const saved = JSON.parse(store(favKey));
+    if (Array.isArray(saved)) saved.forEach(u => favorites.add(u));
+  } catch { /* ignore invalid saved data */ }
 
   let starred = false;
   let hintTimer;
-  function explainFavorites(persisted) {
-    if (persisted && read("muchili.nav.favoritesExplained")) return;
+  const explainFavorites = persisted => {
+    if (persisted && store("muchili.nav.favoritesExplained")) return;
     hint.textContent = persisted
       ? "已加入「我的收藏」，仅保存在当前浏览器中。"
       : "浏览器无法保存收藏，关闭此页后将丢失。";
-    if (persisted) save("muchili.nav.favoritesExplained", "1");
+    if (persisted) store("muchili.nav.favoritesExplained", "1");
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => { hint.textContent = ""; }, 4200);
-  }
+  };
 
-  // Index the static markup once. Relative links stay portable across preview URLs.
-  const normalize = text => text.normalize("NFKC").toLowerCase();
-  const groups = [...menu.querySelectorAll("a.sidebar-item")].map(link => {
-    const section = document.getElementById(link.getAttribute("href").slice(1));
-    const category = link.querySelector(".sidebar-text").textContent;
-    const sites = [...section.querySelectorAll(".site-tile")].map(tile => {
-      const card = tile.querySelector(".nav-card");
-      const star = tile.querySelector(".site-star");
-      const url = card.getAttribute("href");
-      const name = card.querySelector(".title").textContent;
-      const description = card.querySelector(".desc").textContent;
-      const text = normalize([name, description, category, card.hostname].join(" "));
-      const img = card.querySelector("img");
-      if (img) {
-        const fallback = () => {
-          const letter = document.createElement("span");
-          letter.className = "icon-letter";
-          letter.setAttribute("aria-hidden", "true");
-          letter.textContent = name[0];
-          img.replaceWith(letter);
-        };
-        if (img.complete && !img.naturalWidth) fallback();
-        else img.addEventListener("error", fallback, { once: true });
-      }
-      function showStar() {
-        const saved = favorites.has(url);
-        star.setAttribute("aria-pressed", String(saved));
-        star.title = saved ? "取消收藏" : "收藏站点";
-      }
-      showStar();
-      star.hidden = false;
-      star.addEventListener("click", () => {
-        if (favorites.has(url)) favorites.delete(url);
-        else favorites.add(url);
-        const persisted = save(favoritesKey, JSON.stringify([...favorites]));
-        if (favorites.has(url)) explainFavorites(persisted);
-        else hint.textContent = "";
-        showStar();
-        if (starred) {
-          filterSites();
-          favoritesOnly.focus({ preventScroll: true });
-        }
-      });
-      return { tile, card, url, text };
-    });
-    return { link, section, sites };
+  const setStarUI = (star, saved) => {
+    star.setAttribute("aria-pressed", String(saved));
+    star.title = saved ? "取消收藏" : "收藏站点";
+  };
+
+  const replaceBrokenImg = img => {
+    const name = img.closest(".nav-card")?.querySelector(".title")?.textContent || "?";
+    const letter = document.createElement("span");
+    letter.className = "icon-letter";
+    letter.setAttribute("aria-hidden", "true");
+    letter.textContent = name[0];
+    img.replaceWith(letter);
+  };
+
+  // Single delegated handlers replace ~160 per-card click/error closures.
+  main.addEventListener("error", e => {
+    if (e.target.matches?.("img.icon-img")) replaceBrokenImg(e.target);
+  }, true);
+
+  main.addEventListener("click", e => {
+    const star = e.target.closest(".site-star");
+    if (!star) return;
+    const url = star.closest(".site-tile").querySelector(".nav-card").getAttribute("href");
+    const added = !favorites.has(url);
+    added ? favorites.add(url) : favorites.delete(url);
+    const persisted = store(favKey, JSON.stringify([...favorites]));
+    if (added) explainFavorites(persisted);
+    else hint.textContent = "";
+    setStarUI(star, added);
+    if (starred) {
+      filterSites();
+      favoritesOnly.focus({ preventScroll: true });
+    }
   });
 
-  // Measure after layout changes, never once per category per scroll frame.
-  let selected;
-  let tracking = false;
-  let layoutDirty = true;
-  let headerSolid = false;
-  let lastRange = -1;
-  let lastInnerH = -1;
-  let visible, scrollRange, mainBottom;
+  const normalize = t => t.normalize("NFKC").toLowerCase();
+  const indexTile = (tile, labels) => {
+    const card = $(".nav-card", tile);
+    const star = $(".site-star", tile);
+    const url = card.getAttribute("href");
+    const text = normalize([$(".title", card).textContent, $(".desc", card).textContent, ...labels, card.hostname].join(" "));
+    const img = $("img.icon-img", card);
+    if (img?.complete && !img.naturalWidth) replaceBrokenImg(img);
+    setStarUI(star, favorites.has(url));
+    star.hidden = false;
+    return { tile, card, url, text };
+  };
+  const groups = [...menu.querySelectorAll("a.sidebar-item")].map(link => {
+    const section = document.getElementById(link.getAttribute("href").slice(1));
+    const category = $(".sidebar-text", link).textContent;
+    const subEls = [...section.querySelectorAll(".nav-subgroup")];
+    const subgroups = subEls.length
+      ? subEls.map(el => {
+          const subTitle = $(".subgroup-title", el)?.textContent || "";
+          return { el, sites: [...el.querySelectorAll(".site-tile")].map(t => indexTile(t, [category, subTitle])) };
+        })
+      : [{ el: null, sites: [...section.querySelectorAll(".site-tile")].map(t => indexTile(t, [category])) }];
+    return { link, section, subgroups };
+  });
+
+  // Measure only after layout changes; keep scroll frames free of DOM reads/writes.
+  let selected, tracking = false, layoutDirty = true, headerSolid = false;
+  let lastRange = -1, lastInnerH = -1, visible = [], scrollRange = 0, mainBottom = 0;
+
   function measureLayout(y) {
     layoutDirty = false;
     scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     mainBottom = main.getBoundingClientRect().bottom + y;
-    visible = starred ? [] : groups.filter(group => !group.section.hidden);
+    visible = starred ? [] : groups.filter(g => !g.section.hidden);
     if (visible.length) {
       const margin = parseFloat(getComputedStyle(visible[0].section).scrollMarginTop) + 10;
-      for (const group of visible) group.start = group.section.getBoundingClientRect().top + y - margin;
+      for (const g of visible) g.start = g.section.getBoundingClientRect().top + y - margin;
     }
-    // A scroll timeline without a scroll range would show its endpoint.
-    sky.classList.toggle("moving", skyMotion.matches && scrollRange > 0);
-    if (skyMotion.matches && (scrollRange !== lastRange || innerHeight !== lastInnerH)) {
+    const move = skyMotion.matches && scrollRange > 0;
+    sky.classList.toggle("moving", move);
+    if (move && (scrollRange !== lastRange || innerHeight !== lastInnerH)) {
       lastRange = scrollRange;
       lastInnerH = innerHeight;
       sky.style.setProperty("--sky-range", scrollRange + "px");
-      const lakeScale = Math.min(1, scrollRange / Math.max(2 * innerHeight, 1));
-      sky.style.setProperty("--lake-scale", String(lakeScale));
+      sky.style.setProperty("--lake-scale", String(Math.min(1, scrollRange / Math.max(2 * innerHeight, 1))));
     }
   }
 
@@ -139,57 +141,48 @@
     if (!scrollTimeline && skyMotion.matches) {
       const offset = Math.min(scrollRange, Math.max(0, y));
       sky.style.setProperty("--sky-scroll", offset + "px");
-      const progress = offset / Math.max(scrollRange, 2 * innerHeight, 1);
-      sky.style.setProperty("--lake-progress", String(progress));
+      sky.style.setProperty("--lake-progress", String(offset / Math.max(scrollRange, 2 * innerHeight, 1)));
     }
-    // As the footer enters the viewport, keep the top of the rail below the header.
     const end = phone.matches || !y ? innerHeight : mainBottom - y;
     const limit = end < innerHeight ? Math.round(end) + "px" : "";
     const resized = sidebar.style.getPropertyValue("--rail-end") !== limit;
     if (resized) sidebar.style.setProperty("--rail-end", limit);
 
     let current = visible[0];
-    for (const group of visible) {
-      if (group.start > y) break;
-      current = group;
+    for (const g of visible) {
+      if (g.start > y) break;
+      current = g;
     }
     if (current && y > 0 && y >= scrollRange - 3) {
-      // On tall screens several anchors can land at the same scroll position.
-      const target = visible.find(group => group.link.hash === location.hash);
+      const target = visible.find(g => g.link.hash === location.hash);
       current = target && target.start >= y - 12 ? target : visible.at(-1);
     }
     if (selected !== current?.link) {
       selected?.removeAttribute("aria-current");
       selected = current?.link;
       selected?.setAttribute("aria-current", "location");
-    } else if (!measured && !resized) {
-      return;
-    }
-    if (!selected) return;
-    if (menu.scrollHeight <= menu.clientHeight && menu.scrollWidth <= menu.clientWidth) return;
+    } else if (!measured && !resized) return;
+    if (!selected || (menu.scrollHeight <= menu.clientHeight && menu.scrollWidth <= menu.clientWidth)) return;
     const item = selected.getBoundingClientRect();
     const box = menu.getBoundingClientRect();
-    if (item.right > box.right || item.left < box.left) {
-      menu.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
-    }
-    if (item.bottom > box.bottom || item.top < box.top) {
-      menu.scrollTop += item.top - box.top + (item.height - box.height) / 2;
-    }
+    if (item.right > box.right || item.left < box.left) menu.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
+    if (item.bottom > box.bottom || item.top < box.top) menu.scrollTop += item.top - box.top + (item.height - box.height) / 2;
   }
-  function scheduleTracking() {
+
+  const scheduleTracking = () => {
     if (!tracking) requestAnimationFrame(trackCategory);
     tracking = true;
-  }
-  function invalidateLayout() {
+  };
+  const invalidateLayout = () => {
     layoutDirty = true;
     scheduleTracking();
-  }
+  };
+
   skyMotion.addEventListener("change", invalidateLayout);
   window.addEventListener("scroll", scheduleTracking, { passive: true });
   window.addEventListener("load", invalidateLayout);
   window.addEventListener("resize", invalidateLayout);
-  const sizes = new ResizeObserver(invalidateLayout);
-  sizes.observe(main);
+  new ResizeObserver(invalidateLayout).observe(main);
 
   let firstMatch;
   function filterSites() {
@@ -197,15 +190,20 @@
     const words = query ? query.split(/\s+/) : [];
     let total = 0;
     firstMatch = null;
-    for (const group of groups) {
+    for (const g of groups) {
       let count = 0;
-      for (const { tile, card, url, text } of group.sites) {
-        tile.hidden = (starred && !favorites.has(url)) || !words.every(word => text.includes(word));
-        if (tile.hidden) continue;
-        if (!firstMatch) firstMatch = card;
-        count++;
+      for (const sub of g.subgroups) {
+        let subCount = 0;
+        for (const s of sub.sites) {
+          s.tile.hidden = (starred && !favorites.has(s.url)) || !words.every(w => s.text.includes(w));
+          if (s.tile.hidden) continue;
+          if (!firstMatch) firstMatch = s.card;
+          subCount++;
+        }
+        if (sub.el) sub.el.hidden = subCount === 0;
+        count += subCount;
       }
-      group.section.hidden = count === 0;
+      g.section.hidden = count === 0;
       total += count;
     }
     clear.hidden = !input.value;
@@ -217,47 +215,31 @@
     empty.hidden = total > 0;
     if (!total) {
       const noStars = starred && !query;
-      empty.querySelector("h2").textContent = noStars ? "还没有收藏站点" : "没有找到匹配的站点";
-      empty.querySelector("p").textContent = noStars ? "点击站点右上角的星标，收藏会保存在当前浏览器中。" :
-        starred ? "试试其他关键词，或再点一次「我的收藏」返回全部站点。" : "试试站点名称、分类或域名。";
+      $("h2", empty).textContent = noStars ? "还没有收藏站点" : "没有找到匹配的站点";
+      $("p", empty).textContent = noStars
+        ? "点击站点右上角的星标，收藏会保存在当前浏览器中。"
+        : starred ? "试试其他关键词，或再点一次「我的收藏」返回全部站点。" : "试试站点名称、分类或域名。";
     }
     invalidateLayout();
   }
-  function resetFilters() {
-    input.value = "";
-    starred = false;
-    filterSites();
-  }
-  function clearSearch() {
-    input.value = "";
-    filterSites();
-    input.focus();
-  }
 
-  search.hidden = false;
-  favoritesOnly.hidden = false;
+  const resetFilters = () => { input.value = ""; starred = false; filterSites(); };
+  const clearSearch = () => { input.value = ""; filterSites(); input.focus(); };
+
+  search.hidden = favoritesOnly.hidden = false;
   if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = "⌘ K";
   input.addEventListener("input", filterSites);
   clear.addEventListener("click", clearSearch);
-  input.addEventListener("keydown", event => {
-    if (event.isComposing) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      if (input.value) clearSearch();
-      else input.blur();
-    } else if (event.key === "Enter" && input.value.trim() && firstMatch) {
-      event.preventDefault();
-      firstMatch.click();
-    } else if (event.key === "ArrowDown" && firstMatch) {
-      event.preventDefault();
-      firstMatch.focus();
-    }
+  input.addEventListener("keydown", e => {
+    if (e.isComposing) return;
+    if (e.key === "Escape") { e.preventDefault(); input.value ? clearSearch() : input.blur(); }
+    else if (e.key === "Enter" && input.value.trim() && firstMatch) { e.preventDefault(); firstMatch.click(); }
+    else if (e.key === "ArrowDown" && firstMatch) { e.preventDefault(); firstMatch.focus(); }
   });
-  document.addEventListener("keydown", event => {
-    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k" ||
-        event.altKey || event.shiftKey || event.isComposing ||
-        document.querySelector("#__search:checked, #__drawer:checked")) return;
-    event.preventDefault();
+  document.addEventListener("keydown", e => {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k" || e.altKey || e.shiftKey || e.isComposing ||
+        $("#__search:checked, #__drawer:checked")) return;
+    e.preventDefault();
     search.scrollIntoView({ block: "center", behavior: "instant" });
     input.focus({ preventScroll: true });
     input.select();
@@ -268,20 +250,17 @@
     filterSites();
     if (page.getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
   });
-  empty.querySelector("button").addEventListener("click", () => {
-    resetFilters();
-    input.focus();
-  });
-  // Category links leave the favorites filter before the native fragment jump.
-  function reveal(hash) {
-    const target = groups.find(group => group.link.hash === hash);
+  $("button", empty).addEventListener("click", () => { resetFilters(); input.focus(); });
+
+  const reveal = hash => {
+    const target = groups.find(g => g.link.hash === hash);
     if (!target || (!starred && !target.section.hidden)) return;
     resetFilters();
     return target.section;
-  }
-  page.addEventListener("click", event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) reveal(link.hash);
+  };
+  page.addEventListener("click", e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey) reveal(link.hash);
   });
   window.addEventListener("hashchange", () => {
     reveal(location.hash)?.scrollIntoView();
@@ -291,57 +270,56 @@
   filterSites();
   trackCategory();
 
-  // Retain the old sidebar preference keys. Clamp their effective values in CSS.
-  const toggle = sidebar.querySelector("#toggleBtn");
-  const reset = sidebar.querySelector("#resetBtn");
-  function setCollapsed(collapsed) {
+  // Sidebar collapse & vertical resize
+  const toggle = $("#toggleBtn", sidebar);
+  const setCollapsed = collapsed => {
     page.classList.toggle("sidebar-collapsed", collapsed);
     toggle.title = collapsed ? "展开分类栏" : "折叠分类栏";
     toggle.setAttribute("aria-label", toggle.title);
     toggle.setAttribute("aria-expanded", String(!collapsed));
     invalidateLayout();
-  }
-  setCollapsed(read("sidebarState") === "collapsed");
-  sidebar.querySelector(".sidebar-footer").hidden = false;
+  };
+  setCollapsed(store("sidebarState") === "collapsed");
+  $(".sidebar-footer", sidebar).hidden = false;
   toggle.addEventListener("click", () => {
     const collapse = !page.classList.contains("sidebar-collapsed");
     setCollapsed(collapse);
-    save("sidebarState", collapse ? "collapsed" : "expanded");
+    store("sidebarState", collapse ? "collapsed" : "expanded");
   });
 
-  function setBounds(top, bottom) {
+  const setBounds = (top, bottom) => {
     sidebar.style.setProperty("--sidebar-top", top || "");
     sidebar.style.setProperty("--sidebar-bottom", bottom || "");
     sidebar.classList.toggle("resized", !!bottom);
-  }
-  setBounds(read("sidebarTop"), read("sidebarBottom"));
-  reset.addEventListener("click", () => {
+  };
+  setBounds(store("sidebarTop"), store("sidebarBottom"));
+  $("#resetBtn", sidebar).addEventListener("click", () => {
     setBounds(null, null);
-    save("sidebarTop", null);
-    save("sidebarBottom", null);
+    store("sidebarTop", null);
+    store("sidebarBottom", null);
   });
   for (const handle of sidebar.querySelectorAll(".resizer")) {
     const fromTop = handle.classList.contains("top");
-    handle.addEventListener("pointerdown", event => {
-      if (event.button !== 0 || phone.matches) return;
-      handle.setPointerCapture(event.pointerId);
+    handle.addEventListener("pointerdown", e => {
+      if (e.button !== 0 || phone.matches) return;
+      handle.setPointerCapture(e.pointerId);
       const { top, bottom } = sidebar.getBoundingClientRect();
-      handle.onpointermove = move => {
-        const delta = move.clientY - event.clientY;
-        const start = fromTop ? Math.min(top + delta, bottom - 150) : top;
-        const end = fromTop ? bottom : Math.max(top + 150, bottom + delta);
+      handle.onpointermove = m => {
+        const d = m.clientY - e.clientY;
+        const start = fromTop ? Math.min(top + d, bottom - 150) : top;
+        const end = fromTop ? bottom : Math.max(top + 150, bottom + d);
         setBounds(Math.max(0, start) + "px", Math.max(8, innerHeight - end) + "px");
       };
       handle.onlostpointercapture = () => {
         handle.onpointermove = null;
-        save("sidebarTop", sidebar.style.getPropertyValue("--sidebar-top") || null);
-        save("sidebarBottom", sidebar.style.getPropertyValue("--sidebar-bottom") || null);
+        store("sidebarTop", sidebar.style.getPropertyValue("--sidebar-top") || null);
+        store("sidebarBottom", sidebar.style.getPropertyValue("--sidebar-bottom") || null);
       };
     });
   }
 
-  // Rotate the original quotes only while the footer can actually be read.
-  const quote = main.querySelector("#typing-text");
+  // Rotate footer quotes only while visible.
+  const quote = $("#typing-text", main);
   const quotes = [
     quote.innerText,
     "真理无法被传授，而应在每个人自己的命运中寻得",
@@ -349,8 +327,7 @@
     "人不是被事情困扰，而是被对事情的看法困扰",
     "生活不可能像你想象得那么好，但也不会像你想象得那么糟"
   ];
-  let index = 0;
-  let timer;
+  let index = 0, timer;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     new IntersectionObserver(([entry]) => {
       clearInterval(timer);
@@ -358,8 +335,7 @@
       timer = setInterval(() => {
         quote.style.opacity = "0";
         setTimeout(() => {
-          index = (index + 1) % quotes.length;
-          quote.textContent = quotes[index];
+          quote.textContent = quotes[index = (index + 1) % quotes.length];
           quote.style.opacity = "1";
         }, 250);
       }, 9000);

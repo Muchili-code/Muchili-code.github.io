@@ -1,5 +1,6 @@
 ---
 title: 个人导航站
+glightbox: false
 hide:
   - statistics
   - navigation

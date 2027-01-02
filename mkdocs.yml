@@ -153,6 +153,11 @@ exclude_docs: |
   /assets/template.html
   /notes/mkdocs.yml
   /indices/Tools/typesetting/index.md
+  /Navigation/download_icons.py
+  /Navigation/README.txt
+  /Navigation/OtherSite.json
+  /Navigation/images/potrace.exe
+  /Navigation/images/convert_png_to_svg.py
 
 hooks:
   - hooks/navigation.py

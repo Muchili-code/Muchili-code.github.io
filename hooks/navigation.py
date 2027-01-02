@@ -29,14 +29,16 @@ def on_page_markdown(markdown, *, page, **kwargs):
         return markdown.replace("<!-- research-sites -->", "\n".join(links))
     # Some older downloads contain a 404 response or no bytes despite their .png suffix.
     for group in categories:
-        for site in group["sites"]:
-            icon = data_file.parent / "images" / site["icon"]
-            if not icon.is_file():
-                site["icon"] = None
-            elif icon.suffix.lower() != ".svg":
-                with icon.open("rb") as file:
-                    start = file.read(64).lstrip()
-                if not start or start.startswith(b"<"):
+        buckets = group.get("subgroups") or [group]
+        for bucket in buckets:
+            for site in bucket.get("sites", ()):
+                icon = data_file.parent / "images" / site["icon"]
+                if not icon.is_file():
                     site["icon"] = None
+                elif icon.suffix.lower() != ".svg":
+                    with icon.open("rb") as file:
+                        start = file.read(64).lstrip()
+                    if not start or start.startswith(b"<"):
+                        site["icon"] = None
     navigation = TEMPLATES.get_template("navigation.html").render(categories=categories)
     return f"{markdown}\n\n{navigation}"
